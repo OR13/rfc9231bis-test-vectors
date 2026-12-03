@@ -109,10 +109,13 @@ uv run python -m xmlsec_vectors.bergshamra_xml
 
 These audit commands preserve unsupported algorithms and failures in their reports. Successful audit completion does not mean every case interoperated.
 
+For the Java-to-Python XML Encryption check, see the
+[Santuario ML-KEM-768 cross-test](docs/santuario-mlkem-interop.md).
+
 ## Coverage limits and known findings
 
 - The inventory includes 200 URIs extracted from sections 3–4 plus baseline digests: 85 have primitive fixtures and 115 remain explicit gaps. It is not the complete section 5 registry.
-- XMSS/XMSSMT, HSS/LMS, FrodoKEM/eFrodoKEM, and X-Wing remain uncovered. ML-KEM is tested at the primitive level, not as a complete XML Encryption exchange.
+- XMSS/XMSSMT, HSS/LMS, FrodoKEM/eFrodoKEM, and X-Wing remain uncovered. All three ML-KEM parameter sets have primitive fixtures; one ML-KEM-768 DOM profile is cross-tested as a complete XML Encryption exchange (Santuario producer, independent Python consumer).
 - All twelve SLH-DSA parameter sets have primitive and XML-adapter checks, but the tested native XML libraries do not support the SHAKE variants.
 - The PQ XML profile is one same-document payload reference, exclusive canonicalization, and SHA-256 reference digest. Schema validation covers that profile. Arbitrary transforms, full parameterized PSS, comprehensive canonicalization edge cases, certificate trust, and wrapping-attack defenses are outside the claim.
 - The draft's canonicalization URI discrepancies are tracked in [issue #1](https://github.com/OR13/rfc9231bis-test-vectors/issues/1). Tests use working W3C identifiers and record the discrepancies.
