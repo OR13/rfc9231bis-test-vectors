@@ -96,6 +96,9 @@ complete messages across these stacks, adds direct SignXML/Santuario signing
 and libxmlsec/Rust encryption pairings, and reports missing native capabilities
 as explicit expected failures.
 
+Explore the [rendered ML-DSA / ML-KEM interop chart](https://or13.github.io/rfc9231bis-test-vectors/)
+on GitHub Pages, or [build the dashboard locally](site/README.md).
+
 Counts refer to the fixture sets in each report; they overlap and should not be added together.
 
 | Implementation | Executed result | Limitations |
