@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@xmldom/xmldom": "0.8.15",
+    "xml-crypto": "6.4.0",
+    "xml-encryption": "6.0.2"
+  }
+}
