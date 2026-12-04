@@ -1,0 +1,1260 @@
+{
+  "date": "2026-12-04",
+  "scope": "Actual PQ keys and complete synthetic XML messages; not end-to-end SAML or quantum-resistant metadata/PKI. Expected failures identify remaining capability gaps.",
+  "provenance": {
+    "santuario_mldsa": "1dd5609f7f459e8d9c9f06197708185da546d0bc",
+    "santuario_mlkem": "b1088723714ba8166d4d2002a6ecf14e5dd13de6",
+    "xmlseclibs": "67e191c1484a58dbc780fadacdb70f05e90ebac2",
+    "simplesamlphp_xml_security": "fad3f9f3f8f3d75fc70eb3a7d09545009a36240d",
+    "shibboleth_tar_sha256": "5976ba9e72cbb61bd70df3f91d064ffcec8d0b3ba39c5cf4856f96f9efeb9a76",
+    "go_modules": "module interop-audit\n\ngo 1.26.1\n\nrequire (\n\tgithub.com/beevik/etree v1.8.1 // indirect\n\tgithub.com/crewjam/saml v0.6.3 // indirect\n\tgithub.com/jonboulle/clockwork v0.5.0 // indirect\n\tgithub.com/russellhaering/goxmldsig v1.6.1 // indirect\n\tgolang.org/x/crypto v0.55.0 // indirect\n)\n",
+    "java_signature_runtime": "openjdk 25.0.1 2025-10-21",
+    "java_encryption_runtime": "openjdk 25.0.1 2025-10-21",
+    "node_lock_sha256": "474a9473b388580479c323ce5beda680cfd0d6148a896dfc5d6c2f3b79597f66",
+    "rust_xml_sec": "7d1795cd8a0747aac7cf224603d670502bc75935",
+    "bergshamra": "9fcc0c1e1cc0145fb0b8cf417aaa694a635f212c"
+  },
+  "live_exchanges": {
+    "fixture_sha256": {
+      "slh-dsa-sha2-192s-empty-tampered.xml": "021116f246961228f7c7ca887a46ab54af636b3de18c2815832c1acf90de7d14",
+      "slh-dsa-sha2-128f-786d6c736563.pem": "be989c32d8a463319a2700a1f8d708ff17b462664480253dc8de1d350ebe4e19",
+      "ml-dsa-44-empty-tampered.xml": "1f79c3279c6d9c62bd2646717bf570b71ef9ee2b22f0423269583db93625934b",
+      "ml-dsa-65.crt": "448bf99e5714bd070f922303407c6c9ce43e392068fbb8e5de05080bf8f941d3",
+      "slh-dsa-shake-128s-786d6c736563.xml": "c2903cba0097b1a50ce549e6e11cb50eed004c7ebbee9f4890bdad0ab939c14f",
+      "slh-dsa-sha2-256f-786d6c736563-tampered.xml": "66e5923382eea8d4fb5ef07b96c033cc8d82a1c1928eb7a6f262882632068cf2",
+      "slh-dsa-sha2-128s-empty-tampered.xml": "b0807ec364ab32711eb13aeb7035d32923706c4046027997e10f1ec7dbead408",
+      "slh-dsa-shake-128f-empty.pem": "629db23de53cac363af9446a0ed12ad5b840b70709cf69a0d2c77c7b48aee72a",
+      "slh-dsa-shake-256f-786d6c736563.pem": "62daa9b89c7afd9c6b463005ef5ca031bea183ecfb70676921aff0c3ae891ee3",
+      "rsa-cbc.xml": "4b63e2bb0bd0ccc8bee1dabd31b88308ad38a07aaa528dad73b68090585233d5",
+      "slh-dsa-sha2-256s-786d6c736563.xml": "c6470350faf084ac39710d87c13e8878594f63051d24e0913a539de96ccf5d9e",
+      "slh-dsa-shake-128s-empty.pem": "e882198fd4ec363bae220e0889c9850297d3ae1ec4bf898d3133fd1b5046c8e7",
+      "control-public.pem": "9373a71d68e15fd0c872290beb1c9a56dc7ab01ae17f52aecacfb8291ac3f490",
+      "slh-dsa-sha2-256f-786d6c736563.pem": "c8e06dfa2462a724ed4e0c248f45dc166390475130fe02a3cd9b79d953adb3ec",
+      "slh-dsa-sha2-128f-empty.pem": "be989c32d8a463319a2700a1f8d708ff17b462664480253dc8de1d350ebe4e19",
+      "slh-dsa-sha2-128s-empty.pem": "a77988274397c0f6c71b4ae3c2ccc26f5aa05d758ab210b5989f57c4b69ece93",
+      "slh-dsa-shake-256s-786d6c736563.xml": "203274ee8da80db2a5c9305e31d89a94d2dbc754ff87523f00a0485493f5e1a8",
+      "slh-dsa-shake-128f-786d6c736563.pem": "629db23de53cac363af9446a0ed12ad5b840b70709cf69a0d2c77c7b48aee72a",
+      "slh-dsa-shake-256s-786d6c736563-tampered.xml": "db3552d650e0cd996517ea24ac3726ec66c5a10b1b7314bb96441c1ccfcb874d",
+      "slh-dsa-shake-192s-empty-tampered.xml": "1cca1310ddc55bcb3ae91347c74270a0d5ce87b7e75700ad93307a83c3e08839",
+      "slh-dsa-shake-128s-empty-tampered.xml": "5e1a598f20054ee914e1d86492e8a9cd3fc504f99cf60cbc876ca6d2b341fe59",
+      "slh-dsa-sha2-128s-786d6c736563.xml": "a8d53445110427c62121b36a103efd3691cfa2aeceb23992080ffdeb23c2f49c",
+      "slh-dsa-shake-128f-786d6c736563.xml": "505eafd45ebbb92afa3724869bfe1a39bcd918b37d13de18f28e50cc09a92f1e",
+      "ml-dsa-65-private.pem": "3cde90f47aef048b53159389982d9b7a8554c404251dc3d55bd822e4944d51ed",
+      "slh-dsa-shake-256s-empty-tampered.xml": "07b8ef9a5a93763d59145865cd1f7679e542efa988361b12454dea59554b0029",
+      "slh-dsa-sha2-128f-786d6c736563-tampered.xml": "3b2c7034f854ef2e65615fa67aed1c873fc8c66df9d0382cc9144b0bac0c4e7a",
+      "ml-dsa-87-empty-tampered.xml": "fc499114c261d05b8365625d7bc4468241d49bd99b08ca2a222f5f5597290ebe",
+      "slh-dsa-sha2-128s-786d6c736563.pem": "a77988274397c0f6c71b4ae3c2ccc26f5aa05d758ab210b5989f57c4b69ece93",
+      "slh-dsa-sha2-256f-786d6c736563.xml": "d290ec29d8c7efb805f7e348d1bd2c904e1174dd343fe895b3b3a8fc449a2f27",
+      "slh-dsa-sha2-128f-empty.xml": "f029219362f9df75f49dcf69aff6d2285812cf8db494f8fada786a2912acce2e",
+      "slh-dsa-shake-192s-786d6c736563-tampered.xml": "3ce26cf29ee1fb837a6715cf93ca091be68b51f2d6eeca1ff32c4ae3136db51e",
+      "slh-dsa-shake-256s-786d6c736563.pem": "d72be9eca4513c83e1adf9230563d74092f3fa246b8a381f244dce531135a8a1",
+      "ml-kem-direct.xml": "ca0952fded57ae0ed6f127ce2d38b9f5ab92bf9cc6a7c79886b9f58c45f50ef4",
+      "slh-dsa-sha2-128s-empty.xml": "9c89d23ee22bc1e54f4111ce380b7bb73b13ae6e1753c265f920fbd475cc78c4",
+      "ml-dsa-65-786d6c736563-tampered.xml": "8359d61f5726841841335392318bd4f8786d300d34e7d0ac7e62cdccef4bd022",
+      "slh-dsa-shake-128f-empty.xml": "c9e03e8ae37843c77cab23b53f7a5cc22ec349ef8f29b10b649c9dba3d00017c",
+      "slh-dsa-sha2-192f-786d6c736563-tampered.xml": "746f90d98be2505850d0b8cb4875cd5a397d5b9427c817e7504464e78706be16",
+      "slh-dsa-shake-256f-786d6c736563.xml": "410da69fec6d9e13297adeabaf81d939dba774e8bdc0fdfb737ae15944c4df90",
+      "rsa-control-tampered.xml": "bef95f96a82b1c3593014dc7cfb024ad13c2e4a4a780134c939f71c91e22ad84",
+      "slh-dsa-shake-128s-empty.xml": "0569e16d92958e3ba308b773199261468b18ca0f33c062c5571639e61cf566f2",
+      "slh-dsa-sha2-256s-786d6c736563.pem": "d0b2c79d1ff2c4588ba5470664d713702a6a7ec6fd428f1166b345809fb33d6a",
+      "ml-dsa-44-786d6c736563-tampered.xml": "1e92420e87692cf02402094ae6f97e2b6a68d21283f5ff0776adc86fc11f2b9f",
+      "slh-dsa-sha2-256s-empty-tampered.xml": "46db70bff81f632c3151ad88679fa9e062b63aee99e45ee4d77bd8c3cc42df91",
+      "slh-dsa-sha2-128f-786d6c736563.xml": "25fe8ef3f9a93d81cf9fe12342b5af1700a3d04d5337a9f0b1f31dc8fc6c980a",
+      "ml-kem-direct-tampered.xml": "aafd7c0d6e00bdb65aaa9b4d8f0b9b40e4c1a0aec90fb6c842da437a983214c9",
+      "slh-dsa-shake-128s-786d6c736563-tampered.xml": "04f410dbea9b264a45309aec42367e5c9821d9cc73eaa80ad4fe6f85c4d1719a",
+      "slh-dsa-shake-128s-786d6c736563.pem": "e882198fd4ec363bae220e0889c9850297d3ae1ec4bf898d3133fd1b5046c8e7",
+      "ml-kem-ghc-tampered.xml": "8bf8fcf9c53f26f1b4f8a690eceaa8a50109f8d04cb18428b311e082391f886c",
+      "ml-dsa-65-786d6c736563.xml": "6f5819b42bece12ea92fe30c8b20725e7c56b08e87a0230b00d2a0e2af38cfd6",
+      "slh-dsa-shake-192f-786d6c736563-tampered.xml": "3103040cd70596ca65d19dcd5046babbf1d1e7da833054338371d0ceb1ef6762",
+      "ml-kem-768-seed.bin": "df6aa3bc72e8471250df6840e9a1cd0922aea7542bc952fbc6d24ef2418fabad",
+      "ml-dsa-44-786d6c736563.xml": "c34cf31eb3f3b3e5f2f3618e461655bcdacc09a2e254243a21603777f8f4f2d3",
+      "slh-dsa-sha2-256f-empty.xml": "b9d55056177156921bb5cd23efcd039633b47a47dd6464c2bb9d55c601b31cfb",
+      "slh-dsa-sha2-192s-empty.pem": "d3b4130fd01dcc1fe3339c92e93741aa0eb988604eb2c20ff5bcc8695e3d8b8d",
+      "slh-dsa-sha2-192f-786d6c736563.xml": "94d75050572d5542470067ccfbc58ab9a67a090c3ac7fb21d00b3099bec96ba9",
+      "slh-dsa-shake-256f-empty-tampered.xml": "37f3ee962b79477a5b8e9a73d21dc7bb5f30aa6998671505cace549630f0b1a4",
+      "rsa-control.pem": "9373a71d68e15fd0c872290beb1c9a56dc7ab01ae17f52aecacfb8291ac3f490",
+      "slh-dsa-sha2-192f-empty.pem": "d0a6e75b1743635f795fa88a50c6313269091497b2e10dc0f9f51567b690e115",
+      "slh-dsa-shake-192s-786d6c736563.pem": "5aaad98950dc04726f4fadc4b984afe96278af3aa206c70f6e92618dfa421d63",
+      "slh-dsa-sha2-256s-empty.xml": "2c78d7d693572ecd86cec53bdcc979dce236715ce1d699c4ae933099d1291646",
+      "slh-dsa-sha2-128s-786d6c736563-tampered.xml": "29f64c9ce067079793111751455c3f9bd54d2815647d02c8a0ac891f04f7709f",
+      "slh-dsa-sha2-256f-empty-tampered.xml": "aa62efe5baab0b099b3d7b97401086cd97edfd0fb179e5f3f430e4387e525609",
+      "slh-dsa-shake-128f-786d6c736563-tampered.xml": "e8beea06e951bd13029d14b1b3f0c4995c3fd01916deee15c4b65f10e8804474",
+      "slh-dsa-shake-192f-786d6c736563.xml": "bc605509c573fcd62058be0995a41e0fcf5fadbdbd4efe5bb93cbcda5ad97cf3",
+      "slh-dsa-shake-256f-empty.xml": "e00699b7bf3adfd878505d51ad113e9c8c5575b891c3f33725918b4df232cf74",
+      "slh-dsa-shake-192s-empty.pem": "5aaad98950dc04726f4fadc4b984afe96278af3aa206c70f6e92618dfa421d63",
+      "slh-dsa-sha2-192s-786d6c736563.pem": "d3b4130fd01dcc1fe3339c92e93741aa0eb988604eb2c20ff5bcc8695e3d8b8d",
+      "slh-dsa-shake-192f-empty.pem": "89762637ec54eaebeeeb08a5503faf61c59f96e819a57394f92354a307c74fb8",
+      "slh-dsa-shake-256s-empty.xml": "db7bf579e40b1de2c05b2a067bbc0cbfb19592407e1285b7092d9bd8fb692064",
+      "ml-dsa-65-empty.pem": "f0398f3bdd3b9e90ccb06d827a4bf8fd56f3f774929c164cec9140c728925807",
+      "manifest.json": "8b2f9955d5ba1eb938d65eaac236848d3c8ac8008c4de658359eb6dd78fd4b84",
+      "ml-dsa-87-empty.xml": "127d4de245bdbec13025ead0a618bec544747a8c019657a7c46655d0fc50a449",
+      "slh-dsa-sha2-192s-786d6c736563-tampered.xml": "2b8b9ba447295178f8e13658726a0e3637b9eb78c71d91d3ea40d345bc462182",
+      "ml-dsa-44-empty.pem": "d59d21cebc000a78010ed0fc71164cc7065ea0ff5261b934a3f70875c4429992",
+      "ml-dsa-87-786d6c736563.xml": "175d098819e5d6b36d52bf5b94352228bd0a4fea486358409c83f3066746ac13",
+      "ml-dsa-65-empty.xml": "13b2fbdfa651bb64e5bd5bb5d846f0677420f40398e0adbd97e770e9b8073e12",
+      "ml-dsa-87-empty.pem": "26bde3c2490df1ce4be870ec536a63e24fa95af354fecc4389c317fd7ef34a51",
+      "encryption-manifest.json": "c02e28e8ccb3616b06b52481c18deb547a1e7878838d33856a1237628364e8bd",
+      "ml-dsa-87-786d6c736563.pem": "26bde3c2490df1ce4be870ec536a63e24fa95af354fecc4389c317fd7ef34a51",
+      "ml-dsa-44-empty.xml": "95e0daf268165319301f497304929b0ac69c49dc1407c3992451a52a1be8dac5",
+      "ml-kem-768-wrong.pem": "5bcbe8485cea3e40d11decf893994af65ad31323ae08b991b5cae3a1c3ce14ab",
+      "slh-dsa-shake-192f-786d6c736563.pem": "89762637ec54eaebeeeb08a5503faf61c59f96e819a57394f92354a307c74fb8",
+      "slh-dsa-shake-256f-empty.pem": "62daa9b89c7afd9c6b463005ef5ca031bea183ecfb70676921aff0c3ae891ee3",
+      "slh-dsa-sha2-192f-empty-tampered.xml": "7066425a0b96497b3e415815b373430d4ff008a2c716b112319f9b4e729f83ae",
+      "slh-dsa-shake-192s-empty.xml": "0f8e60529607833ed6cde5aaef372d90a6e31a9a2d0f79eb39e4157da40f9a06",
+      "ml-dsa-87-786d6c736563-tampered.xml": "9abcb63d540fa4ff0a2b3369636a35a955ce40ad75c15d401c5301452f586393",
+      "slh-dsa-sha2-256s-786d6c736563-tampered.xml": "93c91c3181e7288e5d5868e450945d51f574c065fea4ddd50e850535b9808a4b",
+      "slh-dsa-sha2-128f-empty-tampered.xml": "07326c8ffbc924aab40ea27980f82f0df3d112ad5ddd7f891b12137a8de14934",
+      "control-private.pem": "30892c5350e2674419b4c4bee82bbeb66fca8188d2fb7161e18c124e83ffb4da",
+      "slh-dsa-shake-192f-empty.xml": "e8ad93cd17b9f4782b5009ccdbb8fa128c70b4c2c5a184b4e77784e52257548c",
+      "slh-dsa-sha2-192s-786d6c736563.xml": "761def3480ea2725336fa2df0b96a076d3b214d8dbadec13f5e90e2bafc77332",
+      "slh-dsa-shake-256s-empty.pem": "d72be9eca4513c83e1adf9230563d74092f3fa246b8a381f244dce531135a8a1",
+      "slh-dsa-sha2-256f-empty.pem": "c8e06dfa2462a724ed4e0c248f45dc166390475130fe02a3cd9b79d953adb3ec",
+      "slh-dsa-shake-192f-empty-tampered.xml": "c57d6a704c7e05373b0ab0208236715bde0a900baa6d5e9643d1583e076053a2",
+      "slh-dsa-sha2-192s-empty.xml": "16e89484e14199031c51d6a98253147e652aded2f50f0c8da59ab10350afd97a",
+      "rsa-control.xml": "fcfb309ebfdecdd81d923e6fe96d4646ba1a9094ece06a652d40f9c1d14c1564",
+      "slh-dsa-sha2-192f-786d6c736563.pem": "d0a6e75b1743635f795fa88a50c6313269091497b2e10dc0f9f51567b690e115",
+      "slh-dsa-shake-256f-786d6c736563-tampered.xml": "efed85fb61475bd0b5e44a77eaca2ba5a2f27806175e592740596d83c795d997",
+      "slh-dsa-shake-192s-786d6c736563.xml": "9cb5e9b07bef26f55daca517df9e27e2eee01a03c390d8c99a1eb31d68114280",
+      "ml-kem-ghc.xml": "d16271cfa062246895f098d6817ec02df3ed8282e0d4138aa17596486de92138",
+      "slh-dsa-sha2-192f-empty.xml": "c014c659e4ba50fb6f638abd57151e51d3d5a31e21ef91e41bbb90d92d1dc794",
+      "slh-dsa-sha2-256s-empty.pem": "d0b2c79d1ff2c4588ba5470664d713702a6a7ec6fd428f1166b345809fb33d6a",
+      "rsa-wrong.pem": "32f4b7140f218ffa0984935b9984cb65d505df2e6ad7b83461d17042d77764c6",
+      "slh-dsa-shake-128f-empty-tampered.xml": "5294d692fd702bbe7a9e4802a91ea4032eb74ad717cab322bccc1a1d40fa51ed",
+      "rsa-gcm.xml": "7e69595fb9c8591eacbe50c5fba7962f949e07165355f794555b470fa7380641",
+      "ml-dsa-65-786d6c736563.pem": "f0398f3bdd3b9e90ccb06d827a4bf8fd56f3f774929c164cec9140c728925807",
+      "ml-dsa-44-786d6c736563.pem": "d59d21cebc000a78010ed0fc71164cc7065ea0ff5261b934a3f70875c4429992",
+      "ml-dsa-65-empty-tampered.xml": "e6dc0eaa09000938661fab666842dbd8cc4086068358cdf2716d211229a901a1",
+      "ml-kem-768-private.pem": "65c3f0367479500433386ef1b45e6e09554837f1483838784398b24776440ecb",
+      "rsa-gcm-tampered.xml": "dd8eecf8d442f6c489b5374655004b2eb51dcf1758310be84b18f28486d63533",
+      "control.crt": "643b1c62455098494499034f6d540687dab5229a876831b25634b5682975392b"
+    },
+    "node-signatures": {
+      "runtime": "v24.13.0",
+      "openssl": "3.5.4",
+      "library": "6.4.0",
+      "classical_tampering_rejected": true,
+      "results": [
+        {
+          "id": "rsa-control",
+          "uri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "context": "",
+          "result": "verified"
+        },
+        {
+          "id": "ml-dsa-44-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44' is not supported"
+        },
+        {
+          "id": "ml-dsa-44-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44' is not supported"
+        },
+        {
+          "id": "ml-dsa-65-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65' is not supported"
+        },
+        {
+          "id": "ml-dsa-65-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65' is not supported"
+        },
+        {
+          "id": "ml-dsa-87-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87' is not supported"
+        },
+        {
+          "id": "ml-dsa-87-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87' is not supported"
+        },
+        {
+          "id": "slh-dsa-sha2-128s-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128s",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128s' is not supported"
+        },
+        {
+          "id": "slh-dsa-sha2-128s-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128s",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128s' is not supported"
+        },
+        {
+          "id": "slh-dsa-sha2-128f-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128f",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128f' is not supported"
+        },
+        {
+          "id": "slh-dsa-sha2-128f-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128f",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128f' is not supported"
+        },
+        {
+          "id": "slh-dsa-sha2-192s-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s' is not supported"
+        },
+        {
+          "id": "slh-dsa-sha2-192s-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s' is not supported"
+        },
+        {
+          "id": "slh-dsa-sha2-192f-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f' is not supported"
+        },
+        {
+          "id": "slh-dsa-sha2-192f-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f' is not supported"
+        },
+        {
+          "id": "slh-dsa-sha2-256s-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s' is not supported"
+        },
+        {
+          "id": "slh-dsa-sha2-256s-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s' is not supported"
+        },
+        {
+          "id": "slh-dsa-sha2-256f-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f' is not supported"
+        },
+        {
+          "id": "slh-dsa-sha2-256f-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f' is not supported"
+        },
+        {
+          "id": "slh-dsa-shake-128s-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128s",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128s' is not supported"
+        },
+        {
+          "id": "slh-dsa-shake-128s-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128s",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128s' is not supported"
+        },
+        {
+          "id": "slh-dsa-shake-128f-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128f",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128f' is not supported"
+        },
+        {
+          "id": "slh-dsa-shake-128f-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128f",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128f' is not supported"
+        },
+        {
+          "id": "slh-dsa-shake-192s-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s' is not supported"
+        },
+        {
+          "id": "slh-dsa-shake-192s-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s' is not supported"
+        },
+        {
+          "id": "slh-dsa-shake-192f-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f' is not supported"
+        },
+        {
+          "id": "slh-dsa-shake-192f-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f' is not supported"
+        },
+        {
+          "id": "slh-dsa-shake-256s-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s' is not supported"
+        },
+        {
+          "id": "slh-dsa-shake-256s-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s' is not supported"
+        },
+        {
+          "id": "slh-dsa-shake-256f-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f",
+          "context": "",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f' is not supported"
+        },
+        {
+          "id": "slh-dsa-shake-256f-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f",
+          "context": "786d6c736563",
+          "result": "unsupported",
+          "diagnostic": "signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f' is not supported"
+        }
+      ]
+    },
+    "node-encryption": {
+      "library": "xml-encryption",
+      "version": "6.0.2",
+      "results": [
+        {
+          "id": "rsa-gcm",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": true
+        },
+        {
+          "id": "rsa-cbc",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": false
+        },
+        {
+          "id": "ml-kem-direct",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "key encryption algorithm http://www.w3.org/2026/08/xmldsig-more#ml-kem-768 not supported"
+        },
+        {
+          "id": "ml-kem-ghc",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "key encryption algorithm http://www.w3.org/2010/xmlsec-ghc#generic-hybrid not supported"
+        }
+      ]
+    },
+    "go-signatures": {
+      "library": "goxmldsig",
+      "results": [
+        {
+          "actual_pq_key": false,
+          "id": "rsa-control",
+          "operation": "verify",
+          "result": "verified",
+          "tampered_rejected": true
+        },
+        {
+          "actual_pq_key": true,
+          "diagnostic": "Unknown signature method: http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65",
+          "id": "ml-dsa-65-empty",
+          "operation": "verify",
+          "result": "rejected"
+        }
+      ]
+    },
+    "go-encryption": {
+      "library": "crewjam/xmlenc",
+      "results": [
+        {
+          "actual_pq_key": false,
+          "id": "rsa-gcm",
+          "operation": "decrypt",
+          "result": "decrypted",
+          "tampered_rejected": true,
+          "wrong_key_rejected": true
+        },
+        {
+          "actual_pq_key": false,
+          "id": "rsa-cbc",
+          "operation": "decrypt",
+          "result": "decrypted",
+          "tampered_rejected": false,
+          "wrong_key_rejected": true
+        },
+        {
+          "actual_pq_key": true,
+          "diagnostic": "algorithm is not implemented: http://www.w3.org/2026/08/xmldsig-more#ml-kem-768",
+          "id": "ml-kem-direct",
+          "operation": "decrypt",
+          "result": "rejected"
+        },
+        {
+          "actual_pq_key": true,
+          "diagnostic": "algorithm is not implemented: http://www.w3.org/2010/xmlsec-ghc#generic-hybrid",
+          "id": "ml-kem-ghc",
+          "operation": "decrypt",
+          "result": "rejected"
+        }
+      ]
+    },
+    "php-signatures": {
+      "results": [
+        {
+          "library": "xmlseclibs",
+          "id": "rsa-control",
+          "operation": "verify",
+          "actual_pq_key": false,
+          "result": "verified",
+          "tampered_rejected": true
+        },
+        {
+          "library": "xmlseclibs",
+          "id": "ml-dsa-65-empty",
+          "operation": "verify",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "Exception: Invalid Key Type"
+        },
+        {
+          "library": "simplesamlphp",
+          "id": "rsa-control",
+          "operation": "verify",
+          "actual_pq_key": false,
+          "result": "verified",
+          "tampered_rejected": true
+        },
+        {
+          "library": "simplesamlphp",
+          "id": "ml-dsa-65-empty",
+          "operation": "verify",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "SimpleSAML\\XMLSecurity\\Exception\\UnsupportedAlgorithmException: Unknown or unsupported algorithm: 'http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65'."
+        }
+      ]
+    },
+    "php-encryption": {
+      "results": [
+        {
+          "library": "xmlseclibs",
+          "id": "rsa-gcm",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": true
+        },
+        {
+          "library": "xmlseclibs",
+          "id": "rsa-cbc",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "rejected",
+          "diagnostic": "Exception: Data encryption algorithm is not allowed: 'http://www.w3.org/2001/04/xmlenc#aes256-cbc'"
+        },
+        {
+          "library": "xmlseclibs",
+          "id": "ml-kem-direct",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "Exception: Invalid Key Type"
+        },
+        {
+          "library": "xmlseclibs",
+          "id": "ml-kem-ghc",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "Exception: Invalid Key Type"
+        },
+        {
+          "library": "simplesamlphp",
+          "id": "rsa-gcm",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": true
+        },
+        {
+          "library": "simplesamlphp",
+          "id": "rsa-cbc",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": false
+        },
+        {
+          "library": "simplesamlphp",
+          "id": "ml-kem-direct",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "SimpleSAML\\XMLSecurity\\Exception\\UnsupportedAlgorithmException: Unknown or unsupported algorithm: 'http://www.w3.org/2026/08/xmldsig-more#ml-kem-768'."
+        },
+        {
+          "library": "simplesamlphp",
+          "id": "ml-kem-ghc",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "SimpleSAML\\XMLSecurity\\Exception\\UnsupportedAlgorithmException: Unknown or unsupported algorithm: 'http://www.w3.org/2010/xmlsec-ghc#generic-hybrid'."
+        }
+      ]
+    },
+    "dotnet": {
+      "runtime": "10.0.15",
+      "mldsa_supported": false,
+      "mlkem_supported": false,
+      "results": [
+        {
+          "id": "rsa-control",
+          "operation": "verify",
+          "actual_pq_key": false,
+          "result": "verified"
+        },
+        {
+          "id": "ml-dsa-65-empty",
+          "operation": "verify",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "ArgumentNullException: Value cannot be null. (Parameter 'key')"
+        },
+        {
+          "id": "rsa-gcm",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "rejected",
+          "diagnostic": "CryptographicException: Symmetric algorithm is not specified. If the application has been trimmed, ensure the required algorithm implementations are preserved."
+        },
+        {
+          "id": "rsa-cbc",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true
+        },
+        {
+          "id": "ml-kem-direct",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "PlatformNotSupportedException: Algorithm 'MLKem' is not supported on this platform."
+        },
+        {
+          "id": "ml-kem-ghc",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "PlatformNotSupportedException: Algorithm 'MLKem' is not supported on this platform."
+        }
+      ]
+    },
+    "shibboleth-signatures": {
+      "library": "XML-Security-C 3.0.0",
+      "scope": "Actual fixture public-key certificates supplied in KeyInfo",
+      "classical_tampering_rejected": true,
+      "results": [
+        {
+          "id": "rsa-control",
+          "uri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "context": "",
+          "result": "verified"
+        },
+        {
+          "id": "ml-dsa-65-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65",
+          "context": "",
+          "result": "rejected",
+          "diagnostic": "DSIGSignature::verify() - no verification key loaded and cannot determine from KeyInfoResolver"
+        }
+      ]
+    },
+    "shibboleth-encryption": {
+      "library": "shibboleth",
+      "results": [
+        {
+          "id": "rsa-gcm",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": true
+        },
+        {
+          "id": "rsa-cbc",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": false
+        },
+        {
+          "id": "ml-kem-direct",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "XML-Security-C keyDER returned null for actual recipient key type ML-KEM-768"
+        },
+        {
+          "id": "ml-kem-ghc",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "XML-Security-C keyDER returned null for actual recipient key type ML-KEM-768"
+        }
+      ]
+    },
+    "python-signatures": {
+      "signxml": "5.4.0",
+      "xmlsec": "1.3.18",
+      "libxmlsec": [
+        1,
+        3,
+        13
+      ],
+      "scope": "Forward XML verification and altered-payload rejection; supported SignXML ML-DSA also signs with independent reverse verification",
+      "results": [
+        {
+          "id": "rsa-control",
+          "uri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "context": "",
+          "library": "signxml",
+          "result": "verified",
+          "tampered_payload_rejected": true
+        },
+        {
+          "id": "ml-dsa-44-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44",
+          "context": "",
+          "library": "signxml",
+          "result": "verified",
+          "tampered_payload_rejected": true,
+          "reverse": "SignXML signs; independent reference digest and PyCryptodome signature verified"
+        },
+        {
+          "id": "ml-dsa-44-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "verified",
+          "tampered_payload_rejected": true,
+          "reverse": "SignXML signs; independent reference digest and PyCryptodome signature verified"
+        },
+        {
+          "id": "ml-dsa-65-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65",
+          "context": "",
+          "library": "signxml",
+          "result": "verified",
+          "tampered_payload_rejected": true,
+          "reverse": "SignXML signs; independent reference digest and PyCryptodome signature verified"
+        },
+        {
+          "id": "ml-dsa-65-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "verified",
+          "tampered_payload_rejected": true,
+          "reverse": "SignXML signs; independent reference digest and PyCryptodome signature verified"
+        },
+        {
+          "id": "ml-dsa-87-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87",
+          "context": "",
+          "library": "signxml",
+          "result": "verified",
+          "tampered_payload_rejected": true,
+          "reverse": "SignXML signs; independent reference digest and PyCryptodome signature verified"
+        },
+        {
+          "id": "ml-dsa-87-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "verified",
+          "tampered_payload_rejected": true,
+          "reverse": "SignXML signs; independent reference digest and PyCryptodome signature verified"
+        },
+        {
+          "id": "slh-dsa-sha2-128s-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128s",
+          "context": "",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-sha2-128s-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128s",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-sha2-128f-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128f",
+          "context": "",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-sha2-128f-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128f",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-sha2-192s-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s",
+          "context": "",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-sha2-192s-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-sha2-192f-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f",
+          "context": "",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-sha2-192f-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-sha2-256s-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s",
+          "context": "",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-sha2-256s-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-sha2-256f-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f",
+          "context": "",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-sha2-256f-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-shake-128s-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128s",
+          "context": "",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-shake-128s-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128s",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-shake-128f-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128f",
+          "context": "",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-shake-128f-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128f",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-shake-192s-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s",
+          "context": "",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-shake-192s-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-shake-192f-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f",
+          "context": "",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-shake-192f-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-shake-256s-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s",
+          "context": "",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-shake-256s-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-shake-256f-empty",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f",
+          "context": "",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "slh-dsa-shake-256f-786d6c736563",
+          "uri": "http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f",
+          "context": "786d6c736563",
+          "library": "signxml",
+          "result": "unsupported",
+          "diagnostic": "URI absent from SignXML SignatureMethod enum"
+        },
+        {
+          "id": "rsa-control",
+          "library": "python-xmlsec",
+          "actual_pq_key": false,
+          "result": "verified",
+          "tampered_rejected": true
+        },
+        {
+          "id": "ml-dsa-65-empty",
+          "library": "python-xmlsec",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "Error: (1, 'cannot load key')"
+        }
+      ]
+    },
+    "python-actual-signatures": {
+      "library": "python-xmlsec",
+      "version": "1.3.18",
+      "results": [
+        {
+          "id": "rsa-control",
+          "library": "python-xmlsec",
+          "actual_pq_key": false,
+          "result": "verified",
+          "tampered_rejected": true
+        },
+        {
+          "id": "ml-dsa-65-empty",
+          "library": "python-xmlsec",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "Error: (1, 'cannot load key')"
+        }
+      ]
+    },
+    "python-encryption": {
+      "library": "python-xmlsec",
+      "version": "1.3.18",
+      "results": [
+        {
+          "id": "rsa-gcm",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": true
+        },
+        {
+          "id": "rsa-cbc",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": false
+        },
+        {
+          "id": "ml-kem-direct",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "Error: (1, 'cannot load key')"
+        },
+        {
+          "id": "ml-kem-ghc",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "Error: (1, 'cannot load key')"
+        }
+      ]
+    },
+    "libxmlsec-encryption": {
+      "library": "libxmlsec",
+      "results": [
+        {
+          "id": "rsa-gcm",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": true
+        },
+        {
+          "id": "rsa-cbc",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": false
+        },
+        {
+          "id": "ml-kem-direct",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": true
+        },
+        {
+          "id": "ml-kem-ghc",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "func=xmlSecTransformNodeRead:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/transforms.c:line=1655:obj=unknown:subj=xmlSecTransformIdListFindByHref:error=1:xmlsec library function failed:href=http://www.w3.org/2010/xmlsec-ghc#generic-hybrid\nfunc=xmlSecTransformCtxNodeRead:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/transforms.c:line=847:obj=EncryptionMethod:subj=xmlSecTransformNodeRead:error=1:xmlsec library function failed: \nfunc=xmlSecEncCtxEncDataNodeRead:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/xmlenc.c:line=782:obj=EncryptionMethod:subj=xmlSecTransformCtxNodeRead:error=1:xmlsec library function failed: \nfunc=xmlSecEncCtxEncryptOrDecryptToBuffer:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/xmlenc.c:line=635:obj=unknown:subj=xmlSecEncCtxEncDataNodeRead:error=1:xmlsec library function failed: \nfunc=xmlSecKeysMngrGetKey:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/keys.c:line=1345:obj=unknown:subj=unknown:error=45:key is not found:details=NULL\nfunc=xmlSecEncCtxEncDataNodeRead:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/xmlenc.c:line=826:obj=unknown:subj=unknown:error=45:key is not found:encMethod=aes256-gcm\nfunc=xmlSecEncCtxEncryptOrDecryptToBuffer:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/xmlenc.c:line=635:obj=unknown:subj=xmlSecEncCtxEncDataNodeRead:error=1:xmlsec library function failed: \nfunc=xmlSecEncCtxDecrypt:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/xmlenc.c:line=547:obj=unknown:subj=xmlSecEncCtxDecryptToBuffer:error=1:xmlsec library function failed: \nError: failed to decrypt file\nFailure reason: KEY-NOT-FOUND\nError: failed to decrypt file \"<fixtures>/ml-kem-ghc.xml\""
+        }
+      ]
+    },
+    "libxmlsec-signatures": {
+      "results": [
+        {
+          "id": "rsa-control",
+          "result": "verified",
+          "tampered_rejected": true
+        },
+        {
+          "id": "ml-dsa-65-empty",
+          "result": "verified",
+          "tampered_rejected": true
+        }
+      ]
+    },
+    "xml-sec-encryption": {
+      "library": "xml-sec",
+      "results": [
+        {
+          "id": "rsa-gcm",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": true
+        },
+        {
+          "id": "rsa-cbc",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": false
+        },
+        {
+          "id": "ml-kem-direct",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": true
+        },
+        {
+          "id": "ml-kem-ghc",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "Error: template requests unknown KeyName for supplied RSA private key"
+        }
+      ]
+    },
+    "xml-sec-signatures": {
+      "results": [
+        {
+          "id": "rsa-control",
+          "result": "verified",
+          "tampered_rejected": true
+        },
+        {
+          "id": "ml-dsa-65-empty",
+          "result": "verified",
+          "tampered_rejected": true
+        }
+      ]
+    },
+    "bergshamra-encryption": {
+      "library": "bergshamra",
+      "results": [
+        {
+          "id": "rsa-gcm",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": true
+        },
+        {
+          "id": "rsa-cbc",
+          "operation": "decrypt",
+          "actual_pq_key": false,
+          "result": "decrypted",
+          "wrong_key_rejected": true,
+          "tampered_rejected": false
+        },
+        {
+          "id": "ml-kem-direct",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "Error: key error: unable to auto-detect key format from PEM data"
+        },
+        {
+          "id": "ml-kem-ghc",
+          "operation": "decrypt",
+          "actual_pq_key": true,
+          "result": "rejected",
+          "diagnostic": "Error: key error: unable to auto-detect key format from PEM data"
+        }
+      ]
+    },
+    "bergshamra-signatures": {
+      "results": [
+        {
+          "id": "rsa-control",
+          "result": "verified",
+          "tampered_rejected": true
+        },
+        {
+          "id": "ml-dsa-65-empty",
+          "result": "verified",
+          "tampered_rejected": true
+        }
+      ]
+    },
+    "santuario-signatures": {
+      "pair": "SignXML 5.4.0 / Santuario PR #651",
+      "results": [
+        {
+          "id": "control-rsa-sha256",
+          "result": "bidirectional",
+          "forward": "SignXML produces; Santuario verifies",
+          "reverse": "Santuario produces; SignXML verifies",
+          "negatives": [
+            "payload",
+            "signature",
+            "wrong-key"
+          ]
+        },
+        {
+          "id": "ml-dsa-44-empty",
+          "result": "bidirectional",
+          "forward": "SignXML produces; Santuario verifies",
+          "reverse": "Santuario produces; SignXML verifies",
+          "negatives": [
+            "payload",
+            "signature",
+            "wrong-key"
+          ]
+        },
+        {
+          "id": "ml-dsa-65-empty",
+          "result": "bidirectional",
+          "forward": "SignXML produces; Santuario verifies",
+          "reverse": "Santuario produces; SignXML verifies",
+          "negatives": [
+            "payload",
+            "signature",
+            "wrong-key"
+          ]
+        },
+        {
+          "id": "ml-dsa-87-empty",
+          "result": "bidirectional",
+          "forward": "SignXML produces; Santuario verifies",
+          "reverse": "Santuario produces; SignXML verifies",
+          "negatives": [
+            "payload",
+            "signature",
+            "wrong-key"
+          ]
+        }
+      ]
+    },
+    "santuario-encryption": {
+      "results": [
+        {
+          "id": "rsa-gcm",
+          "result": "decrypted",
+          "diagnostic": "wrong key and applicable GCM tampering rejected"
+        },
+        {
+          "id": "rsa-cbc",
+          "result": "decrypted",
+          "diagnostic": "wrong key and applicable GCM tampering rejected"
+        },
+        {
+          "id": "ml-kem-direct",
+          "result": "rejected",
+          "diagnostic": "org.apache.xml.security.encryption.XMLEncryptionException: unable to extract KTS secret: unwrap data must be at least 16 bytes Original Exception was java.security.InvalidKeyException: unable to extract KTS secret: unwrap data must be at least 16 bytes"
+        },
+        {
+          "id": "ml-kem-ghc",
+          "result": "decrypted",
+          "diagnostic": "wrong key and applicable GCM tampering rejected"
+        }
+      ]
+    },
+    "libxmlsec-roundtrip": {
+      "bidirectional": true,
+      "wrong_key_and_ciphertext_negatives": true
+    },
+    "santuario-roundtrip": {
+      "bidirectional": true,
+      "wrong_key_and_ciphertext_negatives": true
+    },
+    "native-kem-pair": {
+      "profile": "direct ML-KEM-768 + AES-256-GCM",
+      "results": [
+        {
+          "id": "libxmlsec-to-rust",
+          "result": "bidirectional",
+          "independent_python_decryption": true,
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "rust-to-libxmlsec",
+          "result": "bidirectional",
+          "independent_python_decryption": true,
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "gcm-tag"
+          ]
+        }
+      ]
+    }
+  },
+  "validation": {
+    "live_suite": {
+      "passed": 34,
+      "xfailed": 26
+    },
+    "full_suite": {
+      "passed": 985,
+      "skipped": 1,
+      "xfailed": 27
+    },
+    "command": "PQC_EXCHANGE_RUN=1 uv run --locked pytest -q",
+    "environment": "macOS; matching OpenSSL 3.6 CLI/libcrypto; JDK 25; external tool paths as documented"
+  }
+}

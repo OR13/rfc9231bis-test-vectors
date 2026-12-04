@@ -1,0 +1,181 @@
+"""Opt-in live exchanges with actual PQ keys, not RSA dispatch substitutes.
+
+PQC_EXCHANGE_RUN=1 enables the suite. Missing tools/builds then FAIL setup;
+only specific, observed native capability rejections become expected failures.
+"""
+import json
+import hashlib
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+from lxml import etree
+import pytest
+
+from scripts.pqc_audit.exchanges import generate
+from xmlsec_vectors.common import ROOT, DS
+
+pytestmark=[pytest.mark.external_xml,pytest.mark.skipif(os.environ.get('PQC_EXCHANGE_RUN')!='1',reason='Opt in with PQC_EXCHANGE_RUN=1 and provision pinned runtimes')]
+TARGETS=['node','go','xmlseclibs','simplesamlphp','dotnet','shibboleth','python-xmlsec','signxml','libxmlsec','santuario','xml-sec','bergshamra']
+ENCRYPTORS=[t for t in TARGETS if t!='signxml']  # SignXML has no XML Encryption API.
+
+
+@pytest.fixture(scope='module')
+def live_matrix(tmp_path_factory):
+    work=tmp_path_factory.mktemp('cross-stack-exchanges');fixtures=work/'fixtures';generate(fixtures)
+    base=Path(os.environ.get('PQC_AUDIT_HOME',ROOT/'.interop/pqc-audit')).resolve()
+    script=ROOT/'scripts/pqc_audit';report={};env=os.environ.copy()
+    report['fixture_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in fixtures.iterdir() if p.is_file()}
+    env['PYTHONPATH']=str(ROOT)
+    env['NODE_PATH']=str(base/'node/node_modules')
+    env['DYLD_LIBRARY_PATH']=str(base/'xml-security-c-3.0.0/xsec/.libs')
+    env['DOTNET_CLI_TELEMETRY_OPTOUT']='1'
+    def command(argv,cwd=ROOT):
+        p=subprocess.run(list(map(str,argv)),cwd=cwd,env=env,capture_output=True,text=True,timeout=240)
+        assert p.returncode==0, f'{argv}\nexit={p.returncode}\n{p.stdout[-6000:]}\n{p.stderr[-6000:]}'
+        return p.stdout
+    def capture(name,argv,cwd=ROOT):
+        text=command(argv,cwd);report[name]=json.loads(text[text.index('{'):]);return report[name]
+    def runpy(name,file,*args):return capture(name,[sys.executable,script/file,*args])
+    capture('node-signatures',['node',script/'node.cjs',fixtures])
+    capture('node-encryption',['node',script/'exchange-node.cjs',fixtures])
+    capture('go-signatures',['go','run','-mod=readonly',script/'exchange-signatures.go',fixtures],base/'go')
+    capture('go-encryption',['go','run','-mod=readonly',script/'exchange-go.go',fixtures],base/'go')
+    capture('php-signatures',['php',script/'exchange-signatures.php',fixtures,base/'xmlseclibs',base/'php-xml-security'])
+    capture('php-encryption',['php',script/'exchange-php.php',fixtures,base/'xmlseclibs',base/'php-xml-security'])
+    shutil.copytree(script/'dotnet-exchanges',work/'dotnet')
+    capture('dotnet',[os.environ.get('PQC_DOTNET',str(base/'dotnet10/dotnet')),'run','--project',work/'dotnet','--',fixtures])
+    runpy('shibboleth-signatures','shibboleth.py',base/'shibboleth-check',fixtures,'--actual-keys')
+    runpy('shibboleth-encryption','exchange-native.py','shibboleth',base/'shibboleth-decrypt',fixtures)
+    capture('python-signatures',['uv','run','--with','signxml==5.4.0','python','-m','scripts.pqc_audit.python',fixtures])
+    actual=runpy('python-actual-signatures','exchange-python-signatures.py',fixtures)
+    report['python-signatures']['results']=[r for r in report['python-signatures']['results'] if r['library']!='python-xmlsec']+actual['results']
+    runpy('python-encryption','exchange-python.py',fixtures)
+    kem=os.environ['PQC_LIBXMLSEC_KEM']
+    runpy('libxmlsec-encryption','exchange-native.py','libxmlsec',kem,fixtures)
+    native=Path(os.environ.get('PQC_LIBXMLSEC_SIGNATURE',ROOT/'.interop/build-openssl/apps/xmlsec1'))
+    rust=Path(os.environ.get('PQC_RUST_XML',ROOT/'.interop/xml-sec/target/release/xmlsec1'))
+    berg=Path(os.environ.get('PQC_BERGSHAMRA',ROOT/'.interop/bergshamra/target/release/bergshamra'))
+    for name,binary in [('libxmlsec',native),('xml-sec',rust),('bergshamra',berg)]:
+        if name!='libxmlsec':runpy(name+'-encryption','exchange-native.py',name,binary,fixtures)
+        rows=[]
+        for case in ('rsa-control','ml-dsa-65-empty'):
+            root=etree.parse(str(fixtures/(case+'.xml'))).getroot();sig=root.find('{'+DS+'}Signature')
+            info=etree.SubElement(sig,'{'+DS+'}KeyInfo');etree.SubElement(info,'{'+DS+'}KeyName').text='fixture-key'
+            file=work/(case+'.xml');file.write_bytes(etree.tostring(root))
+            cmd=[binary,'--verify','--pubkey-pem:fixture-key',fixtures/(case+'.pem'),'--id-attr:ID','Envelope']
+            if name=='libxmlsec':cmd+=['--enabled-reference-uris','same-doc']
+            if name=='bergshamra':cmd=[binary,'verify','--key-name','fixture-key:'+str(fixtures/(case+'.pem')),'--trusted-keys-only']
+            cmd.append(file);command(cmd)
+            root.find('Payload').text='tampered';file.write_bytes(etree.tostring(root))
+            negative=subprocess.run(list(map(str,cmd)),capture_output=True,text=True,env=env,timeout=30)
+            assert negative.returncode>0,'native tampering accepted or process crashed'
+            rows.append(dict(id=case,result='verified',tampered_rejected=True))
+        report[name+'-signatures']={'results':rows}
+    maven=os.environ.get('PQC_MAVEN','mvn')
+    for folder,commit in [('xmlseclibs','67e191c1484a58dbc780fadacdb70f05e90ebac2'),('php-xml-security','fad3f9f3f8f3d75fc70eb3a7d09545009a36240d')]:
+        assert command(['git','rev-parse','HEAD'],base/folder).strip()==commit
+        command(['git','diff','--exit-code','HEAD','--','src'],base/folder)
+    for folder,commit in [('santuario','1dd5609f7f459e8d9c9f06197708185da546d0bc'),('santuario-kem/santuario','b1088723714ba8166d4d2002a6ecf14e5dd13de6')]:
+        assert command(['git','rev-parse','HEAD'],base/folder).strip()==commit
+        command(['git','diff','--exit-code','HEAD','--','src/main'],base/folder)
+    java=base/'santuario';kem_java=base/'santuario-kem/santuario'
+    shutil.copyfile(script/'PqcInteropTest.java',java/'src/test/java/org/apache/xml/security/test/dom/signature/PqcInteropTest.java')
+    command(['uv','run','--with','signxml==5.4.0','python','-m','scripts.pqc_audit.signxml_java','prepare',work/'java'])
+    command([maven,'-B','-f',java/'pom.xml','-Dtest=PqcInteropTest',f'-Dinterop.dir={work / "java"}','test'])
+    capture('santuario-signatures',['uv','run','--with','signxml==5.4.0','python','-m','scripts.pqc_audit.signxml_java','verify',work/'java'])
+    shutil.copyfile(script/'ExchangeEncryptionTest.java',kem_java/'src/test/java/org/apache/xml/security/test/dom/encryption/ExchangeEncryptionTest.java')
+    command([maven,'-B','-f',kem_java/'pom.xml','-P','bouncycastle','-Dtest=ExchangeEncryptionTest',f'-Dexchange.dir={fixtures}','test'])
+    for source,name in [(java,'PqcInteropTest'),(kem_java,'ExchangeEncryptionTest')]:
+        files=list((source/'target/surefire-reports').glob('TEST-*.'+name+'.xml'));assert len(files)==1
+        suite=etree.parse(str(files[0])).getroot()
+        assert suite.get('tests')=='1' and all(suite.get(k)=='0' for k in ('errors','failures','skipped')),suite.attrib
+    rows=[]
+    for line in (fixtures/'santuario-encryption.tsv').read_text().splitlines()[1:]:
+        case,result,diagnostic=line.split('\t',2);rows.append(dict(id=case,result=result,diagnostic=diagnostic))
+    report['santuario-encryption']={'results':rows}
+    # Fresh producer/consumer checks in both directions, not just corpus reads.
+    command([sys.executable,'-m','scripts.check_libxmlsec_mlkem',kem,work/'native-kem-roundtrip'])
+    report['libxmlsec-roundtrip']={'bidirectional':True,'wrong_key_and_ciphertext_negatives':True}
+    env['MAVEN']=maven;env['SANTUARIO_SOURCE']=str(kem_java)
+    command([ROOT/'scripts/santuario/run.sh',work/'santuario-roundtrip'])
+    reports=work/'santuario-roundtrip/santuario/target/surefire-reports'
+    for name,tests in [('SantuarioInteropFixtureTest','1'),('PythonReverseInteropTest','5')]:
+        files=list(reports.glob('TEST-*.'+name+'.xml'));assert len(files)==1
+        suite=etree.parse(str(files[0])).getroot()
+        assert suite.get('tests')==tests and all(suite.get(k)=='0' for k in ('errors','failures','skipped')),suite.attrib
+    report['santuario-roundtrip']={'bidirectional':True,'wrong_key_and_ciphertext_negatives':True}
+    capture('native-kem-pair',[sys.executable,'-m','scripts.pqc_audit.native_kem_pair',kem,rust,work/'native-kem-pair'])
+    dest=Path(os.environ.get('PQC_EXCHANGE_REPORT',str(base/'live-exchanges.json')))
+    dest.write_text(json.dumps(report,indent=2)+'\n')
+    return report
+
+
+def result(report,target,operation,case):
+    if target=='dotnet':key='dotnet'
+    elif target in ('xmlseclibs','simplesamlphp'):key='php-'+operation
+    elif target in ('signxml','python-xmlsec'):key='python-'+operation
+    else:key=target+'-'+operation
+    rows=report[key]['results']
+    if target in ('xmlseclibs','simplesamlphp','signxml') or (target=='python-xmlsec' and operation=='signatures'):
+        rows=[r for r in rows if r.get('library')==target]
+    matches=[r for r in rows if r['id']==case and (target!='dotnet' or r['operation']==('verify' if operation=='signatures' else 'decrypt'))]
+    assert len(matches)==1,(target,operation,case,rows)
+    return matches[0]
+
+
+@pytest.mark.parametrize('target',TARGETS)
+def test_classical_signature_control(live_matrix,target):
+    case='control-rsa-sha256' if target=='santuario' else 'rsa-control'
+    assert result(live_matrix,target,'signatures',case)['result'] in ('verified','bidirectional')
+
+
+@pytest.mark.parametrize('target',TARGETS)
+def test_actual_ml_dsa_signature(live_matrix,target):
+    row=result(live_matrix,target,'signatures','ml-dsa-65-empty')
+    if row['result'] in ('verified','bidirectional'):return
+    known={
+        'node':r'signature algorithm .* not supported', 'go':r'Unknown signature method:',
+        'xmlseclibs':r'Invalid Key Type','simplesamlphp':r'Unknown or unsupported algorithm:',
+        'dotnet':r'ArgumentNullException:.*key','shibboleth':r'no verification key loaded',
+        'python-xmlsec':r'cannot (read|load) key',
+    }
+    assert target in known and re.search(known[target],row.get('diagnostic','')),row
+    pytest.xfail(f'{target}: {row["diagnostic"]}')
+
+
+@pytest.mark.parametrize('target',ENCRYPTORS)
+def test_classical_encryption_control(live_matrix,target):
+    case='rsa-cbc' if target=='dotnet' else 'rsa-gcm'
+    assert result(live_matrix,target,'encryption',case)['result']=='decrypted'
+
+
+@pytest.mark.parametrize('target',ENCRYPTORS)
+@pytest.mark.parametrize('case',['ml-kem-direct','ml-kem-ghc'])
+def test_actual_ml_kem_ciphertext(live_matrix,target,case):
+    row=result(live_matrix,target,'encryption',case)
+    if row['result']=='decrypted':return
+    known={
+        'node':r'(not supported|not secure)', 'go':r'algorithm is not implemented:',
+        'xmlseclibs':r'Invalid Key Type','simplesamlphp':r'Unknown or unsupported algorithm:',
+        'dotnet':r'PlatformNotSupportedException:', 'shibboleth':r'keyDER returned null.*ML-KEM',
+        'python-xmlsec':r'cannot (read|load) key',
+        'libxmlsec':r'href=http://www.w3.org/2010/xmlsec-ghc#generic-hybrid', 'santuario':r'unwrap data must be at least 16 bytes',
+        'xml-sec':r'(unknown KeyName|unsupported private key)', 'bergshamra':r'unable to auto-detect key format',
+    }
+    assert row['result']=='rejected' and re.search(known[target],row.get('diagnostic','')),row
+    pytest.xfail(f'{target}/{case}: {row["diagnostic"]}')
+
+
+@pytest.mark.parametrize('target',['libxmlsec','santuario'])
+def test_fresh_bidirectional_encryption(live_matrix,target):
+    assert live_matrix[target+'-roundtrip']=={'bidirectional':True,'wrong_key_and_ciphertext_negatives':True}
+
+
+def test_native_pq_encryption_pair(live_matrix):
+    rows=live_matrix['native-kem-pair']['results']
+    assert {r['id'] for r in rows}=={'libxmlsec-to-rust','rust-to-libxmlsec'}
+    assert all(r['result']=='bidirectional' and r['independent_python_decryption'] for r in rows)
