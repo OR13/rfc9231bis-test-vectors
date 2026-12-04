@@ -73,6 +73,7 @@ def test_extended_xml_adapter(v):
     'http://www.w3.org/2006/12/xmlc12n11#WithComments',
     'http://www.w3.org/2006/12/xml-c14n11#',
     'http://www.w3.org/TR/2001/10/xml-exc-c14n#',
+    'http://www.w3.org/TR/2001/10/xml-exc-c14n#WithComments',
 ])
 def test_unrecognized_canonicalization_uri(uri):
     from signxml import XMLSigner

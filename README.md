@@ -86,6 +86,19 @@ The recorded full suite has **944 passed, 1 skipped, and 1 expected failure**. [
 
 ## Confirmed interoperability
 
+The [December 4 cross-stack audit](docs/pqc-interop-audit.md) adds executed
+Santuario ML-DSA and SignXML 5.4.0 results, capability probes for native
+Shibboleth/.NET/PHP/Node/Go, and both directions of the native ML-KEM profile
+mismatch. Unsupported results and remaining work are tracked in issues #3–#10.
+
+The [live exchange suite](docs/pqc-exchanges.md) exercises actual PQ keys and
+complete messages across these stacks, adds direct SignXML/Santuario signing
+and libxmlsec/Rust encryption pairings, and reports missing native capabilities
+as explicit expected failures.
+
+Explore the [rendered ML-DSA / ML-KEM interop chart](https://or13.github.io/rfc9231bis-test-vectors/)
+on GitHub Pages, or [build the dashboard locally](site/README.md).
+
 Counts refer to the fixture sets in each report; they overlap and should not be added together.
 
 | Implementation | Executed result | Limitations |

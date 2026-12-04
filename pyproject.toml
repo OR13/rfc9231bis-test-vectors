@@ -14,4 +14,4 @@ dependencies = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-markers = ["native_xml: requires the pinned upstream libxmlsec CLI build"]
+markers = ["native_xml: requires the pinned upstream libxmlsec CLI build", "external_xml: opt-in live cross-stack exchanges requiring pinned external runtimes"]

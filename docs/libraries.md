@@ -1,5 +1,9 @@
 # Open-source cross-testing options
 
+The [December 4 audit](pqc-interop-audit.md) supersedes the candidate-only
+Santuario descriptions below with executed ML-DSA/ML-KEM results and adds
+Shibboleth, .NET, PHP, Node, Go and newer SignXML capability checks.
+
 Investigated November 24, 2026. A crypto primitive implementation does not automatically recognize an XML algorithm URI or implement its parameter rules. Actual test results below apply to the versions in [verification.json](verification.json).
 
 | Library | What it contributes | Status in this repository |

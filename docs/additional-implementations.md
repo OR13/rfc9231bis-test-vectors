@@ -1,5 +1,9 @@
 # Additional PQ XML implementations
 
+Update: the [December 4 audit](pqc-interop-audit.md) executes Santuario
+ML-DSA-44/65/87 cross-tests and records context limitations. The Santuario
+candidate-only assessment below is the historical November 24 result.
+
 Research and execution on 2026-11-24. Results below use original draft-11 algorithm URIs and SignatureContext elements; no URI aliases or context-element rewrites were made. Search indexes were stale for two projects, so conclusions use pinned repository source and actual runs.
 
 | Implementation | Evidence and result |
