@@ -1,7 +1,8 @@
 # Santuario ML-KEM-768 XML Encryption cross-test
 
-This is one **Java → Python** XML Encryption test, not a general decryptor,
-a check of every URI, or evidence of a released Santuario implementation.
+This tests one ML-KEM-768 XML Encryption profile in both directions, not a
+general decryptor, a check of every URI, or evidence of a released Santuario
+implementation. The stored fixture is Java → Python.
 
 - Producer: [Apache Santuario PR #652](https://github.com/apache/santuario-xml-security-java/pull/652),
   pinned to `b1088723714ba8166d4d2002a6ecf14e5dd13de6`, DOM `XMLCipher`, Java 21,
@@ -35,8 +36,13 @@ scripts/santuario/run.sh /tmp/santuario-mlkem-interop
 ```
 
 Choose a new output directory. The launcher fetches the exact revision into
-that directory, copies in the corpus's synthetic fixture producer, runs it,
-and passes the emitted XML to the independent consumer. The CEK, KEM
+that directory, copies in both synthetic interop tests, runs them,
+and passes the Java-emitted XML to the independent consumer. In the reverse
+direction Santuario generates a fresh key pair, hands only the public key to
+Python, and checks the exact decrypted bytes. It rejects the wrong recipient
+and changes to the encapsulation, wrapped key and GCM tag.
+Set `SANTUARIO_SOURCE` to an existing local Git clone containing the pinned
+commit for an offline source fetch. The CEK, KEM
 encapsulation and GCM IV are randomized; regeneration should pass but is
 not expected to match the checked-in ciphertext byte for byte. The corpus
 keys and XML are public, synthetic test material; do not use them for secrets.

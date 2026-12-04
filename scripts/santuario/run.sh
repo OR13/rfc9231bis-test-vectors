@@ -13,17 +13,22 @@ source_dir="$output/santuario"
 revision=b1088723714ba8166d4d2002a6ecf14e5dd13de6
 
 git init -q "$source_dir"
-git -C "$source_dir" fetch --depth=1 https://github.com/apache/santuario-xml-security-java.git "$revision"
+git -C "$source_dir" fetch --depth=1 "${SANTUARIO_SOURCE:-https://github.com/apache/santuario-xml-security-java.git}" "$revision"
 git -C "$source_dir" checkout -q --detach FETCH_HEAD
 test "$(git -C "$source_dir" rev-parse HEAD)" = "$revision"
 
 cd "$corpus"
 uv run --locked python -m xmlsec_vectors.santuario_interop public-key "$output/recipient.der"
+mkdir "$output/reverse"
+cp "$corpus/scripts/santuario/produce_reverse_fixture.py" "$output/reverse/"
+python_path=$(uv run --locked python -c 'import sys; print(sys.executable)')
 cp "$corpus/scripts/santuario/SantuarioInteropFixtureTest.java" \
+    "$corpus/scripts/santuario/PythonReverseInteropTest.java" \
     "$source_dir/src/test/java/org/apache/xml/security/test/dom/encryption/"
 (
     cd "$source_dir"
-    "${MAVEN:-mvn}" "$@" -B -P bouncycastle -Dtest=SantuarioInteropFixtureTest \
-        "-Dsantuario.interop.dir=$output" test
+    "${MAVEN:-mvn}" "$@" -B -P bouncycastle -Dtest=SantuarioInteropFixtureTest,PythonReverseInteropTest \
+        "-Dsantuario.interop.dir=$output" "-Dinterop.dir=$output/reverse" \
+        "-Dinterop.python=$python_path" test
 )
 uv run --locked python -m xmlsec_vectors.santuario_interop verify "$output/ml-kem-768.xml"
