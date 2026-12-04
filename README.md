@@ -99,6 +99,9 @@ as explicit expected failures.
 Explore the [rendered ML-DSA / ML-KEM interop chart](https://or13.github.io/rfc9231bis-test-vectors/)
 on GitHub Pages, or [build the dashboard locally](site/README.md).
 
+AI agents and human contributors: see [CONTRIBUTING.md](CONTRIBUTING.md)
+for adding interop tests, recording evidence, and opening pull requests.
+
 Counts refer to the fixture sets in each report; they overlap and should not be added together.
 
 | Implementation | Executed result | Limitations |
