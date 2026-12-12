@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-12",
   "scope": "Actual PQ keys and complete synthetic XML messages; not end-to-end SAML or quantum-resistant metadata/PKI. Expected failures identify remaining capability gaps.",
   "provenance": {
-    "santuario_mldsa": "1dd5609f7f459e8d9c9f06197708185da546d0bc",
-    "santuario_mlkem": "b1088723714ba8166d4d2002a6ecf14e5dd13de6",
+    "santuario_mldsa": "e7839a5cb9c6e666af79d108a74758a9a12709d2",
+    "santuario_mlkem": "e7839a5cb9c6e666af79d108a74758a9a12709d2",
     "xmlseclibs": "67e191c1484a58dbc780fadacdb70f05e90ebac2",
     "simplesamlphp_xml_security": "fad3f9f3f8f3d75fc70eb3a7d09545009a36240d",
     "shibboleth_tar_sha256": "5976ba9e72cbb61bd70df3f91d064ffcec8d0b3ba39c5cf4856f96f9efeb9a76",
@@ -12,7 +12,17 @@
     "java_encryption_runtime": "openjdk 25.0.1 2025-10-21",
     "node_lock_sha256": "474a9473b388580479c323ce5beda680cfd0d6148a896dfc5d6c2f3b79597f66",
     "rust_xml_sec": "7d1795cd8a0747aac7cf224603d670502bc75935",
-    "bergshamra": "9fcc0c1e1cc0145fb0b8cf417aaa694a635f212c"
+    "bergshamra": "9fcc0c1e1cc0145fb0b8cf417aaa694a635f212c",
+    "santuario_source": "merged main, 4.0.5-SNAPSHOT; not a release",
+    "santuario_bouncycastle": "1.87",
+    "libxmlsec_kem_source": "eb3cd78a4731aaff7b69818d212071a6fd1d75fd",
+    "libxmlsec_kem_openssl": "3.6.4",
+    "libxmlsec_kem_options": [
+      "--enable-ml-dsa",
+      "--enable-slh-dsa",
+      "--enable-ml-kem"
+    ],
+    "libxmlsec_kem_executable_sha256": "75384fbc8f60974afea0772d33cb0d492c3cc7e4b77352d28a62fdaf0d2aabe1"
   },
   "live_exchanges": {
     "fixture_sha256": {
@@ -25,7 +35,7 @@
       "slh-dsa-sha2-128s-empty-tampered.xml": "b0807ec364ab32711eb13aeb7035d32923706c4046027997e10f1ec7dbead408",
       "slh-dsa-shake-128f-empty.pem": "629db23de53cac363af9446a0ed12ad5b840b70709cf69a0d2c77c7b48aee72a",
       "slh-dsa-shake-256f-786d6c736563.pem": "62daa9b89c7afd9c6b463005ef5ca031bea183ecfb70676921aff0c3ae891ee3",
-      "rsa-cbc.xml": "4b63e2bb0bd0ccc8bee1dabd31b88308ad38a07aaa528dad73b68090585233d5",
+      "rsa-cbc.xml": "c358426e994accdaa8bda9f0a2cd4d8207904424e5ad0a7b78f9a9da254d4d08",
       "slh-dsa-sha2-256s-786d6c736563.xml": "c6470350faf084ac39710d87c13e8878594f63051d24e0913a539de96ccf5d9e",
       "slh-dsa-shake-128s-empty.pem": "e882198fd4ec363bae220e0889c9850297d3ae1ec4bf898d3133fd1b5046c8e7",
       "control-public.pem": "9373a71d68e15fd0c872290beb1c9a56dc7ab01ae17f52aecacfb8291ac3f490",
@@ -48,7 +58,7 @@
       "slh-dsa-sha2-128f-empty.xml": "f029219362f9df75f49dcf69aff6d2285812cf8db494f8fada786a2912acce2e",
       "slh-dsa-shake-192s-786d6c736563-tampered.xml": "3ce26cf29ee1fb837a6715cf93ca091be68b51f2d6eeca1ff32c4ae3136db51e",
       "slh-dsa-shake-256s-786d6c736563.pem": "d72be9eca4513c83e1adf9230563d74092f3fa246b8a381f244dce531135a8a1",
-      "ml-kem-direct.xml": "ca0952fded57ae0ed6f127ce2d38b9f5ab92bf9cc6a7c79886b9f58c45f50ef4",
+      "ml-kem-direct.xml": "02e592bfb186bfe1490e98dd0c20a43a836055f81f78c3313782245cb136d8d1",
       "slh-dsa-sha2-128s-empty.xml": "9c89d23ee22bc1e54f4111ce380b7bb73b13ae6e1753c265f920fbd475cc78c4",
       "ml-dsa-65-786d6c736563-tampered.xml": "8359d61f5726841841335392318bd4f8786d300d34e7d0ac7e62cdccef4bd022",
       "slh-dsa-shake-128f-empty.xml": "c9e03e8ae37843c77cab23b53f7a5cc22ec349ef8f29b10b649c9dba3d00017c",
@@ -60,10 +70,10 @@
       "ml-dsa-44-786d6c736563-tampered.xml": "1e92420e87692cf02402094ae6f97e2b6a68d21283f5ff0776adc86fc11f2b9f",
       "slh-dsa-sha2-256s-empty-tampered.xml": "46db70bff81f632c3151ad88679fa9e062b63aee99e45ee4d77bd8c3cc42df91",
       "slh-dsa-sha2-128f-786d6c736563.xml": "25fe8ef3f9a93d81cf9fe12342b5af1700a3d04d5337a9f0b1f31dc8fc6c980a",
-      "ml-kem-direct-tampered.xml": "aafd7c0d6e00bdb65aaa9b4d8f0b9b40e4c1a0aec90fb6c842da437a983214c9",
+      "ml-kem-direct-tampered.xml": "63eab37789e25b6bb5870252153b2b1d57a2bba8efe3e274998ccb4a0852ca27",
       "slh-dsa-shake-128s-786d6c736563-tampered.xml": "04f410dbea9b264a45309aec42367e5c9821d9cc73eaa80ad4fe6f85c4d1719a",
       "slh-dsa-shake-128s-786d6c736563.pem": "e882198fd4ec363bae220e0889c9850297d3ae1ec4bf898d3133fd1b5046c8e7",
-      "ml-kem-ghc-tampered.xml": "8bf8fcf9c53f26f1b4f8a690eceaa8a50109f8d04cb18428b311e082391f886c",
+      "ml-kem-ghc-tampered.xml": "2177ab39370d6f388a80d37d59ee43bab8db0a9b9e58a168c7fef39518c5e2fe",
       "ml-dsa-65-786d6c736563.xml": "6f5819b42bece12ea92fe30c8b20725e7c56b08e87a0230b00d2a0e2af38cfd6",
       "slh-dsa-shake-192f-786d6c736563-tampered.xml": "3103040cd70596ca65d19dcd5046babbf1d1e7da833054338371d0ceb1ef6762",
       "ml-kem-768-seed.bin": "df6aa3bc72e8471250df6840e9a1cd0922aea7542bc952fbc6d24ef2418fabad",
@@ -96,7 +106,7 @@
       "encryption-manifest.json": "c02e28e8ccb3616b06b52481c18deb547a1e7878838d33856a1237628364e8bd",
       "ml-dsa-87-786d6c736563.pem": "26bde3c2490df1ce4be870ec536a63e24fa95af354fecc4389c317fd7ef34a51",
       "ml-dsa-44-empty.xml": "95e0daf268165319301f497304929b0ac69c49dc1407c3992451a52a1be8dac5",
-      "ml-kem-768-wrong.pem": "5bcbe8485cea3e40d11decf893994af65ad31323ae08b991b5cae3a1c3ce14ab",
+      "ml-kem-768-wrong.pem": "c698d562fe215cec1e9c0d5335719fccd3ad73a40f00afa942f3dcc1d95aa55d",
       "slh-dsa-shake-192f-786d6c736563.pem": "89762637ec54eaebeeeb08a5503faf61c59f96e819a57394f92354a307c74fb8",
       "slh-dsa-shake-256f-empty.pem": "62daa9b89c7afd9c6b463005ef5ca031bea183ecfb70676921aff0c3ae891ee3",
       "slh-dsa-sha2-192f-empty-tampered.xml": "7066425a0b96497b3e415815b373430d4ff008a2c716b112319f9b4e729f83ae",
@@ -115,22 +125,22 @@
       "slh-dsa-sha2-192f-786d6c736563.pem": "d0a6e75b1743635f795fa88a50c6313269091497b2e10dc0f9f51567b690e115",
       "slh-dsa-shake-256f-786d6c736563-tampered.xml": "efed85fb61475bd0b5e44a77eaca2ba5a2f27806175e592740596d83c795d997",
       "slh-dsa-shake-192s-786d6c736563.xml": "9cb5e9b07bef26f55daca517df9e27e2eee01a03c390d8c99a1eb31d68114280",
-      "ml-kem-ghc.xml": "d16271cfa062246895f098d6817ec02df3ed8282e0d4138aa17596486de92138",
+      "ml-kem-ghc.xml": "dcbc583aeb76b83c8a10e12f376f9f6ac1ad34d61dceacd9bb62f1814473799b",
       "slh-dsa-sha2-192f-empty.xml": "c014c659e4ba50fb6f638abd57151e51d3d5a31e21ef91e41bbb90d92d1dc794",
       "slh-dsa-sha2-256s-empty.pem": "d0b2c79d1ff2c4588ba5470664d713702a6a7ec6fd428f1166b345809fb33d6a",
-      "rsa-wrong.pem": "32f4b7140f218ffa0984935b9984cb65d505df2e6ad7b83461d17042d77764c6",
+      "rsa-wrong.pem": "2002baa244e8d7240c622aa139ba748ae61452bff97827911176a430f6460f95",
       "slh-dsa-shake-128f-empty-tampered.xml": "5294d692fd702bbe7a9e4802a91ea4032eb74ad717cab322bccc1a1d40fa51ed",
-      "rsa-gcm.xml": "7e69595fb9c8591eacbe50c5fba7962f949e07165355f794555b470fa7380641",
+      "rsa-gcm.xml": "d4125516f9d35b2672807cb43baa1f8ec2487bb013ef7dfc08ed32f36950a011",
       "ml-dsa-65-786d6c736563.pem": "f0398f3bdd3b9e90ccb06d827a4bf8fd56f3f774929c164cec9140c728925807",
       "ml-dsa-44-786d6c736563.pem": "d59d21cebc000a78010ed0fc71164cc7065ea0ff5261b934a3f70875c4429992",
       "ml-dsa-65-empty-tampered.xml": "e6dc0eaa09000938661fab666842dbd8cc4086068358cdf2716d211229a901a1",
       "ml-kem-768-private.pem": "65c3f0367479500433386ef1b45e6e09554837f1483838784398b24776440ecb",
-      "rsa-gcm-tampered.xml": "dd8eecf8d442f6c489b5374655004b2eb51dcf1758310be84b18f28486d63533",
+      "rsa-gcm-tampered.xml": "aeaa6aaaf4681f20920d0e2e777270fbf210f3fdc0ad8cb1170f7d1be2b246bd",
       "control.crt": "643b1c62455098494499034f6d540687dab5229a876831b25634b5682975392b"
     },
     "node-signatures": {
-      "runtime": "v24.13.0",
-      "openssl": "3.5.4",
+      "runtime": "v26.5.0",
+      "openssl": "3.6.4",
       "library": "6.4.0",
       "classical_tampering_rejected": true,
       "results": [
@@ -1020,7 +1030,7 @@
           "operation": "decrypt",
           "actual_pq_key": true,
           "result": "rejected",
-          "diagnostic": "func=xmlSecTransformNodeRead:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/transforms.c:line=1655:obj=unknown:subj=xmlSecTransformIdListFindByHref:error=1:xmlsec library function failed:href=http://www.w3.org/2010/xmlsec-ghc#generic-hybrid\nfunc=xmlSecTransformCtxNodeRead:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/transforms.c:line=847:obj=EncryptionMethod:subj=xmlSecTransformNodeRead:error=1:xmlsec library function failed: \nfunc=xmlSecEncCtxEncDataNodeRead:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/xmlenc.c:line=782:obj=EncryptionMethod:subj=xmlSecTransformCtxNodeRead:error=1:xmlsec library function failed: \nfunc=xmlSecEncCtxEncryptOrDecryptToBuffer:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/xmlenc.c:line=635:obj=unknown:subj=xmlSecEncCtxEncDataNodeRead:error=1:xmlsec library function failed: \nfunc=xmlSecKeysMngrGetKey:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/keys.c:line=1345:obj=unknown:subj=unknown:error=45:key is not found:details=NULL\nfunc=xmlSecEncCtxEncDataNodeRead:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/xmlenc.c:line=826:obj=unknown:subj=unknown:error=45:key is not found:encMethod=aes256-gcm\nfunc=xmlSecEncCtxEncryptOrDecryptToBuffer:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/xmlenc.c:line=635:obj=unknown:subj=xmlSecEncCtxEncDataNodeRead:error=1:xmlsec library function failed: \nfunc=xmlSecEncCtxDecrypt:file=/Users/orie/github.com/OR13/rfc9231bis-test-vectors/.interop/xmlsec/src/xmlenc.c:line=547:obj=unknown:subj=xmlSecEncCtxDecryptToBuffer:error=1:xmlsec library function failed: \nError: failed to decrypt file\nFailure reason: KEY-NOT-FOUND\nError: failed to decrypt file \"<fixtures>/ml-kem-ghc.xml\""
+          "diagnostic": "func=xmlSecTransformNodeRead:file=../../xmlsec/src/transforms.c:line=1655:obj=unknown:subj=xmlSecTransformIdListFindByHref:error=1:xmlsec library function failed:href=http://www.w3.org/2010/xmlsec-ghc#generic-hybrid\nfunc=xmlSecTransformCtxNodeRead:file=../../xmlsec/src/transforms.c:line=847:obj=EncryptionMethod:subj=xmlSecTransformNodeRead:error=1:xmlsec library function failed: \nfunc=xmlSecEncCtxEncDataNodeRead:file=../../xmlsec/src/xmlenc.c:line=782:obj=EncryptionMethod:subj=xmlSecTransformCtxNodeRead:error=1:xmlsec library function failed: \nfunc=xmlSecEncCtxEncryptOrDecryptToBuffer:file=../../xmlsec/src/xmlenc.c:line=635:obj=unknown:subj=xmlSecEncCtxEncDataNodeRead:error=1:xmlsec library function failed: \nfunc=xmlSecKeysMngrGetKey:file=../../xmlsec/src/keys.c:line=1345:obj=unknown:subj=unknown:error=45:key is not found:details=NULL\nfunc=xmlSecEncCtxEncDataNodeRead:file=../../xmlsec/src/xmlenc.c:line=826:obj=unknown:subj=unknown:error=45:key is not found:encMethod=aes256-gcm\nfunc=xmlSecEncCtxEncryptOrDecryptToBuffer:file=../../xmlsec/src/xmlenc.c:line=635:obj=unknown:subj=xmlSecEncCtxEncDataNodeRead:error=1:xmlsec library function failed: \nfunc=xmlSecEncCtxDecrypt:file=../../xmlsec/src/xmlenc.c:line=547:obj=unknown:subj=xmlSecEncCtxDecryptToBuffer:error=1:xmlsec library function failed: \nError: failed to decrypt file\nFailure reason: KEY-NOT-FOUND\nError: failed to decrypt file \"<fixtures>/ml-kem-ghc.xml\""
         }
       ]
     },
@@ -1137,8 +1147,15 @@
         }
       ]
     },
+    "santuario-provenance": {
+      "repository": "https://github.com/apache/santuario-xml-security-java.git",
+      "commit": "e7839a5cb9c6e666af79d108a74758a9a12709d2",
+      "source": "main after ML-KEM #652 and ML-DSA #651 merged",
+      "checked": "2026-12-12",
+      "release_claim": false
+    },
     "santuario-signatures": {
-      "pair": "SignXML 5.4.0 / Santuario PR #651",
+      "pair": "SignXML 5.4.0 / pinned Santuario main",
       "results": [
         {
           "id": "control-rsa-sha256",
@@ -1219,11 +1236,14 @@
       "wrong_key_and_ciphertext_negatives": true
     },
     "native-kem-pair": {
-      "profile": "direct ML-KEM-768 + AES-256-GCM",
+      "profile": "direct ML-KEM + AES-256-GCM",
       "results": [
         {
-          "id": "libxmlsec-to-rust",
-          "result": "bidirectional",
+          "id": "ml-kem-512-libxmlsec-to-rust",
+          "parameter": 512,
+          "producer": "libxmlsec",
+          "consumer": "rust",
+          "result": "decrypted",
           "independent_python_decryption": true,
           "negative_checks": [
             "wrong-key",
@@ -1232,8 +1252,141 @@
           ]
         },
         {
-          "id": "rust-to-libxmlsec",
-          "result": "bidirectional",
+          "id": "ml-kem-512-rust-to-libxmlsec",
+          "parameter": 512,
+          "producer": "rust",
+          "consumer": "libxmlsec",
+          "result": "decrypted",
+          "independent_python_decryption": true,
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "ml-kem-512-python-to-libxmlsec",
+          "parameter": 512,
+          "producer": "python",
+          "consumer": "libxmlsec",
+          "result": "decrypted",
+          "independent_python_decryption": true,
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "ml-kem-512-python-to-rust",
+          "parameter": 512,
+          "producer": "python",
+          "consumer": "rust",
+          "result": "decrypted",
+          "independent_python_decryption": true,
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "ml-kem-768-libxmlsec-to-rust",
+          "parameter": 768,
+          "producer": "libxmlsec",
+          "consumer": "rust",
+          "result": "decrypted",
+          "independent_python_decryption": true,
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "ml-kem-768-rust-to-libxmlsec",
+          "parameter": 768,
+          "producer": "rust",
+          "consumer": "libxmlsec",
+          "result": "decrypted",
+          "independent_python_decryption": true,
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "ml-kem-768-python-to-libxmlsec",
+          "parameter": 768,
+          "producer": "python",
+          "consumer": "libxmlsec",
+          "result": "decrypted",
+          "independent_python_decryption": true,
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "ml-kem-768-python-to-rust",
+          "parameter": 768,
+          "producer": "python",
+          "consumer": "rust",
+          "result": "decrypted",
+          "independent_python_decryption": true,
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "ml-kem-1024-libxmlsec-to-rust",
+          "parameter": 1024,
+          "producer": "libxmlsec",
+          "consumer": "rust",
+          "result": "decrypted",
+          "independent_python_decryption": true,
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "ml-kem-1024-rust-to-libxmlsec",
+          "parameter": 1024,
+          "producer": "rust",
+          "consumer": "libxmlsec",
+          "result": "decrypted",
+          "independent_python_decryption": true,
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "ml-kem-1024-python-to-libxmlsec",
+          "parameter": 1024,
+          "producer": "python",
+          "consumer": "libxmlsec",
+          "result": "decrypted",
+          "independent_python_decryption": true,
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "ml-kem-1024-python-to-rust",
+          "parameter": 1024,
+          "producer": "python",
+          "consumer": "rust",
+          "result": "decrypted",
           "independent_python_decryption": true,
           "negative_checks": [
             "wrong-key",
@@ -1242,19 +1395,79 @@
           ]
         }
       ]
+    },
+    "santuario-kem-parameters": {
+      "pair": "Santuario main / Python",
+      "results": [
+        {
+          "id": "ml-kem-512",
+          "parameter": 512,
+          "result": "bidirectional",
+          "profile": "ghc-hkdf-aeskw",
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "wrapped-key",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "ml-kem-768",
+          "parameter": 768,
+          "result": "bidirectional",
+          "profile": "ghc-hkdf-aeskw",
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "wrapped-key",
+            "gcm-tag"
+          ]
+        },
+        {
+          "id": "ml-kem-1024",
+          "parameter": 1024,
+          "result": "bidirectional",
+          "profile": "ghc-hkdf-aeskw",
+          "negative_checks": [
+            "wrong-key",
+            "encapsulation",
+            "wrapped-key",
+            "gcm-tag"
+          ]
+        }
+      ]
+    },
+    "execution": {
+      "completed_at": "2026-12-12T13:48:05.150899+00:00",
+      "pycryptodome": "4.6.0",
+      "cryptography": "50.0.2",
+      "santuario": {
+        "repository": "https://github.com/apache/santuario-xml-security-java.git",
+        "commit": "e7839a5cb9c6e666af79d108a74758a9a12709d2",
+        "source": "main after ML-KEM #652 and ML-DSA #651 merged",
+        "checked": "2026-12-12",
+        "release_claim": false
+      },
+      "native_binary_sha256": {
+        "libxmlsec-kem": "3853cbf390a4662c0f9b638904c03e9d151f6a3d8ceb12b6b25ee54a2769ae1e",
+        "libxmlsec-signatures": "7675f3f699fd532248a783d643e8f21c21ceb233d7306ee97fe62f9cbd5448ab",
+        "xml-sec": "e8be8f2868574a53ac7f2154c61f87d141ee1849db8fa88116d1142c17afd1a2",
+        "bergshamra": "5ba1f92a4aaa3c146c306cab98994abf0cd59eec102636475e52cfc9430f52cc"
+      }
     }
   },
   "validation": {
     "live_suite": {
-      "passed": 34,
+      "passed": 48,
       "xfailed": 26
     },
     "full_suite": {
-      "passed": 985,
+      "passed": 999,
       "skipped": 1,
       "xfailed": 27
     },
     "command": "PQC_EXCHANGE_RUN=1 uv run --locked pytest -q",
     "environment": "macOS; matching OpenSSL 3.6 CLI/libcrypto; JDK 25; external tool paths as documented"
-  }
+  },
+  "previous_snapshot": "https://github.com/OR13/rfc9231bis-test-vectors/blob/ac97315/docs/pqc-exchanges.json"
 }
