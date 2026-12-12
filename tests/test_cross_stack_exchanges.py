@@ -79,13 +79,14 @@ def live_matrix(tmp_path_factory):
     for folder,commit in [('xmlseclibs','67e191c1484a58dbc780fadacdb70f05e90ebac2'),('php-xml-security','fad3f9f3f8f3d75fc70eb3a7d09545009a36240d')]:
         assert command(['git','rev-parse','HEAD'],base/folder).strip()==commit
         command(['git','diff','--exit-code','HEAD','--','src'],base/folder)
-    for folder,commit in [('santuario','1dd5609f7f459e8d9c9f06197708185da546d0bc'),('santuario-kem/santuario','b1088723714ba8166d4d2002a6ecf14e5dd13de6')]:
-        assert command(['git','rev-parse','HEAD'],base/folder).strip()==commit
-        command(['git','diff','--exit-code','HEAD','--','src/main'],base/folder)
-    java=base/'santuario';kem_java=base/'santuario-kem/santuario'
+    pin=json.loads((ROOT/'references/pqc-audit/santuario.json').read_text())
+    java=kem_java=base/'santuario-main'
+    assert command(['git','rev-parse','HEAD'],java).strip()==pin['commit']
+    command(['git','diff','--exit-code','HEAD','--','src/main'],java)
+    report['santuario-provenance']=pin
     shutil.copyfile(script/'PqcInteropTest.java',java/'src/test/java/org/apache/xml/security/test/dom/signature/PqcInteropTest.java')
     command(['uv','run','--with','signxml==5.4.0','python','-m','scripts.pqc_audit.signxml_java','prepare',work/'java'])
-    command([maven,'-B','-f',java/'pom.xml','-Dtest=PqcInteropTest',f'-Dinterop.dir={work / "java"}','test'])
+    command([maven,'-B','-f',java/'pom.xml','-P','bouncycastle','-Dtest=PqcInteropTest',f'-Dinterop.dir={work / "java"}','test'])
     capture('santuario-signatures',['uv','run','--with','signxml==5.4.0','python','-m','scripts.pqc_audit.signxml_java','verify',work/'java'])
     shutil.copyfile(script/'ExchangeEncryptionTest.java',kem_java/'src/test/java/org/apache/xml/security/test/dom/encryption/ExchangeEncryptionTest.java')
     command([maven,'-B','-f',kem_java/'pom.xml','-P','bouncycastle','-Dtest=ExchangeEncryptionTest',f'-Dexchange.dir={fixtures}','test'])
@@ -109,6 +110,23 @@ def live_matrix(tmp_path_factory):
         assert suite.get('tests')==tests and all(suite.get(k)=='0' for k in ('errors','failures','skipped')),suite.attrib
     report['santuario-roundtrip']={'bidirectional':True,'wrong_key_and_ciphertext_negatives':True}
     capture('native-kem-pair',[sys.executable,'-m','scripts.pqc_audit.native_kem_pair',kem,rust,work/'native-kem-pair'])
+    command([sys.executable,'-m','scripts.pqc_audit.kem_parameters','prepare',work/'kem-parameters'])
+    shutil.copyfile(script/'KemParametersTest.java',java/'src/test/java/org/apache/xml/security/test/dom/encryption/KemParametersTest.java')
+    command([maven,'-B','-f',java/'pom.xml','-P','bouncycastle','-Dtest=KemParametersTest',f'-Dkem.parameters.dir={work / "kem-parameters"}','test'])
+    junit=list((java/'target/surefire-reports').glob('TEST-*.KemParametersTest.xml'));assert len(junit)==1
+    suite=etree.parse(str(junit[0])).getroot()
+    assert suite.get('tests')=='3' and all(suite.get(k)=='0' for k in ('errors','failures','skipped')),suite.attrib
+    capture('santuario-kem-parameters',[sys.executable,'-m','scripts.pqc_audit.kem_parameters','verify',work/'kem-parameters'])
+
+    from datetime import datetime, timezone
+    import Crypto, cryptography
+    report['execution']={
+        'completed_at':datetime.now(timezone.utc).isoformat(),
+        'pycryptodome':Crypto.__version__, 'cryptography':cryptography.__version__,
+        'santuario':pin,
+        'native_binary_sha256':{name:hashlib.sha256(Path(binary).read_bytes()).hexdigest()
+            for name,binary in [('libxmlsec-kem',kem),('libxmlsec-signatures',native),('xml-sec',rust),('bergshamra',berg)]},
+    }
     dest=Path(os.environ.get('PQC_EXCHANGE_REPORT',str(base/'live-exchanges.json')))
     dest.write_text(json.dumps(report,indent=2)+'\n')
     return report
@@ -175,7 +193,20 @@ def test_fresh_bidirectional_encryption(live_matrix,target):
     assert live_matrix[target+'-roundtrip']=={'bidirectional':True,'wrong_key_and_ciphertext_negatives':True}
 
 
-def test_native_pq_encryption_pair(live_matrix):
+@pytest.mark.parametrize('parameter',[512,768,1024])
+@pytest.mark.parametrize('producer,consumer',[
+    ('libxmlsec','rust'),('rust','libxmlsec'),('python','libxmlsec'),('python','rust')])
+def test_native_pq_encryption_pair(live_matrix,parameter,producer,consumer):
     rows=live_matrix['native-kem-pair']['results']
-    assert {r['id'] for r in rows}=={'libxmlsec-to-rust','rust-to-libxmlsec'}
-    assert all(r['result']=='bidirectional' and r['independent_python_decryption'] for r in rows)
+    matches=[r for r in rows if r['id']==f'ml-kem-{parameter}-{producer}-to-{consumer}']
+    assert len(matches)==1
+    row=matches[0]
+    assert row['result']=='decrypted' and row['independent_python_decryption']
+    assert row['negative_checks']==['wrong-key','encapsulation','gcm-tag']
+
+
+@pytest.mark.parametrize('parameter',[512,768,1024])
+def test_santuario_ghc_parameters(live_matrix,parameter):
+    rows=[r for r in live_matrix['santuario-kem-parameters']['results'] if r['parameter']==parameter]
+    assert len(rows)==1 and rows[0]['result']=='bidirectional'
+    assert rows[0]['negative_checks']==['wrong-key','encapsulation','wrapped-key','gcm-tag']

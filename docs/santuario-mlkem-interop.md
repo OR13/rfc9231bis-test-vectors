@@ -1,5 +1,10 @@
 # Santuario ML-KEM-768 XML Encryption cross-test
 
+The stored fixture below preserves the earlier PR-build provenance. PR #652
+merged December 10, 2026. Fresh runs now use the merged-main commit in
+[`references/pqc-audit/santuario.json`](../references/pqc-audit/santuario.json);
+see [the current live report](pqc-exchanges.md) for all three parameter sets.
+
 This tests one ML-KEM-768 XML Encryption profile in both directions, not a
 general decryptor, a check of every URI, or evidence of a released Santuario
 implementation. The stored fixture is Java → Python.
@@ -35,7 +40,7 @@ With Git, uv, a Java **JDK** 21 or newer, and Maven installed:
 scripts/santuario/run.sh /tmp/santuario-mlkem-interop
 ```
 
-Choose a new output directory. The launcher fetches the exact revision into
+Choose a new output directory. The launcher fetches the current pinned main revision into
 that directory, copies in both synthetic interop tests, runs them,
 and passes the Java-emitted XML to the independent consumer. In the reverse
 direction Santuario generates a fresh key pair, hands only the public key to

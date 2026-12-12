@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/apache/santuario-xml-security-java.git",
+  "commit": "e7839a5cb9c6e666af79d108a74758a9a12709d2",
+  "source": "main after ML-KEM #652 and ML-DSA #651 merged",
+  "checked": "2026-12-12",
+  "release_claim": false
+}

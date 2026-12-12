@@ -1,5 +1,9 @@
 # Enterprise XML security: evidence and post-quantum interoperability
 
+Historical snapshot: [the current live report](pqc-exchanges.md) supersedes the
+PR-build status, parameter coverage and one-direction profile checks below.
+Santuario ML-KEM #652 and ML-DSA #651 are now merged and tested on pinned main.
+
 Checked December 3, 2026. These are synthetic tests of pinned libraries, not
 evidence that an enterprise product or hosted service has enabled PQ XML. The
 same primitive or algorithm URI does not imply the same XML profile.

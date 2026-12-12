@@ -1,5 +1,9 @@
 # PQC interop audit, December 4, 2026
 
+Current results: [December 12 live exchanges](pqc-exchanges.md) use merged
+Santuario main. PR #652 merged December 10 and PR #651 December 11, 2026.
+References to open PRs below describe the historical audit, not current status.
+
 Tracking: [Java #3](https://github.com/OR13/rfc9231bis-test-vectors/issues/3),
 [native Shibboleth #4](https://github.com/OR13/rfc9231bis-test-vectors/issues/4),
 [.NET #5](https://github.com/OR13/rfc9231bis-test-vectors/issues/5),

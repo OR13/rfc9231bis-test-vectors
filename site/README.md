@@ -2,8 +2,9 @@
 
 The page and downloadable SVG chart are generated from
 `docs/pqc-exchanges.json`. Matrix statuses come from the recorded case results;
-the explanatory prose in `site/index.html` describes that snapshot. Update the
-prose and counts when recording a new test run.
+the explanatory prose in `site/index.html` describes that snapshot. Test totals
+are read from the JSON validation results. Update the prose and parameter
+coverage when recording a new test run.
 
 Build with Python's standard library:
 

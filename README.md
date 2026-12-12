@@ -82,7 +82,7 @@ The build stays in ignored `.interop/` and does not install system-wide. `OPENSS
 
 The release gate requires the pinned native build, checks its provenance, requires 73 passing native cases, rejects unexpected skips, and checks every original interoperability outcome. It permits only the documented MD2 capability skip and an executed Ed448-context expected failure. It writes [release-verification.json](docs/release-verification.json), including fixture/schema SHA-256 hashes.
 
-The recorded full suite has **944 passed, 1 skipped, and 1 expected failure**. [Environment and results](docs/verification.json).
+The original recorded suite had **944 passed, 1 skipped, and 1 expected failure**. [Historical environment and results](docs/verification.json). See the [current live report](docs/pqc-exchanges.md) for the expanded suite.
 
 ## Confirmed interoperability
 
@@ -94,7 +94,8 @@ mismatch. Unsupported results and remaining work are tracked in issues #3–#10.
 The [live exchange suite](docs/pqc-exchanges.md) exercises actual PQ keys and
 complete messages across these stacks, adds direct SignXML/Santuario signing
 and libxmlsec/Rust encryption pairings, and reports missing native capabilities
-as explicit expected failures.
+as explicit expected failures. The December 12 update tests merged Santuario
+main and adds ML-KEM-512/768/1024 exchanges in both direct and GHC profiles.
 
 Explore the [rendered ML-DSA / ML-KEM interop chart](https://or13.github.io/rfc9231bis-test-vectors/)
 on GitHub Pages, or [build the dashboard locally](site/README.md).
@@ -114,7 +115,7 @@ Counts refer to the fixture sets in each report; they overlap and should not be 
 
 Bidirectional checks mean the library verifies our fixture and produces a new signature that is independently verified with PyCryptodome and OpenSSL. The harness also checks XML references and rejects tampering. The Rust stacks add independence from the libxml2/OpenSSL path, but share RustCrypto dependencies with each other.
 
-Pinned revisions, commands, exact results, and implementation-specific adjustments are documented in [native libxmlsec interoperability](docs/native-xml.md) and [additional implementations](docs/additional-implementations.md). The latter also records evidence for Apache Santuario's open ML-DSA PR; it has not been cross-tested here.
+Pinned revisions, commands, exact results, and implementation-specific adjustments are documented in [native libxmlsec interoperability](docs/native-xml.md) and [additional implementations](docs/additional-implementations.md). The current [live exchange report](docs/pqc-exchanges.md) records successful Santuario ML-DSA and ML-KEM exchanges on pinned merged main; the earlier candidate-only descriptions are historical.
 
 ```sh
 uv run python scripts/build_other_xml.py xml-sec

@@ -9,7 +9,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'https://github.com/OR13/rfc9231bis-test-vectors'
 TARGETS = [
-    ('santuario', 'Santuario', 'Java · PR #651 / #652'),
+    ('santuario', 'Santuario', 'Java · merged main (pinned)'),
     ('signxml', 'SignXML', 'Python · 5.4.0'),
     ('libxmlsec', 'libxmlsec', 'C · OpenSSL PQ build'),
     ('xml-sec', 'xml-sec', 'Rust · RustCrypto'),
@@ -79,6 +79,11 @@ def main():
     (args.output / 'interop.svg').write_text(svg)
     template = (ROOT / 'site/index.html').read_text()
     values = {'ROWS': ''.join(rows), 'DATE': data['date'], 'REVISION': revision, 'SHORT_SHA': revision[:7], 'REPO': REPO}
+    live, full = data['validation']['live_suite'], data['validation']['full_suite']
+    values.update(IMPLEMENTATIONS=str(len(TARGETS)), LIVE_TOTAL=str(sum(live.values())),
+                  LIVE_PASSED=str(live['passed']), LIVE_XFAILED=str(live['xfailed']),
+                  FULL_PASSED=str(full['passed']), FULL_SKIPPED=str(full['skipped']),
+                  FULL_XFAILED=str(full['xfailed']))
     for key, value in values.items():
         template = template.replace('{{' + key + '}}', value)
     assert '{{' not in template

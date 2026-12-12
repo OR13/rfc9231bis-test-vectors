@@ -1,4 +1,4 @@
-"""Direct native XML signature pairing: SignXML 5.4.0 <-> Santuario PR #651."""
+"""Direct native XML signature pairing: SignXML 5.4.0 <-> pinned Santuario main."""
 import argparse
 import base64
 from copy import deepcopy
@@ -61,7 +61,7 @@ def main():
                 else:raise AssertionError('negative accepted')
             rows.append(dict(id=pid,result='bidirectional',forward='SignXML produces; Santuario verifies',reverse='Santuario produces; SignXML verifies',negatives=['payload','signature','wrong-key']))
     if args.mode=='prepare':(args.directory/'cases.tsv').write_text('\n'.join(rows)+'\n')
-    else:print(json.dumps(dict(pair='SignXML 5.4.0 / Santuario PR #651',results=rows),indent=2))
+    else:print(json.dumps(dict(pair='SignXML 5.4.0 / pinned Santuario main',results=rows),indent=2))
 
 
 if __name__=='__main__':main()

@@ -1,5 +1,9 @@
 # Open-source cross-testing options
 
+Current results: [December 12 live exchanges](pqc-exchanges.md) use merged
+Santuario main. PR #652 merged December 10 and PR #651 December 11, 2026.
+References to open PRs below describe the historical audit, not current status.
+
 The [December 4 audit](pqc-interop-audit.md) supersedes the candidate-only
 Santuario descriptions below with executed ML-DSA/ML-KEM results and adds
 Shibboleth, .NET, PHP, Node, Go and newer SignXML capability checks.
@@ -25,4 +29,4 @@ Useful primary API references: [OpenSSL EdDSA instances/context](https://docs.op
 
 ## Additional executed PQ XML stacks
 
-The later [implementation investigation](additional-implementations.md) records pinned builds and bidirectional results for structured-world/xml-sec and Bergshamra, plus source evidence for the open Santuario ML-DSA PR. These results supersede earlier candidate-only descriptions for the two Rust stacks.
+The later [implementation investigation](additional-implementations.md) records pinned builds and bidirectional results for structured-world/xml-sec and Bergshamra, plus historical source evidence for the then-open Santuario ML-DSA PR. These results supersede earlier candidate-only descriptions for the two Rust stacks.

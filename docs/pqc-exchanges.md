@@ -5,7 +5,16 @@ signed XML and ciphertext exchanges across twelve XML implementations. It
 extends the [initial audit](pqc-interop-audit.md), replacing RSA-key dispatch
 probes with actual PQ keys and complete messages for the representative
 ML-DSA-65 and ML-KEM-768 cases. The direct SignXML/Santuario pair also exercises
-ML-DSA-44 and ML-DSA-87.
+ML-DSA-44 and ML-DSA-87. Additional encryption exchanges exercise ML-KEM-512,
+768 and 1024 in both the direct and GHC profiles.
+
+Santuario now uses merged main commit
+`e7839a5cb9c6e666af79d108a74758a9a12709d2` (4.0.5-SNAPSHOT, BC 1.87).
+[ML-KEM #652](https://github.com/apache/santuario-xml-security-java/pull/652)
+merged December 10 and [ML-DSA #651](https://github.com/apache/santuario-xml-security-java/pull/651)
+merged December 11, 2026. This is tested main-branch code, not a release claim.
+The [December 4 report](https://github.com/OR13/rfc9231bis-test-vectors/blob/ac97315/docs/pqc-exchanges.json)
+remains the historical PR-build snapshot.
 
 These are synthetic XML profiles, not complete SAML login flows. No crypto
 algorithm implementation is patched or registered by these tests. Thin adapters
@@ -13,16 +22,17 @@ connect each library's public API to the fixtures; their scope is explicit below
 
 ## Passing native pairs
 
-* **SignXML 5.4.0 ↔ Santuario PR #651:** all three ML-DSA parameter sets with
+* **SignXML 5.4.0 ↔ Santuario merged main:** all three ML-DSA parameter sets with
   absent context. Each library produces XML that the other verifies, including
   the referenced payload. Both reject changed payloads, changed signatures and
   wrong public keys. Santuario still rejects nonempty contexts.
-* **libxmlsec/OpenSSL ↔ xml-sec/RustCrypto:** direct ML-KEM-768 + AES-256-GCM,
-  both producer/consumer directions. Both reject wrong recipient keys, altered
+* **libxmlsec/OpenSSL ↔ xml-sec/RustCrypto:** direct ML-KEM-512/768/1024 + AES-256-GCM,
+  both producer/consumer directions for all three parameter sets. Python also
+  produces direct-profile messages for both native consumers. Both reject wrong recipient keys, altered
   encapsulations and changed GCM tags without writing plaintext. Python also
   independently decapsulates and decrypts both native ciphertexts.
-* **Santuario PR #652 ↔ Python:** the Generic Hybrid Cipher / HKDF / AES Key
-  Wrap profile, with fresh fixtures, independent exact-plaintext checks and
+* **Santuario merged main ↔ Python:** the Generic Hybrid Cipher / HKDF / AES Key
+  Wrap profile across ML-KEM-512/768/1024, with fresh fixtures, independent exact-plaintext checks and
   wrong-key/encapsulation/wrapped-key/tag negatives.
 * **libxmlsec ↔ Python:** fresh direct-profile ciphertexts in both directions,
   independently verified, with wrong-key/encapsulation/tag negatives.
@@ -33,6 +43,10 @@ different wire profiles. No algorithm URI or ciphertext is rewritten to turn a
 failure into a pass.
 
 ## Coverage by implementation
+
+The matrix below retains representative ML-DSA-65 / ML-KEM-768 cases across
+all twelve targets. The additional 512/1024 exchanges apply only to the
+explicit pairs above; they are not claims about every target.
 
 | Implementation | ML-DSA signing/verification | ML-KEM encryption/decryption |
 | --- | --- | --- |
@@ -72,11 +86,15 @@ SHA-256 reference digest. The Java pair uses a detached `Payload` reference,
 also with exclusive canonicalization and SHA-256. Native CLIs receive an
 unsigned KeyName hint where necessary, without altering SignedInfo or payload.
 
-Encryption uses whole XML elements. Both PQ profiles use ML-KEM-768 and
+Encryption uses whole XML elements. Both PQ profiles use ML-KEM and
 AES-256-GCM; one uses the shared secret directly as the content key, while the
 other derives a wrapping key with HKDF and wraps a separate content key. The
 suite first independently checks the stored Java GHC ciphertext, then creates
 fresh Python ciphertexts for the native consumers.
+The all-parameter tests use PyCryptodome KEM keys and its pinned
+`_encaps`/`_decaps` test adapters, with cryptography for AES-GCM/HKDF/key wrap.
+Cryptography exposes no ML-KEM-512 key API in this environment. The original
+768-only checks retain cryptography/OpenSSL KEM verification.
 
 The XML-Security-C signing adapter retains the explicit URI resolver workaround
 documented in the initial audit. Its encryption adapter uses the OpenSSL key
@@ -89,14 +107,36 @@ to its native traits; it does not implement XML signature verification itself.
 First provision the pinned packages, native binaries and Java source checkouts
 using [the audit instructions](pqc-interop-audit.md#reproduction) and
 [Rust build instructions](additional-implementations.md#reproduce).
-Source revisions and dependency locks remain those of the initial audit. The
-suite verifies the Java and PHP source revisions and rejects tracked source
+Except for Santuario, source revisions and dependency locks remain those of the
+initial audit. The new Santuario pin is in
+[`references/pqc-audit/santuario.json`](../references/pqc-audit/santuario.json).
+Provision it without modifying the historical checkouts:
+
+```sh
+git clone https://github.com/apache/santuario-xml-security-java.git .interop/pqc-audit/santuario-main
+git -C .interop/pqc-audit/santuario-main checkout --detach e7839a5cb9c6e666af79d108a74758a9a12709d2
+```
+
+The suite verifies the Java and PHP source revisions and rejects tracked source
 modifications in their implementation directories. Native binaries must be built
 from the documented pins; overridden binary paths are the caller's responsibility.
 
 Set `PQC_AUDIT_HOME` to the directory containing `node`, `go`, `xmlseclibs`,
-`php-xml-security`, `santuario`, `santuario-kem/santuario`, and the built
+`php-xml-security`, `santuario-main`, and the built
 XML-Security-C tree. Its default is `.interop/pqc-audit`.
+
+Build libxmlsec's optional ML-KEM transport from the same pinned source used by
+`scripts/build_xmlsec.py`. On macOS, after provisioning that source:
+
+```sh
+mkdir -p .interop/build-kem
+(cd .interop/build-kem && ../xmlsec/configure \
+  --with-openssl=/opt/homebrew/opt/openssl@3.6 --with-default-crypto=openssl \
+  --disable-crypto-dl --without-gnutls --without-nss --without-gcrypt \
+  --without-libxslt --enable-ml-dsa --enable-slh-dsa --enable-ml-kem && \
+  make -j4 CFLAGS='-O2 -Wno-error=newline-eof')
+export PQC_LIBXMLSEC_KEM="$PWD/.interop/build-kem/apps/xmlsec1"
+```
 
 Build the additional XML-Security-C decryption adapter on macOS:
 
@@ -131,11 +171,12 @@ Without `PQC_EXCHANGE_RUN=1`, these external-runtime tests skip explicitly. With
 it set, unavailable prerequisites are errors rather than silently skipped tests.
 The suite writes per-case evidence and fixture SHA-256 hashes to
 `$PQC_AUDIT_HOME/live-exchanges.json`; override with `PQC_EXCHANGE_REPORT`.
-The recorded run is [pqc-exchanges.json](pqc-exchanges.json). On 2026-12-04,
-the 60 live cases produced **34 passes and 26 expected failures**. The complete
-repository suite with live exchanges enabled produced **985 passes, 1 skip and
-27 expected failures**. Expected failures denote remaining capability gaps, not
-successful interoperability.
+The recorded run is [pqc-exchanges.json](pqc-exchanges.json). Validation counts
+and execution date are recorded in that JSON report. The December 12 live run
+passed **48 cases with 26 expected failures** (74 total), compared with 34
+passes in the December 4 run. The complete suite passed **999 tests, with
+1 skip and 27 expected failures**.
+Expected failures denote remaining capability gaps, not successful interoperability.
 
 The remaining work is implementation support for the blocked targets, broader
 parameter/context coverage, and real SAML bindings, metadata trust and rollout

@@ -8,7 +8,8 @@ import json
 from pathlib import Path
 
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric.mlkem import MLKEM768PrivateKey
+from cryptography.hazmat.primitives.asymmetric.mlkem import MLKEM768PrivateKey, MLKEM1024PrivateKey
+from Crypto.PublicKey import MLKEM
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives.keywrap import aes_key_unwrap
@@ -71,7 +72,17 @@ def ciphertext(node) -> bytes:
     return decode(child(data, XENC, "CipherValue"))
 
 
-def decrypt_fixture(xml: bytes, key: MLKEM768PrivateKey) -> bytes:
+def decrypt_fixture(xml: bytes, key, parameter: int = 768) -> bytes:
+    kem_bytes = {512:768,768:1088,1024:1568}[parameter]
+    if isinstance(key, MLKEM.MLKEMKey):
+        if key.param_set != getattr(MLKEM, f'ML_KEM_{parameter}') or not key.has_private():
+            raise ValueError("key does not match ML-KEM parameter set")
+        decapsulate = key._decaps  # Test-only pinned PyCryptodome adapter.
+    else:
+        key_type = {768:MLKEM768PrivateKey,1024:MLKEM1024PrivateKey}.get(parameter)
+        if key_type is None or not isinstance(key, key_type):
+            raise ValueError("key does not match ML-KEM parameter set")
+        decapsulate = key.decapsulate
     if len(xml) > 16_384:
         raise ValueError("fixture too large")
     parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False)
@@ -86,7 +97,7 @@ def decrypt_fixture(xml: bytes, key: MLKEM768PrivateKey) -> bytes:
     check_algorithm(method, GHC + "generic-hybrid")
     ghc = child(method, GHC, "GenericHybridCipherMethod")
     kem = child(ghc, GHC, "KeyEncapsulationMethod")
-    check_algorithm(kem, MORE26 + "ml-kem-768")
+    check_algorithm(kem, MORE26 + f"ml-kem-{parameter}")
     check_algorithm(child(ghc, GHC, "DataEncapsulationMethod"), XENC + "kw-aes256")
     kdf = child(kem, XENC11, "KeyDerivationMethod")
     check_algorithm(kdf, MORE21 + "hkdf")
@@ -100,14 +111,14 @@ def decrypt_fixture(xml: bytes, key: MLKEM768PrivateKey) -> bytes:
     if salt != b"santuario-test-salt" or info != b"xmlenc-interop-v1":
         raise ValueError("unexpected fixture HKDF parameters")
     combined = ciphertext(encrypted_key)
-    if len(combined) != KEM_BYTES + WRAPPED_KEY_BYTES:
-        raise ValueError("invalid ML-KEM-768 encapsulation / AES-wrapped key length")
+    if len(combined) != kem_bytes + WRAPPED_KEY_BYTES:
+        raise ValueError("invalid ML-KEM encapsulation / AES-wrapped key length")
     content = ciphertext(root)
     if len(content) < 12 + 16:
         raise ValueError("invalid AES-GCM value length")
-    secret = key.decapsulate(combined[:KEM_BYTES])
+    secret = decapsulate(combined[:kem_bytes])
     kek = HKDF(algorithm=hashes.SHA256(), length=32, salt=salt, info=info).derive(secret)
-    cek = aes_key_unwrap(kek, combined[KEM_BYTES:])
+    cek = aes_key_unwrap(kek, combined[kem_bytes:])
     # XML Encryption 1.1 serializes the 12-byte IV followed by ciphertext and tag.
     return AESGCM(cek).decrypt(content[:12], content[12:], None)
 

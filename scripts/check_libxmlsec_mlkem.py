@@ -19,11 +19,11 @@ GCM = XENC11 + "aes256-gcm"
 PLAINTEXT = b"<Interop>libxmlsec-python-direct-ml-kem-768</Interop>"
 
 
-def template():
+def template(kem=KEM):
     root = etree.Element(tag(XENC, "EncryptedData"), nsmap={"xenc": XENC, "ds": DS})
     etree.SubElement(root, tag(XENC, "EncryptionMethod"), Algorithm=GCM)
     key = etree.SubElement(etree.SubElement(root, tag(DS, "KeyInfo")), tag(XENC, "EncryptedKey"))
-    etree.SubElement(key, tag(XENC, "EncryptionMethod"), Algorithm=KEM)
+    etree.SubElement(key, tag(XENC, "EncryptionMethod"), Algorithm=kem)
     etree.SubElement(etree.SubElement(key, tag(DS, "KeyInfo")), tag(DS, "KeyName")).text = "recipient"
     for node in (key, root):
         etree.SubElement(etree.SubElement(node, tag(XENC, "CipherData")), tag(XENC, "CipherValue"))

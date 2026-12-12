@@ -1,5 +1,9 @@
 # Additional PQ XML implementations
 
+Current results: [December 12 live exchanges](pqc-exchanges.md) use merged
+Santuario main. PR #652 merged December 10 and PR #651 December 11, 2026.
+References to open PRs below describe the historical audit, not current status.
+
 Update: the [December 4 audit](pqc-interop-audit.md) executes Santuario
 ML-DSA-44/65/87 cross-tests and records context limitations. The Santuario
 candidate-only assessment below is the historical November 24 result.
@@ -10,7 +14,7 @@ Research and execution on 2026-11-24. Results below use original draft-11 algori
 | --- | --- |
 | structured-world/xml-sec | **74 bidirectional cases pass**: 63 PQ (ML-DSA and SLH-DSA-SHA2, original and boundary cases), 8 EdDSA, and 3 classical controls. All 42 SLH-DSA-SHAKE cases report unsupported algorithm. |
 | Bergshamra | **36 bidirectional PQ cases pass**: 9 parameter sets × absent context, explicit empty context, wrapped signature, wrapped digest. 27 nonempty-context cases fail verification. 42 SHAKE cases fail key loading. |
-| Apache Santuario PR #651 | Concrete open implementation PR for ML-DSA-44/65/87, using draft namespace URIs. Source explicitly rejects SignatureContext, including explicit empty context. Candidate for absent-context ML-DSA cross-tests; not executed here. This is not released-library interoperability. |
+| Apache Santuario PR #651 | At the November 24 snapshot: open implementation PR for ML-DSA-44/65/87, using draft namespace URIs. Source explicitly rejects SignatureContext, including explicit empty context. Candidate for absent-context ML-DSA cross-tests; not executed here. This is not released-library interoperability. |
 
 ## structured-world/xml-sec: independent XML stack with context support
 
@@ -34,11 +38,11 @@ Passing cases verify unchanged input, reject payload/signature mutations, sign t
 
 [Machine-readable results](bergshamra-interoperability.json) preserve the 36 passes, 27 verification failures, and 42 unsupported key-format results separately. No URI/context rewriting is used to turn failures into successes.
 
-## Apache Santuario: implementation evidence, not yet an executed cross-test
+## Historical November 24 Santuario assessment
 
-[PR #651](https://github.com/apache/santuario-xml-security-java/pull/651), checked at head `4dbc5b150b84a26fb462544bf0e0a93ea0c4d738`, is open and unmerged. Its changes register all three draft ML-DSA URIs and add DOM/JSR-105 and StAX tests, including wrong-key and signature-tamper rejection. The patch explicitly rejects SignatureContext rather than ignoring it because its selected JCA integration cannot pass that parameter. The next useful test is the three original absent-context ML-DSA XML fixtures; the current patch is not a candidate for our nonempty-context fixtures.
+[PR #651](https://github.com/apache/santuario-xml-security-java/pull/651), checked at head `4dbc5b150b84a26fb462544bf0e0a93ea0c4d738`, was open and unmerged at that snapshot. Its changes register all three draft ML-DSA URIs and add DOM/JSR-105 and StAX tests, including wrong-key and signature-tamper rejection. The patch explicitly rejects SignatureContext rather than ignoring it because its selected JCA integration cannot pass that parameter. That snapshot identified absent-context cross-tests as follow-up work; these have since passed, including on merged main, as documented in the current live report.
 
-Related primary evidence: [SANTUARIO-634](https://issues.apache.org/jira/browse/SANTUARIO-634) and [ML-KEM PR #652](https://github.com/apache/santuario-xml-security-java/pull/652). These establish ongoing implementation work, not successful cross-verification of this corpus.
+Related primary evidence: [SANTUARIO-634](https://issues.apache.org/jira/browse/SANTUARIO-634) and [ML-KEM PR #652](https://github.com/apache/santuario-xml-security-java/pull/652). At the November 24 snapshot these established ongoing implementation work; the current live report records the subsequent executed exchanges.
 
 ## Reproduce
 

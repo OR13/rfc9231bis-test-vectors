@@ -10,7 +10,7 @@ output=$(cd "$1" && pwd)
 shift
 corpus=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 source_dir="$output/santuario"
-revision=b1088723714ba8166d4d2002a6ecf14e5dd13de6
+revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$corpus/references/pqc-audit/santuario.json")
 
 git init -q "$source_dir"
 git -C "$source_dir" fetch --depth=1 "${SANTUARIO_SOURCE:-https://github.com/apache/santuario-xml-security-java.git}" "$revision"
