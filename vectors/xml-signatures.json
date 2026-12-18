@@ -1,5 +1,5 @@
 {
-  "draft": "draft-eastlake-rfc9231bis-xmlsec-uris-11",
+  "draft": "draft-eastlake-rfc9231bis-xmlsec-uris-12",
   "vectors": [
     {
       "file": "xml/00-rsa-sha224.xml",

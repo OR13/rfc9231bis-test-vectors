@@ -210,7 +210,7 @@ def generate_xml(rsa):
     save('vectors/xml-signatures.json',{'draft':DRAFT,'vectors':manifest})
 
 def catalog(records):
-    source=(ROOT/'references'/('xmlsec-draft-11.txt')).read_text()
+    source=DRAFT_SOURCE.read_text()
     body=source[source.index('\n3.  Algorithms\n'):source.index('\n5.  Indexes\n')]
     section=None; rows={}
     for line in body.splitlines():
@@ -223,8 +223,12 @@ def catalog(records):
     for v in records:
         rows.setdefault(v['uri'],{'uri':v['uri'],'section':'5 (index / baseline)'})
     xml_uris={v['uri'] for v in __import__('json').loads((ROOT/'vectors/xml-signatures.json').read_text())['vectors']}
+    xwing = __import__('json').loads((ROOT/'vectors/xwing.json').read_text())['vectors']
     for uri,row in rows.items():
-        row['primitive_vector_ids']=[v['id'] for v in records if v['uri']==uri]
+        row['primitive_vector_ids']=[v['id'] for v in records + xwing if v['uri']==uri]
+        if uri == M26+'x-wing':
+            row['manifest'] = 'xwing.json'
+            row['xml_encrypted_key_fixture'] = True
         row['xml_signature_fixture']=uri in xml_uris
         row['status']='implemented' if row['primitive_vector_ids'] else 'gap'
         if row['status']=='gap': row['reason']='No executable cryptographic fixture yet; URI inventory only.'

@@ -68,8 +68,13 @@ def main():
                 assert (out / output).read_bytes() == plaintext
                 invoke(binary, 'decrypt', '--privkey-pem:recipient', 'wrong.pem', '--output', rejection, source, reject=True)
                 assert not (out / rejection).exists()
-                for kind, node, value in [('encapsulation', ek, enc), ('tag', doc, content)]:
-                    set_value(node, value[:-1] + bytes([value[-1] ^ 1]))
+                for kind, node, value, altered in [
+                    ('encapsulation', ek, enc, enc[:-1] + bytes([enc[-1] ^ 1])),
+                    ('truncated', ek, enc, enc[:-1]),
+                    ('extended', ek, enc, enc + b'\x00'),
+                    ('tag', doc, content, content[:-1] + bytes([content[-1] ^ 1])),
+                ]:
+                    set_value(node, altered)
                     file = name + '-' + kind + '.xml'
                     write_xml(doc, out / file)
                     invoke(binary, 'decrypt', '--privkey-pem:recipient', 'recipient.pem', '--output', rejection, file, reject=True)
@@ -77,7 +82,7 @@ def main():
                     set_value(node, value)
                 rows.append(dict(id=name, parameter=parameter, producer=producer, consumer=consumer,
                                  result='decrypted', independent_python_decryption=True,
-                                 negative_checks=['wrong-key', 'encapsulation', 'gcm-tag']))
+                                 negative_checks=['wrong-key', 'encapsulation', 'truncated', 'extended', 'gcm-tag']))
     print(json.dumps(dict(profile='direct ML-KEM + AES-256-GCM', results=rows), indent=2))
 
 

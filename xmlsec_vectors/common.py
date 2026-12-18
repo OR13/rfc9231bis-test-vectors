@@ -12,9 +12,11 @@ M01 = 'http://www.w3.org/2001/04/xmldsig-more#'
 M07 = 'http://www.w3.org/2007/05/xmldsig-more#'
 M21 = 'http://www.w3.org/2021/04/xmldsig-more#'
 M26 = 'http://www.w3.org/2026/08/xmldsig-more#'
-DRAFT = 'draft-eastlake-rfc9231bis-xmlsec-uris-11'
+DRAFT = 'draft-eastlake-rfc9231bis-xmlsec-uris-12'
+DRAFT_SOURCE = ROOT / 'references' / f"xmlsec-draft-{DRAFT.split('-')[-1]}.txt"
 C14N = 'http://www.w3.org/2001/10/xml-exc-c14n#'
 
+# Keep the original seed label stable across draft revisions.
 def rng(label):
     """Public deterministic TEST randomness. Never use for production keys."""
     return SHAKE256.new(data=('xmlsec-uris-11-test-only:' + label).encode()).read

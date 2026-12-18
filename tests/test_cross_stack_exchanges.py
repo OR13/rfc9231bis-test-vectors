@@ -12,13 +12,16 @@ import shutil
 import subprocess
 import sys
 
+from Crypto.PublicKey import MLDSA
 from lxml import etree
 import pytest
 
 from scripts.pqc_audit.exchanges import generate
-from xmlsec_vectors.common import ROOT, DS
+from xmlsec_vectors.common import ROOT, DS, b64, un64
 
 pytestmark=[pytest.mark.external_xml,pytest.mark.skipif(os.environ.get('PQC_EXCHANGE_RUN')!='1',reason='Opt in with PQC_EXCHANGE_RUN=1 and provision pinned runtimes')]
+NATIVE_ML_DSA = [f'ml-dsa-{level}-{context}' for level in (44,65,87)
+                 for context in ('empty', b'xmlsec'.hex())]
 TARGETS=['node','go','xmlseclibs','simplesamlphp','dotnet','shibboleth','python-xmlsec','signxml','libxmlsec','santuario','xml-sec','bergshamra']
 ENCRYPTORS=[t for t in TARGETS if t!='signxml']  # SignXML has no XML Encryption API.
 
@@ -62,19 +65,57 @@ def live_matrix(tmp_path_factory):
     for name,binary in [('libxmlsec',native),('xml-sec',rust),('bergshamra',berg)]:
         if name!='libxmlsec':runpy(name+'-encryption','exchange-native.py',name,binary,fixtures)
         rows=[]
-        for case in ('rsa-control','ml-dsa-65-empty'):
+        for case in ['rsa-control', *NATIVE_ML_DSA]:
             root=etree.parse(str(fixtures/(case+'.xml'))).getroot();sig=root.find('{'+DS+'}Signature')
             info=etree.SubElement(sig,'{'+DS+'}KeyInfo');etree.SubElement(info,'{'+DS+'}KeyName').text='fixture-key'
             file=work/(case+'.xml');file.write_bytes(etree.tostring(root))
             cmd=[binary,'--verify','--pubkey-pem:fixture-key',fixtures/(case+'.pem'),'--id-attr:ID','Envelope']
             if name=='libxmlsec':cmd+=['--enabled-reference-uris','same-doc']
             if name=='bergshamra':cmd=[binary,'verify','--key-name','fixture-key:'+str(fixtures/(case+'.pem')),'--trusted-keys-only']
-            cmd.append(file);command(cmd)
-            root.find('Payload').text='tampered';file.write_bytes(etree.tostring(root))
-            negative=subprocess.run(list(map(str,cmd)),capture_output=True,text=True,env=env,timeout=30)
-            assert negative.returncode>0,'native tampering accepted or process crashed'
-            rows.append(dict(id=case,result='verified',tampered_rejected=True))
+            cmd.append(file)
+            if name=='bergshamra' and case.endswith(b'xmlsec'.hex()):
+                probe=subprocess.run(cmd,capture_output=True,text=True,env=env,timeout=30)
+                if probe.returncode:
+                    assert probe.returncode==1 and 'INVALID: signature value verification failed' in probe.stderr, probe
+                    rows.append(dict(id=case,result='context-rejected',diagnostic=probe.stderr.strip()))
+                    continue
+            else:
+                command(cmd)
+            if case in NATIVE_ML_DSA:
+                public=MLDSA.import_key((fixtures/(case+'.pem')).read_bytes())
+                wrong=MLDSA.generate(param_set=public.param_set).public_key()
+                wrong_path=work/'wrong-ml-dsa.pem'
+                wrong_path.write_text(wrong.export_key(format='PEM'))
+                wrong_cmd=[str(arg).replace(str(fixtures/(case+'.pem')),str(wrong_path)) for arg in cmd]
+                assert str(wrong_path) in ' '.join(wrong_cmd)
+                negative=subprocess.run(wrong_cmd,capture_output=True,text=True,env=env,timeout=30)
+                assert negative.returncode>0,(name,case,'wrong key accepted or process crashed')
+            value=sig.find('{'+DS+'}SignatureValue')
+            raw=un64(value.text)
+            for node,changed in [(root.find('Payload'),'tampered'),
+                                 (value,b64(bytes([raw[0]^1])+raw[1:]))]:
+                original=node.text
+                node.text=changed
+                file.write_bytes(etree.tostring(root))
+                node.text=original
+                negative=subprocess.run(cmd,capture_output=True,text=True,env=env,timeout=30)
+                assert negative.returncode>0,(name,case,node.tag,'tampering accepted or process crashed')
+            rows.append(dict(id=case,result='verified',tampered_rejected=True,signature_tampering_rejected=True,
+                             wrong_key_rejected=case in NATIVE_ML_DSA))
         report[name+'-signatures']={'results':rows}
+    from xmlsec_vectors.xwing import read_ciphertext, decapsulate
+    bc=Path(os.environ.get('PQC_BCPROV',Path.home()/'.m2/repository/org/bouncycastle/bcprov-jdk18on/1.87/bcprov-jdk18on-1.87.jar'))
+    jdk=Path(os.environ['JAVA_HOME'])/'bin'
+    command([jdk/'javac','-cp',bc,'-d',work,script/'XWingInterop.java'])
+    report['xwing']={'bcprov_sha256':hashlib.sha256(bc.read_bytes()).hexdigest(),'results':[]}
+    for v in json.loads((ROOT/'vectors/xwing.json').read_text())['vectors']:
+        ct=read_ciphertext((ROOT/'vectors'/v['file']).read_bytes())
+        output=command([jdk/'java','-cp',os.pathsep.join(map(str,(bc,work))),'XWingInterop',
+                        v['seed_hex'],v['public_key_hex'],ct.hex()])
+        ss,fresh,expected=output.splitlines()
+        assert ss==v['shared_secret_hex']
+        assert decapsulate(bytes.fromhex(v['seed_hex']),bytes.fromhex(fresh)).hex()==expected
+        report['xwing']['results'].append(dict(id=v['id'],known_answer=True,java_to_python=True))
     maven=os.environ.get('PQC_MAVEN','mvn')
     for folder,commit in [('xmlseclibs','67e191c1484a58dbc780fadacdb70f05e90ebac2'),('php-xml-security','fad3f9f3f8f3d75fc70eb3a7d09545009a36240d')]:
         assert command(['git','rev-parse','HEAD'],base/folder).strip()==commit
@@ -202,7 +243,7 @@ def test_native_pq_encryption_pair(live_matrix,parameter,producer,consumer):
     assert len(matches)==1
     row=matches[0]
     assert row['result']=='decrypted' and row['independent_python_decryption']
-    assert row['negative_checks']==['wrong-key','encapsulation','gcm-tag']
+    assert row['negative_checks']==['wrong-key','encapsulation','truncated','extended','gcm-tag']
 
 
 @pytest.mark.parametrize('parameter',[512,768,1024])
@@ -210,3 +251,19 @@ def test_santuario_ghc_parameters(live_matrix,parameter):
     rows=[r for r in live_matrix['santuario-kem-parameters']['results'] if r['parameter']==parameter]
     assert len(rows)==1 and rows[0]['result']=='bidirectional'
     assert rows[0]['negative_checks']==['wrong-key','encapsulation','wrapped-key','gcm-tag']
+
+
+@pytest.mark.parametrize('target',['libxmlsec','xml-sec','bergshamra'])
+@pytest.mark.parametrize('case',[case for case in NATIVE_ML_DSA if case!='ml-dsa-65-empty'])
+def test_native_ml_dsa_parameters(live_matrix,target,case):
+    row=result(live_matrix,target,'signatures',case)
+    if row['result']=='context-rejected':
+        assert target=='bergshamra' and case.endswith(b'xmlsec'.hex())
+        pytest.xfail(row['diagnostic'])
+    assert row['result']=='verified' and row['tampered_rejected'] and row['signature_tampering_rejected'] and row['wrong_key_rejected']
+
+
+@pytest.mark.parametrize('case',['x-wing-1','x-wing-2','x-wing-3'])
+def test_xwing_bouncy_castle(live_matrix,case):
+    rows=[r for r in live_matrix['xwing']['results'] if r['id']==case]
+    assert len(rows)==1 and rows[0]['known_answer'] and rows[0]['java_to_python']

@@ -22,7 +22,7 @@ The libxmlsec direct transport uses the draft ML-KEM URI on
 `CipherValue`, and uses the 32-byte KEM shared secret directly as the AES-256
 content key. Santuario puts the ML-KEM URI inside Generic Hybrid Cipher
 parameters and carries the encapsulation followed by a 40-byte wrapped
-content key. Agreeing on [the ML-KEM-768 URI](https://datatracker.ietf.org/doc/html/draft-eastlake-rfc9231bis-xmlsec-uris-11#section-3.6.9)
+content key. Agreeing on [the ML-KEM-768 URI](https://datatracker.ietf.org/doc/html/draft-eastlake-rfc9231bis-xmlsec-uris-12#section-3.6.9)
 alone does not make those profiles compatible. This is not a test of which
 binding a future standard should require.
 

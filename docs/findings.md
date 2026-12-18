@@ -1,28 +1,27 @@
 # Draft review findings
 
-These observations concern [revision 11](https://www.ietf.org/archive/id/draft-eastlake-rfc9231bis-xmlsec-uris-11.html). The canonicalization discrepancies are tracked in [repository issue #1](https://github.com/OR13/rfc9231bis-test-vectors/issues/1). They have not been submitted to the draft author or an IETF mailing list.
+## Revision 12 and historical URI compatibility
 
-## C14N 1.1 no-comments identifier has an extra fragment delimiter
+[Revision 12, §5.3](https://datatracker.ietf.org/doc/html/draft-eastlake-rfc9231bis-xmlsec-uris-12#section-5.3)
+corrects the [revision 11 index discrepancies](https://github.com/OR13/rfc9231bis-test-vectors/issues/1).
+C14N 1.1 without comments ends in `xml-c14n11` without a trailing `#`.
+Exclusive C14N uses `2001/10/` without `TR/`. RSA-SHA224 uses `2001/04/`.
+The draft recommends emitting correct identifiers and recognizing historical ones.
 
-Sections 5.1 and 5.2 and Appendix A list:
+The [signed alias tests](../tests/test_uri_aliases.py) cover all nine marked
+entries in §5.2. Both locked libraries (SignXML and python-xmlsec) verified
+the canonical controls and rejected all nine historical spellings. The tests
+record these compatibility gaps. Each case changes one method URI, checks
+that the original signature fails, then re-signs and verifies the exact
+SignedInfo bytes independently before probing both libraries. Rewriting a
+signed URI before verification would invalidate the signature.
 
-```text
-http://www.w3.org/2006/12/xml-c14n11#
-```
-
-[XML Signature 1.1, section 6.5.2](https://www.w3.org/TR/xmldsig-core1/#sec-CanonicalizationMethod) identifies the no-comments algorithm as:
-
-```text
-http://www.w3.org/2006/12/xml-c14n11
-```
-
-The `#WithComments` variant is correct with its fragment delimiter. SignXML rejects the trailing-`#` no-comments identifier; libxmlsec's registered C14N identifiers do not include it. The corpus verifies working XML signatures using the W3C identifier and regression-tests rejection/nonregistration of the draft spelling. This is a concrete URI interoperability issue, independent of whether the algorithms produce the same bytes.
-
-Suggested correction: remove the trailing `#` from the no-comments C14N 1.1 entries, including the destination in Appendix A.
-
-## Exclusive C14N index also includes a `/TR/` spelling
-
-In addition to the correct `http://www.w3.org/2001/10/xml-exc-c14n#`, the indexes include `http://www.w3.org/TR/2001/10/xml-exc-c14n#` (and, in section 5.2, its WithComments variant). [XML Signature 1.1 section 6.5.3](https://www.w3.org/TR/xmldsig-core1/#sec-CanonicalizationMethod) uses the form without `/TR/`. The no-comments `/TR/` form is rejected by SignXML and absent from libxmlsec's canonicalization identifier set. Review whether those extra index entries should be removed or explicitly marked incorrect.
+The [archived -11](../references/xmlsec-draft-11.txt) and
+[archived -12](../references/xmlsec-draft-12.txt) have the same standalone
+algorithm URI inventory in sections 3–4. The 18 originally covered PQ identifiers and
+their XML encodings are unchanged. The X-Wing status clarification in §3.6.11
+does not change the wire format. The deterministic generator retains its
+original seed label to preserve the public fixture keys and signatures.
 
 ## Context is application policy as well as signed data
 

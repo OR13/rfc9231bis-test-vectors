@@ -4,7 +4,7 @@ from lxml import etree
 import xmlsec
 from signxml import XMLVerifier, SignatureConfiguration
 from signxml.exceptions import InvalidInput, InvalidSignature
-from xmlsec_vectors.common import ROOT, DS, un64
+from xmlsec_vectors.common import DRAFT, DRAFT_SOURCE, ROOT, DS, un64
 from xmlsec_vectors.context import resolve_context
 from xmlsec_vectors.verify import verify_primitive
 
@@ -84,7 +84,13 @@ def test_unrecognized_canonicalization_uri(uri):
 
 
 def test_draft_uri_inventory():
-    source=(ROOT/'references/xmlsec-draft-11.txt').read_text()
+    import hashlib
+    source=DRAFT_SOURCE.read_text()
+    assert DRAFT in source
+    for path in (ROOT/'vectors').glob('*.json'):
+        assert json.loads(path.read_text())['draft']==DRAFT, path
+    coverage=json.loads((ROOT/'vectors/coverage.json').read_text())
+    assert coverage['source_sha256']==hashlib.sha256(DRAFT_SOURCE.read_bytes()).hexdigest()
     baselines={'http://www.w3.org/2000/09/xmldsig#sha1',
                'http://www.w3.org/2001/04/xmlenc#sha256',
                'http://www.w3.org/2001/04/xmlenc#ripemd160'}

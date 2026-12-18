@@ -45,7 +45,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         junit=Path(tmp)/'results.xml'
         env=os.environ.copy();env.pop('PYTEST_ADDOPTS',None)
-        subprocess.run([sys.executable,'-m','pytest','-q','--junitxml',str(junit)],cwd=ROOT,env=env,check=True)
+        subprocess.run([sys.executable,'-m','pytest','-q','-m','not external_xml','--junitxml',str(junit)],cwd=ROOT,env=env,check=True)
         summary=check_junit(junit)
     # Audit every original transform; changes to expected unsupported/failing
     # cases require deliberate review, even if the main passing set still passes.

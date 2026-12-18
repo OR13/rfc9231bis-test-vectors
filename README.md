@@ -1,16 +1,17 @@
 # RFC 9231bis XML Security URI test vectors
 
-Test vectors and executable interoperability checks for [draft-eastlake-rfc9231bis-xmlsec-uris-11](https://www.ietf.org/archive/id/draft-eastlake-rfc9231bis-xmlsec-uris-11.html), dated November 19, 2026.
+Test vectors and executable interoperability checks for [draft-eastlake-rfc9231bis-xmlsec-uris-12](https://www.ietf.org/archive/id/draft-eastlake-rfc9231bis-xmlsec-uris-12.html), dated December 16, 2026.
 
 This corpus helps implementers distinguish XML fixture and algorithm-binding problems from cryptographic verification failures. It includes classical controls built from the same XML template as the post-quantum signatures, independent primitive verification, and bidirectional tests against existing XML signature libraries.
 
-**Status:** experimental, pinned to draft revision 11. This is not complete draft conformance or cryptographic certification. **All included private keys, seeds, and randomness are public test material. Never use them to protect real data.**
+**Status:** experimental, pinned to draft revision 12. This is not complete draft conformance or cryptographic certification. **All included private keys, seeds, and randomness are public test material. Never use them to protect real data.**
 
 ## What is included
 
 | Corpus | Coverage |
 | --- | --- |
 | 203 primitive vectors | 85 algorithm URIs, including all 3 ML-DSA, all 12 SLH-DSA, all 3 ML-KEM parameter sets, and 5 EdDSA variants |
+| 3 X-Wing known answers | CFRG Appendix C cases with standalone XML EncryptedKey fixtures and Java/Python primitive checks |
 | 24 classical XML signatures | RSA PKCS#1 v1.5, RSA-PSS, ECDSA, SHA-2/SHA-3 combinations, and canonicalization controls |
 | 38 extended XML signatures | 30 ML-DSA/SLH-DSA cases and 8 EdDSA cases |
 | 75 additional PQ XML signatures | Explicit empty, binary, and 255-byte contexts; wrapped SignatureValue and correctly signed wrapped DigestValue |
@@ -28,6 +29,7 @@ You can consume the JSON and XML files without running the Python harness.
 | Start here | Contents |
 | --- | --- |
 | [vectors/primitives.json](vectors/primitives.json) | Exact algorithm URIs, inputs, parameters, keys, and expected outputs |
+| [vectors/xwing.json](vectors/xwing.json) | X-Wing seeds, encapsulation coins, public keys, ciphertexts, shared secrets and XML paths |
 | [vectors/xml-signatures.json](vectors/xml-signatures.json) | Classical XML fixtures, keys, and canonical SignedInfo bytes |
 | [vectors/extended-xml-signatures.json](vectors/extended-xml-signatures.json) | PQ/EdDSA XML files linked to primitive keys and application contexts |
 | [vectors/pq-boundaries.json](vectors/pq-boundaries.json) | Signed boundary fixtures and prehash-negative fixtures |
@@ -80,7 +82,7 @@ uv run python -m xmlsec_vectors.release_check
 
 The build stays in ignored `.interop/` and does not install system-wide. `OPENSSL_PREFIX` can select a different OpenSSL installation; otherwise pkg-config selects it. For a nonstandard shared-library installation, set `OPENSSL_LIBCRYPTO` to the matching `libcrypto.3.dylib` or `libcrypto.so.3`.
 
-The release gate requires the pinned native build, checks its provenance, requires 73 passing native cases, rejects unexpected skips, and checks every original interoperability outcome. It permits only the documented MD2 capability skip and an executed Ed448-context expected failure. It writes [release-verification.json](docs/release-verification.json), including fixture/schema SHA-256 hashes.
+The release gate runs the core suite. Run the [external exchanges](docs/pqc-exchanges.md#run-the-suite) separately with their pinned runtimes. The gate requires the pinned native build, checks its provenance, requires 73 passing native cases, rejects unexpected skips, and checks every original interoperability outcome. It permits only the documented MD2 capability skip and an executed Ed448-context expected failure. It writes [release-verification.json](docs/release-verification.json), including fixture/schema SHA-256 hashes.
 
 The original recorded suite had **944 passed, 1 skipped, and 1 expected failure**. [Historical environment and results](docs/verification.json). See the [current live report](docs/pqc-exchanges.md) for the expanded suite.
 
@@ -94,7 +96,7 @@ mismatch. Unsupported results and remaining work are tracked in issues #3–#10.
 The [live exchange suite](docs/pqc-exchanges.md) exercises actual PQ keys and
 complete messages across these stacks, adds direct SignXML/Santuario signing
 and libxmlsec/Rust encryption pairings, and reports missing native capabilities
-as explicit expected failures. The December 12 update tests merged Santuario
+as explicit expected failures. The December 18 update adds all three ML-DSA parameter sets with absent and nonempty contexts across three native CLIs. The December 12 update tests merged Santuario
 main and adds ML-KEM-512/768/1024 exchanges in both direct and GHC profiles.
 
 Explore the [rendered ML-DSA / ML-KEM interop chart](https://or13.github.io/rfc9231bis-test-vectors/)
@@ -109,6 +111,7 @@ Counts refer to the fixture sets in each report; they overlap and should not be 
 | --- | --- | --- |
 | OpenSSL 3.6.4 | 202/203 primitive vectors; classical XML crypto checks; PQ adapter and reverse-signature checks | MD2-PSS unavailable; OpenSSL itself does not process XML |
 | SignXML 5.3.1 and python-xmlsec 1.3.18 / libxmlsec 1.3.13 | 24 classical XML signatures plus 3 matched controls | These released builds are not established PQ XML verifiers |
+| Bouncy Castle 1.87 and Python | 3 X-Wing known answers and 3 fresh Java encapsulations verified by Python | Python handles the XML binding |
 | Pinned libxmlsec 1.3.14 development build | 18 original PQ cases plus 45 PQ boundary cases; classical/EdDSA controls | Experimental PQ options; SLH-DSA-SHAKE unsupported; nonempty Ed448 context fails |
 | Pinned structured-world/xml-sec | 74 bidirectional cases: 63 PQ, 8 EdDSA, 3 classical controls | SLH-DSA-SHAKE unsupported |
 | Pinned Bergshamra | 36 bidirectional PQ cases | Draft nonempty contexts fail; SHAKE keys unsupported |
@@ -134,12 +137,42 @@ original Java-to-Python result.
 
 ## Coverage limits and known findings
 
-- The inventory includes 200 URIs extracted from sections 3–4 plus baseline digests: 85 have primitive fixtures and 115 remain explicit gaps. It is not the complete section 5 registry.
-- XMSS/XMSSMT, HSS/LMS, FrodoKEM/eFrodoKEM, and X-Wing remain uncovered. All three ML-KEM parameter sets have primitive fixtures; two ML-KEM-768 profiles are cross-tested separately with Python (Santuario Generic Hybrid Cipher and libxmlsec direct ML-KEM).
+- The inventory includes 200 URIs extracted from sections 3–4 plus baseline digests: 86 have primitive fixtures across the two manifests and 114 remain explicit gaps. It is not the complete section 5 registry.
+- XMSS/XMSSMT, HSS/LMS and FrodoKEM/eFrodoKEM remain uncovered. All three ML-KEM parameter sets have primitive fixtures; all three are cross-tested in two profiles with Python (Santuario Generic Hybrid Cipher and libxmlsec direct ML-KEM).
 - All twelve SLH-DSA parameter sets have primitive and XML-adapter checks, but the tested native XML libraries do not support the SHAKE variants.
 - The PQ XML profile is one same-document payload reference, exclusive canonicalization, and SHA-256 reference digest. Schema validation covers that profile. Arbitrary transforms, full parameterized PSS, comprehensive canonicalization edge cases, certificate trust, and wrapping-attack defenses are outside the claim.
-- The draft's canonicalization URI discrepancies are tracked in [issue #1](https://github.com/OR13/rfc9231bis-test-vectors/issues/1). Tests use working W3C identifiers and record the discrepancies.
+- Revision 12 corrects the canonicalization index. [Nine signed compatibility probes](tests/test_uri_aliases.py) check historical C14N and RSA-SHA224 spellings against SignXML and python-xmlsec. See [the results](docs/findings.md).
 - A failed signature check can indicate wrong key/context/encoding or algorithm binding. Passing classical controls reduces harness uncertainty; it does not establish that every remaining failure is a cryptographic algorithm bug.
+
+## Additional Go and JavaScript providers
+
+[Cloudflare CIRCL and Noble](docs/pqc-exchanges.md#additional-primitive-providers)
+each passed 27 checks covering ML-DSA, ML-KEM and X-Wing. Run
+`uv run --locked python -m scripts.pqc_audit.provider_checks` with Go, Node
+and npm installed. These [provider results](docs/provider-checks.json)
+are separate from the 12 XML implementations in the matrix.
+
+Build the dashboard locally with `python3 scripts/build_pages.py` and open
+`.interop/pages/index.html`. Search by library or language, filter by
+capability and expand any result to see the recorded diagnostic.
+
+## X-Wing
+
+The [three XML fixtures](vectors/xwing/) bind the X-Wing URI in
+[§3.6.11](https://datatracker.ietf.org/doc/html/draft-eastlake-rfc9231bis-xmlsec-uris-12#section-3.6.11)
+to the 1,120-byte ciphertexts in [CFRG Appendix C](https://datatracker.ietf.org/doc/html/draft-connolly-cfrg-xwing-kem-11#appendix-C).
+Run `uv run --locked pytest -q tests/test_xwing.py` offline. Python checks
+both directions and the XML binding. The [live suite](docs/pqc-exchanges.md)
+also tests Bouncy Castle at the primitive layer. These standalone EncryptedKey
+examples leave the KDF and content encryption to the application.
+
+To reimport the published answers, the importer checks the source SHA-256
+before writing the manifest and XML.
+
+```sh
+curl -fsSL https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.txt -o /tmp/xwing-11.txt
+uv run --locked python -m scripts.import_xwing /tmp/xwing-11.txt
+```
 
 ## Regeneration and provenance
 
@@ -157,4 +190,4 @@ uv run python -m xmlsec_vectors.release_check
 
 Primitive and extended XML generation use labeled deterministic public test randomness. SignXML's classical ECDSA/PSS signatures and native reverse signatures can change on regeneration. ML-KEM generation uses the pinned PyCryptodome internal `_encaps(coins)` hook; review it when updating dependencies. Re-run alternative implementation audits after changing fixtures.
 
-The original [IETF draft](references/xmlsec-draft-11.txt) and [W3C XMLDSIG schema](schemas/xmldsig-core-schema.xsd) retain their copyright and license notices. Schema provenance is recorded in [schemas/provenance.json](schemas/provenance.json). Upstream code is built locally from pinned revisions; build directories, virtual environments, and caches are excluded from this repository.
+The original [IETF draft](references/xmlsec-draft-12.txt) and [W3C XMLDSIG schema](schemas/xmldsig-core-schema.xsd) retain their copyright and license notices. Schema provenance is recorded in [schemas/provenance.json](schemas/provenance.json). Upstream code is built locally from pinned revisions; build directories, virtual environments, and caches are excluded from this repository.

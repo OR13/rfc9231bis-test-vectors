@@ -1,7 +1,7 @@
 {
-  "draft": "draft-eastlake-rfc9231bis-xmlsec-uris-11",
+  "draft": "draft-eastlake-rfc9231bis-xmlsec-uris-12",
   "scope": "Standalone URI lines in sections 3\u20134, plus tested baseline URIs; not the entire section 5 registry.",
-  "source_sha256": "9cf3ccd697b6e3da2cb1d52934f53aaa108c072e1a4bea191a9cc9a5b83947f4",
+  "source_sha256": "c5af1698e56712fda76cead3db94f693ff3200fd7393d424df5b573388e41221",
   "algorithms": [
     {
       "uri": "http://www.w3.org/2001/04/xmldsig-more#md5",
@@ -1660,10 +1660,15 @@
     {
       "uri": "http://www.w3.org/2026/08/xmldsig-more#x-wing",
       "section": "3.6.11",
-      "primitive_vector_ids": [],
+      "primitive_vector_ids": [
+        "x-wing-1",
+        "x-wing-2",
+        "x-wing-3"
+      ],
+      "manifest": "xwing.json",
+      "xml_encrypted_key_fixture": true,
       "xml_signature_fixture": false,
-      "status": "gap",
-      "reason": "No executable cryptographic fixture yet; URI inventory only."
+      "status": "implemented"
     },
     {
       "uri": "http://www.w3.org/2021/04/xmldsig-more#x25519",

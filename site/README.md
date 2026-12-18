@@ -1,7 +1,7 @@
 # GitHub Pages interop dashboard
 
 The page and downloadable SVG chart are generated from
-`docs/pqc-exchanges.json`. Matrix statuses come from the recorded case results;
+`docs/pqc-exchanges.json` and `docs/provider-checks.json`. Matrix statuses come from the recorded case results;
 the explanatory prose in `site/index.html` describes that snapshot. Test totals
 are read from the JSON validation results. Update the prose and parameter
 coverage when recording a new test run.
@@ -14,7 +14,7 @@ python3 -m http.server 8765 --directory .interop/pages
 ```
 
 Open http://localhost:8765. The build contains `index.html`, `interop.svg`,
-`evidence.json` and `.nojekyll`. It has no external runtime dependencies.
+`evidence.json`, `providers.json` and `.nojekyll`. It has no external runtime dependencies.
 Source links point to the checkout's exact HEAD commit, so commit source changes
 before building a release.
 
@@ -26,8 +26,8 @@ after committing and pushing the source:
 python3 scripts/build_pages.py
 git fetch origin gh-pages
 git worktree add .interop/pages-publish gh-pages
-cp .interop/pages/index.html .interop/pages/interop.svg .interop/pages/evidence.json .interop/pages/.nojekyll .interop/pages-publish/
-git -C .interop/pages-publish add index.html interop.svg evidence.json .nojekyll
+cp .interop/pages/index.html .interop/pages/interop.svg .interop/pages/evidence.json .interop/pages/providers.json .interop/pages/.nojekyll .interop/pages-publish/
+git -C .interop/pages-publish add index.html interop.svg evidence.json providers.json .nojekyll
 git -C .interop/pages-publish commit -m "Update interop dashboard"
 git -C .interop/pages-publish push origin gh-pages
 git worktree remove .interop/pages-publish

@@ -45,6 +45,10 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     data = json.loads((ROOT / 'docs/pqc-exchanges.json').read_text())
+    providers = ROOT / 'docs/provider-checks.json'
+    results = json.loads(providers.read_text())['providers']
+    assert results['CIRCL']['passed'] == results['Noble']['passed']
+    shutil.copyfile(providers, args.output / 'providers.json')
     report = data['live_exchanges']
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     rows, svg_rows = [], []
@@ -58,7 +62,8 @@ def main():
             status = 'pass' if r['result'] in ('verified', 'bidirectional', 'decrypted') else ('na' if r['result'] == 'na' else 'blocked')
             text = {'pass': 'Verified' if op == 'signatures' else 'Decrypted', 'blocked': 'Blocked', 'na': 'No API'}[status]
             detail = r.get('diagnostic') or ('Actual signed XML verified.' if op == 'signatures' else 'Exact plaintext recovered from actual ciphertext.')
-            cells.append(f'<td><details><summary class="status {status}">{text}</summary><p>{html.escape(detail)}</p></details></td>')
+            column_label = ['ML-DSA-65', 'ML-KEM-768 direct', 'ML-KEM-768 GHC'][j]
+            cells.append(f'<td><details><summary class="status {status}"><span>{column_label}</span>{text}</summary><p>{html.escape(detail)}</p></details></td>')
             bg, fg = colors[status]
             x = 350 + j * 199
             svg_rows.append(f'<rect x="{x}" y="{y+5}" width="180" height="42" rx="8" fill="{bg}"/><text x="{x+90}" y="{y+32}" text-anchor="middle" font-size="15" font-weight="600" fill="{fg}">{text}</text>')
@@ -80,7 +85,7 @@ def main():
     template = (ROOT / 'site/index.html').read_text()
     values = {'ROWS': ''.join(rows), 'DATE': data['date'], 'REVISION': revision, 'SHORT_SHA': revision[:7], 'REPO': REPO}
     live, full = data['validation']['live_suite'], data['validation']['full_suite']
-    values.update(IMPLEMENTATIONS=str(len(TARGETS)), LIVE_TOTAL=str(sum(live.values())),
+    values.update(PROVIDER_COUNT=str(len(results['CIRCL']['passed'])), IMPLEMENTATIONS=str(len(TARGETS)), LIVE_TOTAL=str(sum(live.values())),
                   LIVE_PASSED=str(live['passed']), LIVE_XFAILED=str(live['xfailed']),
                   FULL_PASSED=str(full['passed']), FULL_SKIPPED=str(full['skipped']),
                   FULL_XFAILED=str(full['xfailed']))

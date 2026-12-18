@@ -20,6 +20,56 @@ These are synthetic XML profiles, not complete SAML login flows. No crypto
 algorithm implementation is patched or registered by these tests. Thin adapters
 connect each library's public API to the fixtures; their scope is explicit below.
 
+## ML-DSA context coverage in draft -12
+
+The native CLI tests use fresh enveloped signatures and public keys for each
+parameter set. The nonempty context is the six bytes of `xmlsec`. Each
+successful verifier must reject both an altered payload and an independently
+altered SignatureValue. The ML-DSA probes also supply a fresh wrong public key of the same parameter set.
+
+| Native verifier | Absent context (44 / 65 / 87) | Nonempty context (44 / 65 / 87) |
+| --- | --- | --- |
+| libxmlsec | 3 verified | 3 verified |
+| Rust xml-sec | 3 verified | 3 verified |
+| Bergshamra | 3 verified | 3 rejected at signature verification |
+
+Bergshamra reported `INVALID: signature value verification failed`. This
+identifies a reproducible difference between the two sets of fixtures.
+It does not establish the internal cause. Each rejection is tracked as an
+expected failure only when the process returns 1 with that diagnostic.
+
+## X-Wing primitive exchanges
+
+Python reads each standalone XML EncryptedKey and supplies the extracted
+ciphertext to Bouncy Castle 1.87. Java reconstructs the recipient key from
+the seed, checks the public key, and decapsulates the published ciphertext.
+Python checks the result against the published secret and decapsulates a
+fresh Java ciphertext for each recipient. The XML processing is local to
+Python. No native XML library support for the X-Wing URI is implied.
+
+## Additional primitive providers
+
+The separate [provider report](provider-checks.json) records 27 passing cases
+each for [Cloudflare CIRCL v1.6.5](https://github.com/cloudflare/circl/tree/v1.6.5)
+and [Noble post-quantum 0.8.0](https://www.npmjs.com/package/@noble/post-quantum/v/0.8.0).
+These results are excluded from the twelve XML stacks and live pytest totals.
+
+| Input | Cases per provider | Checks |
+| --- | ---: | --- |
+| ML-DSA-44, 65, 87 | 21 | Verify canonical SignedInfo with the supplied context. Reject a changed signature and a wrong context. Includes binary and 255-byte contexts and wrapped base64. |
+| ML-KEM-512, 768, 1024 | 3 | Reconstruct each public key, decapsulate the stored ciphertext and return a fresh encapsulation for Python to check. |
+| X-Wing | 3 | Reconstruct the public key and decapsulate the Appendix C ciphertext from XML. Python checks a fresh encapsulation from each provider. |
+
+The [runner](../scripts/pqc_audit/provider_checks.py) handles XML in Python.
+The providers receive byte strings. They do not resolve references, validate
+the XML structure or apply application policy. The ML-KEM cases use primitive
+fixtures independently of the direct and GHC profiles.
+
+Run `uv run --locked python -m scripts.pqc_audit.provider_checks` with Go
+1.26.1 and Node 26.15.0 plus npm. The runner uses the checked-in Go module
+and installs the npm lockfile in a temporary directory with scripts disabled.
+The first run needs network access or populated dependency caches.
+
 ## Passing native pairs
 
 * **SignXML 5.4.0 ↔ Santuario merged main:** all three ML-DSA parameter sets with
@@ -29,7 +79,7 @@ connect each library's public API to the fixtures; their scope is explicit below
 * **libxmlsec/OpenSSL ↔ xml-sec/RustCrypto:** direct ML-KEM-512/768/1024 + AES-256-GCM,
   both producer/consumer directions for all three parameter sets. Python also
   produces direct-profile messages for both native consumers. Both reject wrong recipient keys, altered
-  encapsulations and changed GCM tags without writing plaintext. Python also
+  encapsulations, one-byte truncations and extensions, and changed GCM tags without writing plaintext. Python also
   independently decapsulates and decrypts both native ciphertexts.
 * **Santuario merged main ↔ Python:** the Generic Hybrid Cipher / HKDF / AES Key
   Wrap profile across ML-KEM-512/768/1024, with fresh fixtures, independent exact-plaintext checks and
@@ -53,7 +103,7 @@ explicit pairs above; they are not claims about every target.
 | Santuario Java | Direct bidirectional SignXML pairing passes without context | GHC profile passes bidirectionally with Python; direct profile rejects |
 | libxmlsec native | Actual ML-DSA XML verification passes; original suite also exercises reverse signing | Direct profile passes bidirectionally with Rust and Python; GHC rejects |
 | Rust xml-sec | Actual ML-DSA XML verification and payload rejection pass | Direct profile passes bidirectionally with libxmlsec; GHC rejects on key selection |
-| Rust Bergshamra | Actual ML-DSA XML verification and payload rejection pass | ML-KEM private-key import rejects |
+| Rust Bergshamra | All three ML-DSA sets verify with absent context. All reject nonempty context | ML-KEM private-key import rejects |
 | SignXML 5.4.0 | Actual signatures and reverse signing pass; direct Java pairing passes | Not applicable: SignXML has no XML Encryption API |
 | python-xmlsec 1.3.18 | Actual ML-DSA key import rejects | Actual ML-KEM key import rejects |
 | XML-Security-C 3.0.0 | Actual PQ certificate cannot resolve to a native verification key | OpenSSL reads the private key, but XML-Security-C's native key factory returns null for its public key |
@@ -103,6 +153,12 @@ Envelope class extends its supplied example element and delegates verification
 to its native traits; it does not implement XML signature verification itself.
 
 ## Run the suite
+
+The X-Wing probe uses `javac` and `java` under `JAVA_HOME` and the
+`org.bouncycastle:bcprov-jdk18on:1.87` JAR in the local Maven repository.
+Set `PQC_BCPROV` for an alternate JAR path. On a fresh checkout, fetch it
+with `mvn dependency:get -Dartifact=org.bouncycastle:bcprov-jdk18on:1.87`.
+
 
 First provision the pinned packages, native binaries and Java source checkouts
 using [the audit instructions](pqc-interop-audit.md#reproduction) and
@@ -155,7 +211,7 @@ Then run, adjusting tool paths for your installation:
 ```sh
 export OPENSSL=/opt/homebrew/opt/openssl@3.6/bin/openssl
 export OPENSSL_LIBCRYPTO=/opt/homebrew/opt/openssl@3.6/lib/libcrypto.3.dylib
-export JAVA_HOME=/path/to/jdk-25/Contents/Home
+export JAVA_HOME=/path/to/jdk-27/Contents/Home
 export PQC_MAVEN=/path/to/maven/bin/mvn
 export PQC_DOTNET=/path/to/dotnet-10/dotnet
 export PQC_LIBXMLSEC_KEM=/path/to/kem-build/apps/xmlsec1
@@ -172,10 +228,14 @@ it set, unavailable prerequisites are errors rather than silently skipped tests.
 The suite writes per-case evidence and fixture SHA-256 hashes to
 `$PQC_AUDIT_HOME/live-exchanges.json`; override with `PQC_EXCHANGE_REPORT`.
 The recorded run is [pqc-exchanges.json](pqc-exchanges.json). Validation counts
-and execution date are recorded in that JSON report. The December 12 live run
-passed **48 cases with 26 expected failures** (74 total), compared with 34
-passes in the December 4 run. The complete suite passed **999 tests, with
-1 skip and 27 expected failures**.
+and execution date are recorded in that JSON report. The December 18 live run
+passed **63 cases with 29 expected failures** (92 total). The
+[December 12 run](https://github.com/OR13/rfc9231bis-test-vectors/blob/8637626/docs/pqc-exchanges.json)
+had 48 passes and 26 expected failures. The 15 additional ML-DSA cases
+contributed 12 passes and three Bergshamra context rejections. The three X-Wing primitive exchanges passed.
+The separate core release run passed **967 tests with one skip and one
+expected failure**. Across both runs, **1,030 passed, one skipped and 30
+were expected failures**.
 Expected failures denote remaining capability gaps, not successful interoperability.
 
 The remaining work is implementation support for the blocked targets, broader
