@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="950" viewBox="0 0 980 950" role="img" aria-labelledby="title desc">
-<title id="title">ML-DSA and ML-KEM XML interoperability</title><desc id="desc">Twelve implementation results from 2026-12-12. Verified and decrypted indicate successful actual-key consumption, not universal pairwise interoperability. Blocked indicates a capability or profile rejection.</desc>
+<title id="title">ML-DSA and ML-KEM XML interoperability</title><desc id="desc">Twelve implementation results from 2026-12-18. Verified and decrypted indicate successful actual-key consumption, not universal pairwise interoperability. Blocked indicates a capability or profile rejection.</desc>
 <rect width="980" height="950" rx="20" fill="#fff"/><g font-family="system-ui, sans-serif" fill="#14233b">
-<text x="32" y="48" font-size="14" fill="#526078">XML SECURITY / RECORDED 2026-12-12</text>
+<text x="32" y="48" font-size="14" fill="#526078">XML SECURITY / RECORDED 2026-12-18</text>
 <text x="32" y="91" font-size="32" font-weight="700">Post-quantum interoperability</text>
 <text x="32" y="122" font-size="15">Actual keys. Complete messages. Observed capabilities on pinned builds.</text>
 <text x="32" y="165" font-size="14">IMPLEMENTATION</text>
