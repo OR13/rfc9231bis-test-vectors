@@ -1,13 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="950" viewBox="0 0 980 950" role="img" aria-labelledby="title desc">
-<title id="title">ML-DSA and ML-KEM XML interoperability</title><desc id="desc">Twelve implementation results from 2026-12-18. Verified and decrypted indicate successful actual-key consumption, not universal pairwise interoperability. Blocked indicates a capability or profile rejection.</desc>
-<rect width="980" height="950" rx="20" fill="#fff"/><g font-family="system-ui, sans-serif" fill="#14233b">
-<text x="32" y="48" font-size="14" fill="#526078">XML SECURITY / RECORDED 2026-12-18</text>
-<text x="32" y="91" font-size="32" font-weight="700">Post-quantum interoperability</text>
-<text x="32" y="122" font-size="15">Actual keys. Complete messages. Observed capabilities on pinned builds.</text>
-<text x="32" y="165" font-size="14">IMPLEMENTATION</text>
-<text x="440" y="153" text-anchor="middle" font-size="16" font-weight="600">ML-DSA-65</text><text x="440" y="172" text-anchor="middle" font-size="13">Absent context</text>
-<text x="639" y="153" text-anchor="middle" font-size="16" font-weight="600">ML-KEM-768</text><text x="639" y="172" text-anchor="middle" font-size="13">Direct + AES-256-GCM</text>
-<text x="838" y="153" text-anchor="middle" font-size="16" font-weight="600">ML-KEM-768</text><text x="838" y="172" text-anchor="middle" font-size="13">GHC + AES-256-GCM</text>
-<text x="32" y="199" font-size="16" font-weight="600">Santuario</text><text x="32" y="219" font-size="13" fill="#526078">Java · merged main (pinned)</text><rect x="350" y="182" width="180" height="42" rx="8" fill="#d7f8e9"/><text x="440" y="209" text-anchor="middle" font-size="15" font-weight="600" fill="#115840">Verified</text><rect x="549" y="182" width="180" height="42" rx="8" fill="#fff0d6"/><text x="639" y="209" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="748" y="182" width="180" height="42" rx="8" fill="#d7f8e9"/><text x="838" y="209" text-anchor="middle" font-size="15" font-weight="600" fill="#115840">Decrypted</text><text x="32" y="256" font-size="16" font-weight="600">SignXML</text><text x="32" y="276" font-size="13" fill="#526078">Python · 5.4.0</text><rect x="350" y="239" width="180" height="42" rx="8" fill="#d7f8e9"/><text x="440" y="266" text-anchor="middle" font-size="15" font-weight="600" fill="#115840">Verified</text><rect x="549" y="239" width="180" height="42" rx="8" fill="#edf0f5"/><text x="639" y="266" text-anchor="middle" font-size="15" font-weight="600" fill="#526078">No API</text><rect x="748" y="239" width="180" height="42" rx="8" fill="#edf0f5"/><text x="838" y="266" text-anchor="middle" font-size="15" font-weight="600" fill="#526078">No API</text><text x="32" y="313" font-size="16" font-weight="600">libxmlsec</text><text x="32" y="333" font-size="13" fill="#526078">C · OpenSSL PQ build</text><rect x="350" y="296" width="180" height="42" rx="8" fill="#d7f8e9"/><text x="440" y="323" text-anchor="middle" font-size="15" font-weight="600" fill="#115840">Verified</text><rect x="549" y="296" width="180" height="42" rx="8" fill="#d7f8e9"/><text x="639" y="323" text-anchor="middle" font-size="15" font-weight="600" fill="#115840">Decrypted</text><rect x="748" y="296" width="180" height="42" rx="8" fill="#fff0d6"/><text x="838" y="323" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><text x="32" y="370" font-size="16" font-weight="600">xml-sec</text><text x="32" y="390" font-size="13" fill="#526078">Rust · RustCrypto</text><rect x="350" y="353" width="180" height="42" rx="8" fill="#d7f8e9"/><text x="440" y="380" text-anchor="middle" font-size="15" font-weight="600" fill="#115840">Verified</text><rect x="549" y="353" width="180" height="42" rx="8" fill="#d7f8e9"/><text x="639" y="380" text-anchor="middle" font-size="15" font-weight="600" fill="#115840">Decrypted</text><rect x="748" y="353" width="180" height="42" rx="8" fill="#fff0d6"/><text x="838" y="380" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><text x="32" y="427" font-size="16" font-weight="600">Bergshamra</text><text x="32" y="447" font-size="13" fill="#526078">Rust</text><rect x="350" y="410" width="180" height="42" rx="8" fill="#d7f8e9"/><text x="440" y="437" text-anchor="middle" font-size="15" font-weight="600" fill="#115840">Verified</text><rect x="549" y="410" width="180" height="42" rx="8" fill="#fff0d6"/><text x="639" y="437" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="748" y="410" width="180" height="42" rx="8" fill="#fff0d6"/><text x="838" y="437" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><text x="32" y="484" font-size="16" font-weight="600">python-xmlsec</text><text x="32" y="504" font-size="13" fill="#526078">Python · 1.3.18</text><rect x="350" y="467" width="180" height="42" rx="8" fill="#fff0d6"/><text x="440" y="494" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="549" y="467" width="180" height="42" rx="8" fill="#fff0d6"/><text x="639" y="494" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="748" y="467" width="180" height="42" rx="8" fill="#fff0d6"/><text x="838" y="494" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><text x="32" y="541" font-size="16" font-weight="600">XML-Security-C</text><text x="32" y="561" font-size="13" fill="#526078">C++ · 3.0.0</text><rect x="350" y="524" width="180" height="42" rx="8" fill="#fff0d6"/><text x="440" y="551" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="549" y="524" width="180" height="42" rx="8" fill="#fff0d6"/><text x="639" y="551" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="748" y="524" width="180" height="42" rx="8" fill="#fff0d6"/><text x="838" y="551" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><text x="32" y="598" font-size="16" font-weight="600">SignedXml / EncryptedXml</text><text x="32" y="618" font-size="13" fill="#526078">.NET 10 · macOS</text><rect x="350" y="581" width="180" height="42" rx="8" fill="#fff0d6"/><text x="440" y="608" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="549" y="581" width="180" height="42" rx="8" fill="#fff0d6"/><text x="639" y="608" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="748" y="581" width="180" height="42" rx="8" fill="#fff0d6"/><text x="838" y="608" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><text x="32" y="655" font-size="16" font-weight="600">xmlseclibs</text><text x="32" y="675" font-size="13" fill="#526078">PHP</text><rect x="350" y="638" width="180" height="42" rx="8" fill="#fff0d6"/><text x="440" y="665" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="549" y="638" width="180" height="42" rx="8" fill="#fff0d6"/><text x="639" y="665" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="748" y="638" width="180" height="42" rx="8" fill="#fff0d6"/><text x="838" y="665" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><text x="32" y="712" font-size="16" font-weight="600">SimpleSAMLphp xml-security</text><text x="32" y="732" font-size="13" fill="#526078">PHP</text><rect x="350" y="695" width="180" height="42" rx="8" fill="#fff0d6"/><text x="440" y="722" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="549" y="695" width="180" height="42" rx="8" fill="#fff0d6"/><text x="639" y="722" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="748" y="695" width="180" height="42" rx="8" fill="#fff0d6"/><text x="838" y="722" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><text x="32" y="769" font-size="16" font-weight="600">xml-crypto / xml-encryption</text><text x="32" y="789" font-size="13" fill="#526078">Node.js</text><rect x="350" y="752" width="180" height="42" rx="8" fill="#fff0d6"/><text x="440" y="779" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="549" y="752" width="180" height="42" rx="8" fill="#fff0d6"/><text x="639" y="779" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="748" y="752" width="180" height="42" rx="8" fill="#fff0d6"/><text x="838" y="779" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><text x="32" y="826" font-size="16" font-weight="600">goxmldsig / crewjam</text><text x="32" y="846" font-size="13" fill="#526078">Go</text><rect x="350" y="809" width="180" height="42" rx="8" fill="#fff0d6"/><text x="440" y="836" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="549" y="809" width="180" height="42" rx="8" fill="#fff0d6"/><text x="639" y="836" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text><rect x="748" y="809" width="180" height="42" rx="8" fill="#fff0d6"/><text x="838" y="836" text-anchor="middle" font-size="15" font-weight="600" fill="#7c4308">Blocked</text>
-<text x="32" y="899" font-size="14">Blocked = key, algorithm, platform or profile rejection in this tested build.</text>
-<text x="32" y="925" font-size="14">Synthetic XML tests; no end-to-end SAML or quantum-resistant PKI claim.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="786" viewBox="0 0 1020 786">
+<title>Post-quantum XML checks. Passes divided by probes run.</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#142744" font-size="15">
+<text x="26" y="42" font-size="25" font-weight="700">Post-quantum XML interoperability · 2026-12-18</text>
+<text x="26" y="74">Individual capability checks only. X-Wing checks key loading or URI acceptance.</text>
+<text x="422" y="110" text-anchor="middle">ML-DSA</text>
+<text x="422" y="130" text-anchor="middle">65 · no context</text>
+<text x="422" y="154" text-anchor="middle">5/12</text>
+<text x="589" y="110" text-anchor="middle">ML-KEM</text>
+<text x="589" y="130" text-anchor="middle">768 · direct</text>
+<text x="589" y="154" text-anchor="middle">2/11</text>
+<text x="756" y="110" text-anchor="middle">ML-KEM</text>
+<text x="756" y="130" text-anchor="middle">768 · GHC</text>
+<text x="756" y="154" text-anchor="middle">1/11</text>
+<text x="923" y="110" text-anchor="middle">X-Wing</text>
+<text x="923" y="130" text-anchor="middle">Key or URI</text>
+<text x="923" y="154" text-anchor="middle">0/4</text>
+<text x="26" y="188">Santuario</text>
+<rect x="344" y="166" width="156" height="35" rx="5" fill="#c5f0df"/><text x="422" y="188" fill="#036047" text-anchor="middle">Pass</text>
+<rect x="511" y="166" width="156" height="35" rx="5" fill="#f9e7db"/><text x="589" y="188" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="678" y="166" width="156" height="35" rx="5" fill="#c5f0df"/><text x="756" y="188" fill="#036047" text-anchor="middle">Pass</text>
+<rect x="845" y="166" width="156" height="35" rx="5" fill="#f9e7db"/><text x="923" y="188" fill="#92421f" text-anchor="middle">Blocked</text>
+<text x="26" y="233">SignXML</text>
+<rect x="344" y="211" width="156" height="35" rx="5" fill="#c5f0df"/><text x="422" y="233" fill="#036047" text-anchor="middle">Pass</text>
+<rect x="511" y="211" width="156" height="35" rx="5" fill="#ffffff"/><text x="589" y="233" fill="#52637c" text-anchor="middle">No API</text>
+<rect x="678" y="211" width="156" height="35" rx="5" fill="#ffffff"/><text x="756" y="233" fill="#52637c" text-anchor="middle">No API</text>
+<rect x="845" y="211" width="156" height="35" rx="5" fill="#ffffff"/><text x="923" y="233" fill="#52637c" text-anchor="middle">No API</text>
+<text x="26" y="278">libxmlsec</text>
+<rect x="344" y="256" width="156" height="35" rx="5" fill="#c5f0df"/><text x="422" y="278" fill="#036047" text-anchor="middle">Pass</text>
+<rect x="511" y="256" width="156" height="35" rx="5" fill="#c5f0df"/><text x="589" y="278" fill="#036047" text-anchor="middle">Pass</text>
+<rect x="678" y="256" width="156" height="35" rx="5" fill="#f9e7db"/><text x="756" y="278" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="845" y="256" width="156" height="35" rx="5" fill="#f9e7db"/><text x="923" y="278" fill="#92421f" text-anchor="middle">Blocked</text>
+<text x="26" y="323">xml-sec</text>
+<rect x="344" y="301" width="156" height="35" rx="5" fill="#c5f0df"/><text x="422" y="323" fill="#036047" text-anchor="middle">Pass</text>
+<rect x="511" y="301" width="156" height="35" rx="5" fill="#c5f0df"/><text x="589" y="323" fill="#036047" text-anchor="middle">Pass</text>
+<rect x="678" y="301" width="156" height="35" rx="5" fill="#f9e7db"/><text x="756" y="323" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="845" y="301" width="156" height="35" rx="5" fill="#f9e7db"/><text x="923" y="323" fill="#92421f" text-anchor="middle">Blocked</text>
+<text x="26" y="368">Bergshamra</text>
+<rect x="344" y="346" width="156" height="35" rx="5" fill="#c5f0df"/><text x="422" y="368" fill="#036047" text-anchor="middle">Pass</text>
+<rect x="511" y="346" width="156" height="35" rx="5" fill="#f9e7db"/><text x="589" y="368" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="678" y="346" width="156" height="35" rx="5" fill="#f9e7db"/><text x="756" y="368" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="845" y="346" width="156" height="35" rx="5" fill="#f9e7db"/><text x="923" y="368" fill="#92421f" text-anchor="middle">Blocked</text>
+<text x="26" y="413">python-xmlsec</text>
+<rect x="344" y="391" width="156" height="35" rx="5" fill="#f9e7db"/><text x="422" y="413" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="511" y="391" width="156" height="35" rx="5" fill="#f9e7db"/><text x="589" y="413" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="678" y="391" width="156" height="35" rx="5" fill="#f9e7db"/><text x="756" y="413" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="845" y="391" width="156" height="35" rx="5" fill="#edf1f7"/><text x="923" y="413" fill="#52637c" text-anchor="middle">Untested</text>
+<text x="26" y="458">XML-Security-C</text>
+<rect x="344" y="436" width="156" height="35" rx="5" fill="#f9e7db"/><text x="422" y="458" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="511" y="436" width="156" height="35" rx="5" fill="#f9e7db"/><text x="589" y="458" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="678" y="436" width="156" height="35" rx="5" fill="#f9e7db"/><text x="756" y="458" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="845" y="436" width="156" height="35" rx="5" fill="#edf1f7"/><text x="923" y="458" fill="#52637c" text-anchor="middle">Untested</text>
+<text x="26" y="503">SignedXml / EncryptedXml</text>
+<rect x="344" y="481" width="156" height="35" rx="5" fill="#f9e7db"/><text x="422" y="503" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="511" y="481" width="156" height="35" rx="5" fill="#f9e7db"/><text x="589" y="503" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="678" y="481" width="156" height="35" rx="5" fill="#f9e7db"/><text x="756" y="503" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="845" y="481" width="156" height="35" rx="5" fill="#edf1f7"/><text x="923" y="503" fill="#52637c" text-anchor="middle">Untested</text>
+<text x="26" y="548">xmlseclibs</text>
+<rect x="344" y="526" width="156" height="35" rx="5" fill="#f9e7db"/><text x="422" y="548" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="511" y="526" width="156" height="35" rx="5" fill="#f9e7db"/><text x="589" y="548" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="678" y="526" width="156" height="35" rx="5" fill="#f9e7db"/><text x="756" y="548" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="845" y="526" width="156" height="35" rx="5" fill="#edf1f7"/><text x="923" y="548" fill="#52637c" text-anchor="middle">Untested</text>
+<text x="26" y="593">SimpleSAMLphp xml-security</text>
+<rect x="344" y="571" width="156" height="35" rx="5" fill="#f9e7db"/><text x="422" y="593" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="511" y="571" width="156" height="35" rx="5" fill="#f9e7db"/><text x="589" y="593" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="678" y="571" width="156" height="35" rx="5" fill="#f9e7db"/><text x="756" y="593" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="845" y="571" width="156" height="35" rx="5" fill="#edf1f7"/><text x="923" y="593" fill="#52637c" text-anchor="middle">Untested</text>
+<text x="26" y="638">xml-crypto / xml-encryption</text>
+<rect x="344" y="616" width="156" height="35" rx="5" fill="#f9e7db"/><text x="422" y="638" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="511" y="616" width="156" height="35" rx="5" fill="#f9e7db"/><text x="589" y="638" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="678" y="616" width="156" height="35" rx="5" fill="#f9e7db"/><text x="756" y="638" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="845" y="616" width="156" height="35" rx="5" fill="#edf1f7"/><text x="923" y="638" fill="#52637c" text-anchor="middle">Untested</text>
+<text x="26" y="683">goxmldsig / crewjam</text>
+<rect x="344" y="661" width="156" height="35" rx="5" fill="#f9e7db"/><text x="422" y="683" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="511" y="661" width="156" height="35" rx="5" fill="#f9e7db"/><text x="589" y="683" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="678" y="661" width="156" height="35" rx="5" fill="#f9e7db"/><text x="756" y="683" fill="#92421f" text-anchor="middle">Blocked</text>
+<rect x="845" y="661" width="156" height="35" rx="5" fill="#edf1f7"/><text x="923" y="683" fill="#52637c" text-anchor="middle">Untested</text>
+<text x="26" y="740">Two-way XML pairs: SignXML / Santuario (ML-DSA) and libxmlsec / Rust xml-sec (direct ML-KEM).</text><text x="26" y="765">No confirmed XML pair for GHC or X-Wing. Only Santuario passed GHC with the test adapter.</text></g></svg>

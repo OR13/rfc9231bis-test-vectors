@@ -1,0 +1,64 @@
+implementation,build,algorithm,profile,status,detail
+Santuario,Java · merged main (pinned),ML-DSA,65 · no context,pass,Signature verified.
+Santuario,Java · merged main (pinned),ML-KEM,768 · direct,blocked,org.apache.xml.security.encryption.XMLEncryptionException: unable to extract KTS secret: unwrap data must be at least 16 bytes Original Exception was java.security.InvalidKeyException: unable to extract KTS secret: unwrap data must be at least 16 bytes
+Santuario,Java · merged main (pinned),ML-KEM,768 · GHC,pass,wrong key and applicable GCM tampering rejected
+Santuario,Java · merged main (pinned),X-Wing,Key or URI,blocked,GHC URI validation only. Santuario KeyUtils rejected the X-Wing URI. No decryption attempted.
+SignXML,Python · 5.4.0,ML-DSA,65 · no context,pass,Signature verified.
+SignXML,Python · 5.4.0,ML-KEM,768 · direct,na,SignXML has no XML Encryption API.
+SignXML,Python · 5.4.0,ML-KEM,768 · GHC,na,SignXML has no XML Encryption API.
+SignXML,Python · 5.4.0,X-Wing,Key or URI,na,SignXML has no XML Encryption API.
+libxmlsec,C · OpenSSL PQ build,ML-DSA,65 · no context,pass,Signature verified.
+libxmlsec,C · OpenSSL PQ build,ML-KEM,768 · direct,pass,Recovered the expected plaintext.
+libxmlsec,C · OpenSSL PQ build,ML-KEM,768 · GHC,blocked,"func=xmlSecTransformNodeRead:file=../../xmlsec/src/transforms.c:line=1655:obj=unknown:subj=xmlSecTransformIdListFindByHref:error=1:xmlsec library function failed:href=http://www.w3.org/2010/xmlsec-ghc#generic-hybrid
+func=xmlSecTransformCtxNodeRead:file=../../xmlsec/src/transforms.c:line=847:obj=EncryptionMethod:subj=xmlSecTransformNodeRead:error=1:xmlsec library function failed: 
+func=xmlSecEncCtxEncDataNodeRead:file=../../xmlsec/src/xmlenc.c:line=782:obj=EncryptionMethod:subj=xmlSecTransformCtxNodeRead:error=1:xmlsec library function failed: 
+func=xmlSecEncCtxEncryptOrDecryptToBuffer:file=../../xmlsec/src/xmlenc.c:line=635:obj=unknown:subj=xmlSecEncCtxEncDataNodeRead:error=1:xmlsec library function failed: 
+func=xmlSecKeysMngrGetKey:file=../../xmlsec/src/keys.c:line=1345:obj=unknown:subj=unknown:error=45:key is not found:details=NULL
+func=xmlSecEncCtxEncDataNodeRead:file=../../xmlsec/src/xmlenc.c:line=826:obj=unknown:subj=unknown:error=45:key is not found:encMethod=aes256-gcm
+func=xmlSecEncCtxEncryptOrDecryptToBuffer:file=../../xmlsec/src/xmlenc.c:line=635:obj=unknown:subj=xmlSecEncCtxEncDataNodeRead:error=1:xmlsec library function failed: 
+func=xmlSecEncCtxDecrypt:file=../../xmlsec/src/xmlenc.c:line=547:obj=unknown:subj=xmlSecEncCtxDecryptToBuffer:error=1:xmlsec library function failed: 
+Error: failed to decrypt file
+Failure reason: KEY-NOT-FOUND
+Error: failed to decrypt file ""<fixtures>/ml-kem-ghc.xml"""
+libxmlsec,C · OpenSSL PQ build,X-Wing,Key or URI,blocked,"PKCS#8 key import only. func=xmlSecOpenSSLAppKeyLoadBIO:file=../../../xmlsec/src/openssl/app.c:line=501:obj=unknown:subj=PEM_read_bio_PrivateKey_ex:error=4:crypto library function failed:openssl error: error:03000076:digital envelope routines::unsupported private key algorithm
+func=xmlSecOpenSSLAppKeyLoadEx:file=../../../xmlsec/src/openssl/app.c:line=355:obj=unknown:subj=xmlSecOpenSSLAppKeyLoadBIO:error=1:xmlsec library function failed:filename=<fixtures>/xwing.pem
+Error: xmlSecCryptoAppKeyLoadEx failed: files=<fixtures>/xwing.pem
+Error: failed to load private key from ""<fixtures>/xwing.pem"".
+Error: keys manager creation failed
+Unknown command"
+xml-sec,Rust · RustCrypto,ML-DSA,65 · no context,pass,Signature verified.
+xml-sec,Rust · RustCrypto,ML-KEM,768 · direct,pass,Recovered the expected plaintext.
+xml-sec,Rust · RustCrypto,ML-KEM,768 · GHC,blocked,Error: template requests unknown KeyName for supplied RSA private key
+xml-sec,Rust · RustCrypto,X-Wing,Key or URI,blocked,PKCS#8 key import only. Error: unsupported private key in <fixtures>/xwing.pem
+Bergshamra,Rust,ML-DSA,65 · no context,pass,Signature verified.
+Bergshamra,Rust,ML-KEM,768 · direct,blocked,Error: key error: unable to auto-detect key format from PEM data
+Bergshamra,Rust,ML-KEM,768 · GHC,blocked,Error: key error: unable to auto-detect key format from PEM data
+Bergshamra,Rust,X-Wing,Key or URI,blocked,PKCS#8 key import only. Error: key error: unable to auto-detect key format from PEM data
+python-xmlsec,Python · 1.3.18,ML-DSA,65 · no context,blocked,"Error: (1, 'cannot load key')"
+python-xmlsec,Python · 1.3.18,ML-KEM,768 · direct,blocked,"Error: (1, 'cannot load key')"
+python-xmlsec,Python · 1.3.18,ML-KEM,768 · GHC,blocked,"Error: (1, 'cannot load key')"
+python-xmlsec,Python · 1.3.18,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+XML-Security-C,C++ · 3.0.0,ML-DSA,65 · no context,blocked,DSIGSignature::verify() - no verification key loaded and cannot determine from KeyInfoResolver
+XML-Security-C,C++ · 3.0.0,ML-KEM,768 · direct,blocked,XML-Security-C keyDER returned null for actual recipient key type ML-KEM-768
+XML-Security-C,C++ · 3.0.0,ML-KEM,768 · GHC,blocked,XML-Security-C keyDER returned null for actual recipient key type ML-KEM-768
+XML-Security-C,C++ · 3.0.0,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+SignedXml / EncryptedXml,.NET 10 · macOS,ML-DSA,65 · no context,blocked,ArgumentNullException: Value cannot be null. (Parameter 'key')
+SignedXml / EncryptedXml,.NET 10 · macOS,ML-KEM,768 · direct,blocked,PlatformNotSupportedException: Algorithm 'MLKem' is not supported on this platform.
+SignedXml / EncryptedXml,.NET 10 · macOS,ML-KEM,768 · GHC,blocked,PlatformNotSupportedException: Algorithm 'MLKem' is not supported on this platform.
+SignedXml / EncryptedXml,.NET 10 · macOS,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+xmlseclibs,PHP,ML-DSA,65 · no context,blocked,Exception: Invalid Key Type
+xmlseclibs,PHP,ML-KEM,768 · direct,blocked,Exception: Invalid Key Type
+xmlseclibs,PHP,ML-KEM,768 · GHC,blocked,Exception: Invalid Key Type
+xmlseclibs,PHP,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+SimpleSAMLphp xml-security,PHP,ML-DSA,65 · no context,blocked,SimpleSAML\XMLSecurity\Exception\UnsupportedAlgorithmException: Unknown or unsupported algorithm: 'http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65'.
+SimpleSAMLphp xml-security,PHP,ML-KEM,768 · direct,blocked,SimpleSAML\XMLSecurity\Exception\UnsupportedAlgorithmException: Unknown or unsupported algorithm: 'http://www.w3.org/2026/08/xmldsig-more#ml-kem-768'.
+SimpleSAMLphp xml-security,PHP,ML-KEM,768 · GHC,blocked,SimpleSAML\XMLSecurity\Exception\UnsupportedAlgorithmException: Unknown or unsupported algorithm: 'http://www.w3.org/2010/xmlsec-ghc#generic-hybrid'.
+SimpleSAMLphp xml-security,PHP,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+xml-crypto / xml-encryption,Node.js,ML-DSA,65 · no context,blocked,signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65' is not supported
+xml-crypto / xml-encryption,Node.js,ML-KEM,768 · direct,blocked,key encryption algorithm http://www.w3.org/2026/08/xmldsig-more#ml-kem-768 not supported
+xml-crypto / xml-encryption,Node.js,ML-KEM,768 · GHC,blocked,key encryption algorithm http://www.w3.org/2010/xmlsec-ghc#generic-hybrid not supported
+xml-crypto / xml-encryption,Node.js,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+goxmldsig / crewjam,Go,ML-DSA,65 · no context,blocked,Unknown signature method: http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65
+goxmldsig / crewjam,Go,ML-KEM,768 · direct,blocked,algorithm is not implemented: http://www.w3.org/2026/08/xmldsig-more#ml-kem-768
+goxmldsig / crewjam,Go,ML-KEM,768 · GHC,blocked,algorithm is not implemented: http://www.w3.org/2010/xmlsec-ghc#generic-hybrid
+goxmldsig / crewjam,Go,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.

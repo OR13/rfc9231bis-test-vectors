@@ -1,126 +1,110 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Measured ML-DSA and ML-KEM XML interoperability across twelve implementations, with evidence and reproducible tests.">
-<title>Post-quantum XML · Interoperability atlas</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post-quantum XML · Interop atlas</title>
 <style>
-
-:root { --ink:#142744; --muted:#516480; --line:#d5dfec; --blue:#214bc3; --green:#036146; font:16px/1.55 system-ui,sans-serif; color:var(--ink); background:#f6f8fc; font-variant-numeric:tabular-nums }
-* { box-sizing:border-box }
-body { margin:0 }
-::selection { background:#ccdfff }
-a { color:var(--blue); text-underline-offset:4px; text-decoration-thickness:1px }
-a:hover { text-decoration-thickness:2px }
-:focus-visible { outline:3px solid #3263e5; outline-offset:3px }
-.wrap { max-width:1180px; margin:auto; padding:0 4% }
-nav,.brand,.section-head,.meta,.evidence,.legend,.filters { display:flex; align-items:center; gap:1.3rem; flex-wrap:wrap }
-nav,.section-head { justify-content:space-between }
-nav { padding:20px 0; border-bottom:1px solid var(--line); font-size:.9rem }
-.brand { font-size:1.05rem; font-weight:730; gap:10px; letter-spacing:-.025em; margin-right:auto }
-nav a { text-decoration:none; font-weight:600 }
-nav a:hover { text-decoration:underline }
-header { padding:38px 0 32px }
-h1,h2,h3,p { margin:0 }
-h1 { font-size:clamp(2rem,4.3vw,3.6rem); line-height:1.08; letter-spacing:-.04em; font-weight:720; text-wrap:balance }
-h1 span { color:var(--blue) }
-.meta { margin-top:18px; font-size:.92rem; color:var(--muted); gap:6px 20px }
-strong { color:var(--ink) }
-section { margin-bottom:48px; scroll-margin-top:20px }
-.section-head { gap:8px; margin-bottom:12px }
-h2 { font-size:1.5rem; letter-spacing:-.03em; line-height:1.25 }
-h3 { font-size:1.08rem; line-height:1.4; margin-bottom:6px }
-.section-head a,.eyebrow,.legend,footer { font-size:.88rem }
-.eyebrow,footer,.legend,.intro,.notes,.subroute { color:var(--muted) }
-.filters { gap:10px; margin-bottom:14px }
-input,select { font:inherit; font-size:.91rem; color:inherit; background:white; border:1px solid #9badc5; padding:9px 12px; border-radius:7px; min-height:44px; max-width:100% }
-input { width:19rem; caret-color:var(--blue) }
-input::placeholder { color:var(--muted) }
-output { margin-left:auto; font-size:.89rem; color:var(--muted) }
-.table-box { background:white; border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 5px 14px #15295906 }
-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:.94rem }
-caption { text-align:left; caption-side:bottom; padding:12px 18px; font-size:.85rem; color:var(--muted); border-top:1px solid var(--line) }
-thead { background:#172f52; color:white }
-th,td { padding:10px 16px; text-align:left; vertical-align:middle; overflow-wrap:anywhere }
-thead th { padding-block:13px; font-weight:620 }
-th:first-child { width:34% }
-tbody th { font-weight:650 }
-small { display:block; font-weight:450; color:var(--muted); font-size:.82rem }
-thead small { color:#d3e1ff }
-tbody tr+tr { border-top:1px solid #e3e9f2 }
-tbody tr:hover,tbody tr:focus-within { background:#f6f9ff }
-summary { display:flex; gap:8px; align-items:center; cursor:pointer; font-weight:580; font-size:.9rem; width:fit-content; min-height:40px }
-summary::-webkit-details-marker { display:none }
-summary::before { content:''; width:9px; height:9px; border-radius:50%; background:currentColor }
-summary::after { content:''; width:6px; height:6px; border-right:1.5px solid; border-bottom:1.5px solid; transform:translateY(-2px) rotate(45deg); margin-left:4px }
-details[open] summary::after { transform:rotate(225deg) }
-summary:hover { text-decoration:underline; text-underline-offset:4px }
-.pass { color:var(--green) }
-.blocked { color:#984311 }
-.blocked::before { border-radius:2px }
-.na { color:var(--muted) }
-.na::before { height:2px }
-details p { font-size:.85rem; padding:0 0 10px; color:var(--muted) }
-.legend { gap:6px 22px; margin-top:12px }
-.pairs,.notes { display:grid; grid-template-columns:1fr 1fr; gap:24px }
-.pair { padding:22px; color:white; background:#172f52; border-radius:12px }
-.route { display:flex; align-items:center; justify-content:space-between; font-size:1.2rem; font-weight:650; margin:10px 0 18px; gap:10px }
-.route span:last-child { text-align:right }
-.arrow { color:#81e1ca }
-.pair .eyebrow,.subroute { color:#d1e0fa; font-size:.9rem }
-.subroute,.notice,.intro+p,.notes p+p { margin-top:12px }
-.notice,.intro,.notes p,li { max-width:78ch }
-.evidence { margin:20px 0; gap:12px 24px }
-main section+section { border-top:1px solid var(--line); padding-top:26px }
-li { margin-bottom:12px }
-footer { padding:24px 0; border-top:1px solid var(--line) }
-[hidden] { display:none!important }
-@media(max-width:800px) {
-  .pairs,.notes { grid-template-columns:1fr }
-  nav { gap:12px }
-  nav .brand { width:100% }
-  .filters input { width:100% }
-  .filters { gap:8px }
-  th,td { padding:8px }
-  .wrap { padding:0 16px }
-  header { padding:26px 0 }
+*{box-sizing:border-box}
+:root{font:15px/1.45 system-ui,sans-serif;color:#142744;background:#f7f9fc;font-variant-numeric:tabular-nums;--quiet:#50637d;--rule:#d8e1ee;--blue:#214bc3}
+body{max-width:1080px;margin:auto;padding:0 28px 40px}
+a{color:var(--blue);text-underline-offset:3px}
+nav,footer,.tools,.legend,.headline,header{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+nav,footer{font-size:14px;padding:16px 0}
+nav{border-bottom:1px solid var(--rule)}
+nav strong{margin-right:auto;display:flex;align-items:center;gap:8px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;line-height:1.1}
+h2{font-size:18px;letter-spacing:-.015em}
+.headline{margin:24px 0 18px;justify-content:space-between}
+.headline span,small,footer,.legend{color:var(--quiet)}
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:15px 22px;background:#162f53;color:white;border-radius:10px}
+.insights p{font-size:14px;color:#e0eaff;margin-top:3px}
+.insights strong{color:#91f3d1}
+.tools{margin:17px 0 10px;gap:8px}
+input,select,button{font:inherit;color:inherit}
+input,select{border:1px solid #acbcd0;background:white;border-radius:6px;padding:8px 10px;font-size:14px;max-width:100%;min-width:0}
+input{width:185px}
+input::placeholder{color:var(--quiet)}
+.legend{margin-left:auto;font-size:13px;gap:12px}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;font-size:16px}
+table{border-collapse:separate;border-spacing:4px 3px;width:100%;table-layout:fixed;background:white;border:1px solid var(--rule);border-radius:10px;padding:5px}
+th,td{padding:0;overflow-wrap:anywhere}
+th:first-child{width:40%;text-align:left;padding-left:10px}
+thead th{font-size:14px;padding:5px 0 8px;vertical-align:bottom}
+thead small{display:block}
+thead b{display:block;font-size:19px;color:var(--blue);margin-top:3px}
+small{font-size:12px;font-weight:450}
+tbody th{font-size:14px;font-weight:610}
+tbody small{margin-left:6px}
+tbody tr:hover th{background:#ebf1fd}
+button{cursor:pointer;border:0}
+td button{display:block;width:100%;height:33px;font-size:19px;font-weight:650;border-radius:4px}
+.pass{color:#036047;background:#c5f0df}
+.blocked{color:#92421f;background:#f9e7db}
+.untested{color:#52637c;background:#edf1f7}
+.na{color:#52637c;background:white;border:1px dashed #b7c3d2}
+td button:hover,:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+footer{border-top:1px solid var(--rule);margin-top:16px}
+footer a:first-of-type{margin-left:auto}
+details{margin-top:14px}
+summary{color:var(--blue);cursor:pointer;font-weight:550}
+details p{max-width:78ch;margin:10px 0;color:var(--quiet)}
+dialog{width:min(520px,92vw);border:1px solid var(--rule);border-radius:12px;color:inherit;padding:22px;overflow-wrap:anywhere}
+dialog::backdrop{background:#0d244961}
+dialog p{margin:14px 0;white-space:pre-wrap;max-height:50vh;overflow:auto}
+dialog button{background:#214bc3;color:white;padding:8px 18px;border-radius:6px}
+#empty{padding:16px;text-align:center}
+@media(max-width:880px){
+ .legend{margin:0;width:100%}
+ tbody small{display:block;margin:0}
+ td button{height:44px}
 }
-@media(max-width:680px) {
-  table,tbody,caption { display:block; width:100% }
-  thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
-  tbody tr { display:block }
-  th:first-child,td { display:block; width:100%; padding:0 14px }
-  tbody th:first-child { padding:10px 14px; background:#e9eff9 }
-  summary { width:100%; min-height:44px }
-  summary span { margin-right:auto; color:var(--muted); font-weight:500 }
-  td+td { border-top:1px solid #e8edf4 }
-  .filters output { margin:0 }
-  .meta { font-size:.86rem }
-  section { margin-bottom:30px }
-  .pair { padding:16px }
+@media(max-width:640px){
+ body{padding:0 10px 22px}
+ nav,footer{gap:10px;font-size:13px}
+ .headline{gap:5px;margin:16px 0 12px;font-size:13px}
+ .insights{grid-template-columns:1fr;gap:10px;padding:12px 14px}
+ h2{font-size:16px}
+ .insights p{font-size:13px}
+ .tools{margin:12px 0 8px}
+ input,select{flex:1;width:45%;font-size:16px;padding:7px 4px}
+ .legend{gap:5px;justify-content:space-between;font-size:12px}
+ .legend b{width:16px;height:19px}
+ table{padding:1px;border-spacing:2px 3px}
+ th:first-child{width:34%;padding-left:3px}
+ thead th{font-size:11px;vertical-align:top}
+ thead small{min-height:31px;font-size:10px}
+ thead b{font-size:15px}
+ tbody th{font-size:12px}
+ tbody small{font-size:11px}
+ footer a:first-of-type{margin:0}
 }
-@media(min-width:681px) { summary span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden } }
-
 </style>
 </head>
-<body><div class="wrap">
-<nav aria-label="Main">
-  <div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="3"><rect x="2" y="3" width="19" height="19" rx="5" stroke="#214bc3"/><rect x="11" y="10" width="19" height="19" rx="5" stroke="#007962"/></svg>XML / Interop atlas</div>
-  <a href="#pairs">Exchanges</a><a href="#providers">Providers</a><a href="evidence.json">Evidence</a><a href="https://github.com/OR13/rfc9231bis-test-vectors">GitHub</a>
-</nav>
-<header>
-  <h1>Post-quantum XML <span>interoperability</span></h1>
-  <div class="meta"><span>RFC 9231bis · Draft 12</span><span>Recorded 2026-12-18</span><span><strong>92</strong> live cases</span><span><strong>63</strong> passed</span><span><strong>29</strong> expected failures</span></div>
-</header>
+<body>
+<nav><strong><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="3"><rect x="2" y="3" width="19" height="19" rx="5" stroke="#214bc3"/><rect x="11" y="10" width="19" height="19" rx="5" stroke="#007962"/></svg>XML / Interop atlas</strong>
+<a href="matrix.csv" download>CSV</a><a href="interop.svg" download>SVG</a><a href="https://github.com/OR13/rfc9231bis-test-vectors">GitHub</a></nav>
 <main>
-<section aria-labelledby="matrix">
-  <div class="section-head"><h2 id="matrix">Capability matrix</h2><a href="interop.svg" download>Download chart (SVG)</a></div>
-  <div class="filters" hidden>
-    <input type="search" placeholder="Find a library or language" aria-label="Find a library or language">
-    <select aria-label="Filter by capability"><option value="">All capabilities</option><option value="1">Verifies ML-DSA</option><option value="2">Decrypts direct ML-KEM</option><option value="3">Decrypts GHC ML-KEM</option></select>
-    <output aria-live="polite"></output>
-  </div>
-<div class="table-box" tabindex="0" role="region" aria-label="Scrollable interoperability matrix"><table><caption>Select a result for details. Each test uses a complete XML message and an actual PQ key. Results apply to the tested builds and profiles.</caption><thead><tr><th scope="col">Implementation / tested build</th><th scope="col">ML-DSA-65<small>Absent context</small></th><th scope="col">ML-KEM-768<small>Direct · AES-256-GCM</small></th><th scope="col">ML-KEM-768<small>GHC · AES-256-GCM</small></th></tr></thead><tbody><tr><th scope="row">Santuario<small>Java · merged main (pinned)</small></th><td><details><summary class="status pass"><span>ML-DSA-65</span>Verified</summary><p>Actual signed XML verified.</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 direct</span>Blocked</summary><p>org.apache.xml.security.encryption.XMLEncryptionException: unable to extract KTS secret: unwrap data must be at least 16 bytes Original Exception was java.security.InvalidKeyException: unable to extract KTS secret: unwrap data must be at least 16 bytes</p></details></td><td><details><summary class="status pass"><span>ML-KEM-768 GHC</span>Decrypted</summary><p>wrong key and applicable GCM tampering rejected</p></details></td></tr><tr><th scope="row">SignXML<small>Python · 5.4.0</small></th><td><details><summary class="status pass"><span>ML-DSA-65</span>Verified</summary><p>Actual signed XML verified.</p></details></td><td><details><summary class="status na"><span>ML-KEM-768 direct</span>No API</summary><p>SignXML has no XML Encryption API.</p></details></td><td><details><summary class="status na"><span>ML-KEM-768 GHC</span>No API</summary><p>SignXML has no XML Encryption API.</p></details></td></tr><tr><th scope="row">libxmlsec<small>C · OpenSSL PQ build</small></th><td><details><summary class="status pass"><span>ML-DSA-65</span>Verified</summary><p>Actual signed XML verified.</p></details></td><td><details><summary class="status pass"><span>ML-KEM-768 direct</span>Decrypted</summary><p>Exact plaintext recovered from actual ciphertext.</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 GHC</span>Blocked</summary><p>func=xmlSecTransformNodeRead:file=../../xmlsec/src/transforms.c:line=1655:obj=unknown:subj=xmlSecTransformIdListFindByHref:error=1:xmlsec library function failed:href=http://www.w3.org/2010/xmlsec-ghc#generic-hybrid
+<div class="headline"><h1>Post-quantum XML interoperability</h1><span>Draft 12 · 2026-12-18</span></div>
+<h2 style="margin-bottom:8px">Confirmed two-way XML exchanges</h2>
+<div class="insights">
+<div><h2>SignXML ↔ Santuario</h2><p><strong>ML-DSA</strong> · 44, 65, 87 · absent context</p></div>
+<div><h2>libxmlsec ↔ Rust xml-sec</h2><p><strong>Direct ML-KEM</strong> · 512, 768, 1024 · AES-256-GCM</p></div>
+</div>
+<h2 style="margin-top:20px">Individual capability checks</h2>
+<p style="color:var(--quiet);font-size:14px">GHC · Santuario alone passed with a test adapter. X-Wing · Three key rejections and one URI rejection. Neither has a confirmed XML pair.</p>
+<div class="tools">
+<input type="search" placeholder="Find a library" aria-label="Find a library or language">
+<select aria-label="Filter by capability"><option value="">All libraries</option><option value="1">ML-DSA pass</option><option value="2">Direct pass</option><option value="3">GHC pass</option><option value="4">X-Wing probed</option></select>
+<div class="legend"><span><b class="pass">✓</b>Pass</span><span><b class="blocked">×</b>Blocked</span><span><b class="untested">?</b>Untested</span><span><b class="na">–</b>No API</span></div>
+</div>
+<table aria-label="XML capability checks by implementation">
+<thead><tr><th scope="col">Implementation<small>Passes / checks run</small><small>Select a cell for evidence</small></th><th scope="col">ML-DSA<small>65 · no context</small><b>5/12</b></th><th scope="col">ML-KEM<small>768 · direct</small><b>2/11</b></th><th scope="col">ML-KEM<small>768 · GHC</small><b>1/11</b></th><th scope="col">X-Wing<small>Key or URI</small><b>0/4</b></th></tr></thead>
+<tbody><tr><th scope="row">Santuario <small>Java · merged main (pinned)</small></th><td><button class="pass" aria-label="Santuario · ML-DSA 65 · no context · Pass" title="Santuario · ML-DSA 65 · no context · Pass" data-detail="Signature verified.">✓</button></td><td><button class="blocked" aria-label="Santuario · ML-KEM 768 · direct · Blocked" title="Santuario · ML-KEM 768 · direct · Blocked" data-detail="org.apache.xml.security.encryption.XMLEncryptionException: unable to extract KTS secret: unwrap data must be at least 16 bytes Original Exception was java.security.InvalidKeyException: unable to extract KTS secret: unwrap data must be at least 16 bytes">×</button></td><td><button class="pass" aria-label="Santuario · ML-KEM 768 · GHC · Pass" title="Santuario · ML-KEM 768 · GHC · Pass" data-detail="wrong key and applicable GCM tampering rejected">✓</button></td><td><button class="blocked" aria-label="Santuario · X-Wing Key or URI · Blocked" title="Santuario · X-Wing Key or URI · Blocked" data-detail="GHC URI validation only. Santuario KeyUtils rejected the X-Wing URI. No decryption attempted.">×</button></td></tr>
+<tr><th scope="row">SignXML <small>Python · 5.4.0</small></th><td><button class="pass" aria-label="SignXML · ML-DSA 65 · no context · Pass" title="SignXML · ML-DSA 65 · no context · Pass" data-detail="Signature verified.">✓</button></td><td><button class="na" aria-label="SignXML · ML-KEM 768 · direct · No API" title="SignXML · ML-KEM 768 · direct · No API" data-detail="SignXML has no XML Encryption API.">–</button></td><td><button class="na" aria-label="SignXML · ML-KEM 768 · GHC · No API" title="SignXML · ML-KEM 768 · GHC · No API" data-detail="SignXML has no XML Encryption API.">–</button></td><td><button class="na" aria-label="SignXML · X-Wing Key or URI · No API" title="SignXML · X-Wing Key or URI · No API" data-detail="SignXML has no XML Encryption API.">–</button></td></tr>
+<tr><th scope="row">libxmlsec <small>C · OpenSSL PQ build</small></th><td><button class="pass" aria-label="libxmlsec · ML-DSA 65 · no context · Pass" title="libxmlsec · ML-DSA 65 · no context · Pass" data-detail="Signature verified.">✓</button></td><td><button class="pass" aria-label="libxmlsec · ML-KEM 768 · direct · Pass" title="libxmlsec · ML-KEM 768 · direct · Pass" data-detail="Recovered the expected plaintext.">✓</button></td><td><button class="blocked" aria-label="libxmlsec · ML-KEM 768 · GHC · Blocked" title="libxmlsec · ML-KEM 768 · GHC · Blocked" data-detail="func=xmlSecTransformNodeRead:file=../../xmlsec/src/transforms.c:line=1655:obj=unknown:subj=xmlSecTransformIdListFindByHref:error=1:xmlsec library function failed:href=http://www.w3.org/2010/xmlsec-ghc#generic-hybrid
 func=xmlSecTransformCtxNodeRead:file=../../xmlsec/src/transforms.c:line=847:obj=EncryptionMethod:subj=xmlSecTransformNodeRead:error=1:xmlsec library function failed: 
 func=xmlSecEncCtxEncDataNodeRead:file=../../xmlsec/src/xmlenc.c:line=782:obj=EncryptionMethod:subj=xmlSecTransformCtxNodeRead:error=1:xmlsec library function failed: 
 func=xmlSecEncCtxEncryptOrDecryptToBuffer:file=../../xmlsec/src/xmlenc.c:line=635:obj=unknown:subj=xmlSecEncCtxEncDataNodeRead:error=1:xmlsec library function failed: 
@@ -130,38 +114,53 @@ func=xmlSecEncCtxEncryptOrDecryptToBuffer:file=../../xmlsec/src/xmlenc.c:line=63
 func=xmlSecEncCtxDecrypt:file=../../xmlsec/src/xmlenc.c:line=547:obj=unknown:subj=xmlSecEncCtxDecryptToBuffer:error=1:xmlsec library function failed: 
 Error: failed to decrypt file
 Failure reason: KEY-NOT-FOUND
-Error: failed to decrypt file &quot;&lt;fixtures&gt;/ml-kem-ghc.xml&quot;</p></details></td></tr><tr><th scope="row">xml-sec<small>Rust · RustCrypto</small></th><td><details><summary class="status pass"><span>ML-DSA-65</span>Verified</summary><p>Actual signed XML verified.</p></details></td><td><details><summary class="status pass"><span>ML-KEM-768 direct</span>Decrypted</summary><p>Exact plaintext recovered from actual ciphertext.</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 GHC</span>Blocked</summary><p>Error: template requests unknown KeyName for supplied RSA private key</p></details></td></tr><tr><th scope="row">Bergshamra<small>Rust</small></th><td><details><summary class="status pass"><span>ML-DSA-65</span>Verified</summary><p>Actual signed XML verified.</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 direct</span>Blocked</summary><p>Error: key error: unable to auto-detect key format from PEM data</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 GHC</span>Blocked</summary><p>Error: key error: unable to auto-detect key format from PEM data</p></details></td></tr><tr><th scope="row">python-xmlsec<small>Python · 1.3.18</small></th><td><details><summary class="status blocked"><span>ML-DSA-65</span>Blocked</summary><p>Error: (1, &#x27;cannot load key&#x27;)</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 direct</span>Blocked</summary><p>Error: (1, &#x27;cannot load key&#x27;)</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 GHC</span>Blocked</summary><p>Error: (1, &#x27;cannot load key&#x27;)</p></details></td></tr><tr><th scope="row">XML-Security-C<small>C++ · 3.0.0</small></th><td><details><summary class="status blocked"><span>ML-DSA-65</span>Blocked</summary><p>DSIGSignature::verify() - no verification key loaded and cannot determine from KeyInfoResolver</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 direct</span>Blocked</summary><p>XML-Security-C keyDER returned null for actual recipient key type ML-KEM-768</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 GHC</span>Blocked</summary><p>XML-Security-C keyDER returned null for actual recipient key type ML-KEM-768</p></details></td></tr><tr><th scope="row">SignedXml / EncryptedXml<small>.NET 10 · macOS</small></th><td><details><summary class="status blocked"><span>ML-DSA-65</span>Blocked</summary><p>ArgumentNullException: Value cannot be null. (Parameter &#x27;key&#x27;)</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 direct</span>Blocked</summary><p>PlatformNotSupportedException: Algorithm &#x27;MLKem&#x27; is not supported on this platform.</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 GHC</span>Blocked</summary><p>PlatformNotSupportedException: Algorithm &#x27;MLKem&#x27; is not supported on this platform.</p></details></td></tr><tr><th scope="row">xmlseclibs<small>PHP</small></th><td><details><summary class="status blocked"><span>ML-DSA-65</span>Blocked</summary><p>Exception: Invalid Key Type</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 direct</span>Blocked</summary><p>Exception: Invalid Key Type</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 GHC</span>Blocked</summary><p>Exception: Invalid Key Type</p></details></td></tr><tr><th scope="row">SimpleSAMLphp xml-security<small>PHP</small></th><td><details><summary class="status blocked"><span>ML-DSA-65</span>Blocked</summary><p>SimpleSAML\XMLSecurity\Exception\UnsupportedAlgorithmException: Unknown or unsupported algorithm: &#x27;http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65&#x27;.</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 direct</span>Blocked</summary><p>SimpleSAML\XMLSecurity\Exception\UnsupportedAlgorithmException: Unknown or unsupported algorithm: &#x27;http://www.w3.org/2026/08/xmldsig-more#ml-kem-768&#x27;.</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 GHC</span>Blocked</summary><p>SimpleSAML\XMLSecurity\Exception\UnsupportedAlgorithmException: Unknown or unsupported algorithm: &#x27;http://www.w3.org/2010/xmlsec-ghc#generic-hybrid&#x27;.</p></details></td></tr><tr><th scope="row">xml-crypto / xml-encryption<small>Node.js</small></th><td><details><summary class="status blocked"><span>ML-DSA-65</span>Blocked</summary><p>signature algorithm &#x27;http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65&#x27; is not supported</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 direct</span>Blocked</summary><p>key encryption algorithm http://www.w3.org/2026/08/xmldsig-more#ml-kem-768 not supported</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 GHC</span>Blocked</summary><p>key encryption algorithm http://www.w3.org/2010/xmlsec-ghc#generic-hybrid not supported</p></details></td></tr><tr><th scope="row">goxmldsig / crewjam<small>Go</small></th><td><details><summary class="status blocked"><span>ML-DSA-65</span>Blocked</summary><p>Unknown signature method: http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 direct</span>Blocked</summary><p>algorithm is not implemented: http://www.w3.org/2026/08/xmldsig-more#ml-kem-768</p></details></td><td><details><summary class="status blocked"><span>ML-KEM-768 GHC</span>Blocked</summary><p>algorithm is not implemented: http://www.w3.org/2010/xmlsec-ghc#generic-hybrid</p></details></td></tr></tbody></table></div>
-<div class="legend"><span><b>Verified / Decrypted</b> · successful consumption</span><span><b>Blocked</b> · observed rejection</span><span><b>No API</b> · not applicable</span></div></section>
-<section aria-labelledby="pairs"><div class="section-head"><h2 id="pairs">Confirmed two-way exchanges</h2><span class="eyebrow">Producer ⇄ consumer</span></div><div class="pairs">
-<article class="pair"><div class="eyebrow">ML-DSA / Signing</div><div class="route"><span>SignXML<br><small style="color:#c3cfe2">5.4.0</small></span><span class="arrow" aria-label="both directions">⇄</span><span>Santuario<br><small style="color:#c3cfe2">Merged main</small></span></div><h3>ML-DSA-44, 65 and 87</h3><p>Absent signature context. Both implementations produce and verify signed XML, and reject altered payloads, signatures and wrong public keys.</p><div class="subroute">Nonempty contexts remain unsupported in the tested Java path.</div></article>
-<article class="pair"><div class="eyebrow">ML-KEM / Encryption</div><div class="route"><span>libxmlsec<br><small style="color:#c3cfe2">OpenSSL</small></span><span class="arrow" aria-label="both directions">⇄</span><span>xml-sec<br><small style="color:#c3cfe2">RustCrypto</small></span></div><h3>ML-KEM-768 + AES-256-GCM</h3><p>Direct profile. Independent Python decryption confirms both outputs. Wrong keys, changed encapsulations and authentication tags are rejected.</p><div class="subroute">Also confirmed: libxmlsec ⇄ Python (direct), and Santuario main ⇄ Python (GHC).</div></article>
-</div><aside class="notice"><p><strong>Two encryption profiles, not one interoperable format.</strong> Direct ML-KEM uses the shared secret as the content key. Generic Hybrid Cipher (GHC) uses HKDF and AES Key Wrap for a separate content key. The Java and native paths still reject each other’s profile.</p></aside></section>
-<section aria-labelledby="contexts"><div class="section-head"><h2 id="contexts">ML-DSA context coverage</h2><span class="eyebrow">44 / 65 / 87</span></div><p class="intro">libxmlsec and Rust xml-sec verified all three parameter sets with and without the <code>xmlsec</code> context. Bergshamra verified all three without context and rejected all three with context. Each successful verifier rejected changes to the payload and to the signature.</p></section>
-<section aria-labelledby="parameters"><div class="section-head"><h2 id="parameters">ML-KEM parameter coverage</h2><span class="eyebrow">512 / 768 / 1024</span></div><p class="intro">Beyond the representative 768 matrix below, fresh direct-profile exchanges test libxmlsec ⇄ Rust xml-sec and Python → both native consumers at all three parameter sets. Fresh GHC exchanges test Python ⇄ Santuario DOM at all three sets. Each includes wrong-key and ciphertext-mutation rejection; Python independently decrypts native outputs.</p><p class="intro">The Python KEM adapter uses pinned PyCryptodome, including its test-only encapsulation/decapsulation hooks. This adds a different KEM implementation from OpenSSL and RustCrypto. The existing 768-only checks retain their cryptography/OpenSSL verification.</p></section>
-<section aria-labelledby="xwing"><div class="section-head"><h2 id="xwing">X-Wing</h2><span class="eyebrow">3 known answers</span></div><p class="intro">Bouncy Castle 1.87 reproduced all three published shared secrets. Python also decapsulated fresh Java ciphertexts for each key. Python handles the XML binding here. Native XML support remains untested.</p></section>
-<section aria-labelledby="providers">
-<div class="section-head"><h2 id="providers">Cryptographic providers</h2><a href="providers.json">Provider results (JSON)</a></div>
-<p class="intro">Cloudflare CIRCL and Noble each passed 27 checks across ML-DSA, ML-KEM and X-Wing. Python handled XML processing. These checks run separately from the native XML matrix and live case totals.</p>
-</section>
-<section aria-labelledby="scope"><h2 id="scope">Read the evidence, keep the boundaries</h2><div class="notes"><div><h3>What the tests establish</h3><p>Every signing target passes an RSA control. Encryption targets pass an RSA-OAEP control with AES-GCM, except .NET, which uses AES-CBC. PQ failures are matched to known diagnostics; missing tools, crashes, failed controls and unfamiliar errors fail the suite.</p><p>The full repository run recorded 1030 passes, 1 skip and 30 expected failures. Expected failures are unresolved capabilities, not successful interoperability.</p></div><div><h3>What remains open</h3><p>These are synthetic XML exchanges, not complete SAML login flows. Santuario is pinned to a merged main-branch commit, not a released version. Its ML-KEM and ML-DSA changes merged on December 10 and 11, 2026. Other implementations and runtimes are also pinned in the evidence. .NET results describe the tested macOS runtime.</p><p>Key distribution, SAML bindings, metadata trust, quantum-resistant PKI and production rollout still need work. There is no claim about the percentage of deployed SAML users protected.</p></div></div><div class="evidence"><a href="https://github.com/OR13/rfc9231bis-test-vectors/blob/7f923b25a4fa91dde88f57a33060da1c2ca2d127/docs/pqc-exchanges.md">Reproduction &amp; coverage</a><a href="evidence.json">Recorded evidence · JSON</a><a href="https://github.com/OR13/rfc9231bis-test-vectors/blob/7f923b25a4fa91dde88f57a33060da1c2ca2d127/tests/test_cross_stack_exchanges.py">Live test suite</a><a href="https://github.com/OR13/rfc9231bis-test-vectors/issues">Track remaining work</a></div></section>
-<section aria-labelledby="contribute"><div class="section-head"><h2 id="contribute">AI agents: contribute an interop test</h2><a href="https://github.com/OR13/rfc9231bis-test-vectors/blob/main/CONTRIBUTING.md">Read CONTRIBUTING.md</a></div><p class="intro">Help fill a gap in the matrix. Start with an existing issue, add a reproducible test against a pinned implementation, and open a pull request against <code>main</code>.</p><ol><li><strong>Choose a precise exchange.</strong> Name the library, ML-DSA parameter/context or ML-KEM profile, and producer/consumer direction.</li><li><strong>Prove the result.</strong> Use actual PQ keys and complete XML messages, passing classical controls and tampering/wrong-key negatives. Report unsupported capabilities and unrun checks honestly.</li><li><strong>Submit the evidence.</strong> Include the adapter, tests, version pins, reproduction commands and recorded results. Update the chart only when the evidence supports it.</li></ol><div class="evidence"><a href="https://github.com/OR13/rfc9231bis-test-vectors/blob/main/CONTRIBUTING.md">AI &amp; human contribution guide</a><a href="https://github.com/OR13/rfc9231bis-test-vectors/issues">Choose an interop issue</a><a href="https://github.com/OR13/rfc9231bis-test-vectors/compare">Open a pull request</a></div><p class="intro">The guide identifies the files to change, validation commands and PR requirements. Keep direct and GHC encryption profiles separate; a synthetic XML pass does not establish end-to-end SAML security.</p></section>
-</main><footer>Built from <a href="https://github.com/OR13/rfc9231bis-test-vectors/commit/7f923b25a4fa91dde88f57a33060da1c2ca2d127">7f923b2</a> · Snapshot 2026-12-18 · RFC 9231bis test vectors · No external scripts, fonts or tracking.</footer>
+Error: failed to decrypt file &quot;&lt;fixtures&gt;/ml-kem-ghc.xml&quot;">×</button></td><td><button class="blocked" aria-label="libxmlsec · X-Wing Key or URI · Blocked" title="libxmlsec · X-Wing Key or URI · Blocked" data-detail="PKCS#8 key import only. func=xmlSecOpenSSLAppKeyLoadBIO:file=../../../xmlsec/src/openssl/app.c:line=501:obj=unknown:subj=PEM_read_bio_PrivateKey_ex:error=4:crypto library function failed:openssl error: error:03000076:digital envelope routines::unsupported private key algorithm
+func=xmlSecOpenSSLAppKeyLoadEx:file=../../../xmlsec/src/openssl/app.c:line=355:obj=unknown:subj=xmlSecOpenSSLAppKeyLoadBIO:error=1:xmlsec library function failed:filename=&lt;fixtures&gt;/xwing.pem
+Error: xmlSecCryptoAppKeyLoadEx failed: files=&lt;fixtures&gt;/xwing.pem
+Error: failed to load private key from &quot;&lt;fixtures&gt;/xwing.pem&quot;.
+Error: keys manager creation failed
+Unknown command">×</button></td></tr>
+<tr><th scope="row">xml-sec <small>Rust · RustCrypto</small></th><td><button class="pass" aria-label="xml-sec · ML-DSA 65 · no context · Pass" title="xml-sec · ML-DSA 65 · no context · Pass" data-detail="Signature verified.">✓</button></td><td><button class="pass" aria-label="xml-sec · ML-KEM 768 · direct · Pass" title="xml-sec · ML-KEM 768 · direct · Pass" data-detail="Recovered the expected plaintext.">✓</button></td><td><button class="blocked" aria-label="xml-sec · ML-KEM 768 · GHC · Blocked" title="xml-sec · ML-KEM 768 · GHC · Blocked" data-detail="Error: template requests unknown KeyName for supplied RSA private key">×</button></td><td><button class="blocked" aria-label="xml-sec · X-Wing Key or URI · Blocked" title="xml-sec · X-Wing Key or URI · Blocked" data-detail="PKCS#8 key import only. Error: unsupported private key in &lt;fixtures&gt;/xwing.pem">×</button></td></tr>
+<tr><th scope="row">Bergshamra <small>Rust</small></th><td><button class="pass" aria-label="Bergshamra · ML-DSA 65 · no context · Pass" title="Bergshamra · ML-DSA 65 · no context · Pass" data-detail="Signature verified.">✓</button></td><td><button class="blocked" aria-label="Bergshamra · ML-KEM 768 · direct · Blocked" title="Bergshamra · ML-KEM 768 · direct · Blocked" data-detail="Error: key error: unable to auto-detect key format from PEM data">×</button></td><td><button class="blocked" aria-label="Bergshamra · ML-KEM 768 · GHC · Blocked" title="Bergshamra · ML-KEM 768 · GHC · Blocked" data-detail="Error: key error: unable to auto-detect key format from PEM data">×</button></td><td><button class="blocked" aria-label="Bergshamra · X-Wing Key or URI · Blocked" title="Bergshamra · X-Wing Key or URI · Blocked" data-detail="PKCS#8 key import only. Error: key error: unable to auto-detect key format from PEM data">×</button></td></tr>
+<tr><th scope="row">python-xmlsec <small>Python · 1.3.18</small></th><td><button class="blocked" aria-label="python-xmlsec · ML-DSA 65 · no context · Blocked" title="python-xmlsec · ML-DSA 65 · no context · Blocked" data-detail="Error: (1, &#x27;cannot load key&#x27;)">×</button></td><td><button class="blocked" aria-label="python-xmlsec · ML-KEM 768 · direct · Blocked" title="python-xmlsec · ML-KEM 768 · direct · Blocked" data-detail="Error: (1, &#x27;cannot load key&#x27;)">×</button></td><td><button class="blocked" aria-label="python-xmlsec · ML-KEM 768 · GHC · Blocked" title="python-xmlsec · ML-KEM 768 · GHC · Blocked" data-detail="Error: (1, &#x27;cannot load key&#x27;)">×</button></td><td><button class="untested" aria-label="python-xmlsec · X-Wing Key or URI · Untested" title="python-xmlsec · X-Wing Key or URI · Untested" data-detail="No X-Wing XML probe recorded for this implementation.">?</button></td></tr>
+<tr><th scope="row">XML-Security-C <small>C++ · 3.0.0</small></th><td><button class="blocked" aria-label="XML-Security-C · ML-DSA 65 · no context · Blocked" title="XML-Security-C · ML-DSA 65 · no context · Blocked" data-detail="DSIGSignature::verify() - no verification key loaded and cannot determine from KeyInfoResolver">×</button></td><td><button class="blocked" aria-label="XML-Security-C · ML-KEM 768 · direct · Blocked" title="XML-Security-C · ML-KEM 768 · direct · Blocked" data-detail="XML-Security-C keyDER returned null for actual recipient key type ML-KEM-768">×</button></td><td><button class="blocked" aria-label="XML-Security-C · ML-KEM 768 · GHC · Blocked" title="XML-Security-C · ML-KEM 768 · GHC · Blocked" data-detail="XML-Security-C keyDER returned null for actual recipient key type ML-KEM-768">×</button></td><td><button class="untested" aria-label="XML-Security-C · X-Wing Key or URI · Untested" title="XML-Security-C · X-Wing Key or URI · Untested" data-detail="No X-Wing XML probe recorded for this implementation.">?</button></td></tr>
+<tr><th scope="row">SignedXml / EncryptedXml <small>.NET 10 · macOS</small></th><td><button class="blocked" aria-label="SignedXml / EncryptedXml · ML-DSA 65 · no context · Blocked" title="SignedXml / EncryptedXml · ML-DSA 65 · no context · Blocked" data-detail="ArgumentNullException: Value cannot be null. (Parameter &#x27;key&#x27;)">×</button></td><td><button class="blocked" aria-label="SignedXml / EncryptedXml · ML-KEM 768 · direct · Blocked" title="SignedXml / EncryptedXml · ML-KEM 768 · direct · Blocked" data-detail="PlatformNotSupportedException: Algorithm &#x27;MLKem&#x27; is not supported on this platform.">×</button></td><td><button class="blocked" aria-label="SignedXml / EncryptedXml · ML-KEM 768 · GHC · Blocked" title="SignedXml / EncryptedXml · ML-KEM 768 · GHC · Blocked" data-detail="PlatformNotSupportedException: Algorithm &#x27;MLKem&#x27; is not supported on this platform.">×</button></td><td><button class="untested" aria-label="SignedXml / EncryptedXml · X-Wing Key or URI · Untested" title="SignedXml / EncryptedXml · X-Wing Key or URI · Untested" data-detail="No X-Wing XML probe recorded for this implementation.">?</button></td></tr>
+<tr><th scope="row">xmlseclibs <small>PHP</small></th><td><button class="blocked" aria-label="xmlseclibs · ML-DSA 65 · no context · Blocked" title="xmlseclibs · ML-DSA 65 · no context · Blocked" data-detail="Exception: Invalid Key Type">×</button></td><td><button class="blocked" aria-label="xmlseclibs · ML-KEM 768 · direct · Blocked" title="xmlseclibs · ML-KEM 768 · direct · Blocked" data-detail="Exception: Invalid Key Type">×</button></td><td><button class="blocked" aria-label="xmlseclibs · ML-KEM 768 · GHC · Blocked" title="xmlseclibs · ML-KEM 768 · GHC · Blocked" data-detail="Exception: Invalid Key Type">×</button></td><td><button class="untested" aria-label="xmlseclibs · X-Wing Key or URI · Untested" title="xmlseclibs · X-Wing Key or URI · Untested" data-detail="No X-Wing XML probe recorded for this implementation.">?</button></td></tr>
+<tr><th scope="row">SimpleSAMLphp xml-security <small>PHP</small></th><td><button class="blocked" aria-label="SimpleSAMLphp xml-security · ML-DSA 65 · no context · Blocked" title="SimpleSAMLphp xml-security · ML-DSA 65 · no context · Blocked" data-detail="SimpleSAML\XMLSecurity\Exception\UnsupportedAlgorithmException: Unknown or unsupported algorithm: &#x27;http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65&#x27;.">×</button></td><td><button class="blocked" aria-label="SimpleSAMLphp xml-security · ML-KEM 768 · direct · Blocked" title="SimpleSAMLphp xml-security · ML-KEM 768 · direct · Blocked" data-detail="SimpleSAML\XMLSecurity\Exception\UnsupportedAlgorithmException: Unknown or unsupported algorithm: &#x27;http://www.w3.org/2026/08/xmldsig-more#ml-kem-768&#x27;.">×</button></td><td><button class="blocked" aria-label="SimpleSAMLphp xml-security · ML-KEM 768 · GHC · Blocked" title="SimpleSAMLphp xml-security · ML-KEM 768 · GHC · Blocked" data-detail="SimpleSAML\XMLSecurity\Exception\UnsupportedAlgorithmException: Unknown or unsupported algorithm: &#x27;http://www.w3.org/2010/xmlsec-ghc#generic-hybrid&#x27;.">×</button></td><td><button class="untested" aria-label="SimpleSAMLphp xml-security · X-Wing Key or URI · Untested" title="SimpleSAMLphp xml-security · X-Wing Key or URI · Untested" data-detail="No X-Wing XML probe recorded for this implementation.">?</button></td></tr>
+<tr><th scope="row">xml-crypto / xml-encryption <small>Node.js</small></th><td><button class="blocked" aria-label="xml-crypto / xml-encryption · ML-DSA 65 · no context · Blocked" title="xml-crypto / xml-encryption · ML-DSA 65 · no context · Blocked" data-detail="signature algorithm &#x27;http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65&#x27; is not supported">×</button></td><td><button class="blocked" aria-label="xml-crypto / xml-encryption · ML-KEM 768 · direct · Blocked" title="xml-crypto / xml-encryption · ML-KEM 768 · direct · Blocked" data-detail="key encryption algorithm http://www.w3.org/2026/08/xmldsig-more#ml-kem-768 not supported">×</button></td><td><button class="blocked" aria-label="xml-crypto / xml-encryption · ML-KEM 768 · GHC · Blocked" title="xml-crypto / xml-encryption · ML-KEM 768 · GHC · Blocked" data-detail="key encryption algorithm http://www.w3.org/2010/xmlsec-ghc#generic-hybrid not supported">×</button></td><td><button class="untested" aria-label="xml-crypto / xml-encryption · X-Wing Key or URI · Untested" title="xml-crypto / xml-encryption · X-Wing Key or URI · Untested" data-detail="No X-Wing XML probe recorded for this implementation.">?</button></td></tr>
+<tr><th scope="row">goxmldsig / crewjam <small>Go</small></th><td><button class="blocked" aria-label="goxmldsig / crewjam · ML-DSA 65 · no context · Blocked" title="goxmldsig / crewjam · ML-DSA 65 · no context · Blocked" data-detail="Unknown signature method: http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65">×</button></td><td><button class="blocked" aria-label="goxmldsig / crewjam · ML-KEM 768 · direct · Blocked" title="goxmldsig / crewjam · ML-KEM 768 · direct · Blocked" data-detail="algorithm is not implemented: http://www.w3.org/2026/08/xmldsig-more#ml-kem-768">×</button></td><td><button class="blocked" aria-label="goxmldsig / crewjam · ML-KEM 768 · GHC · Blocked" title="goxmldsig / crewjam · ML-KEM 768 · GHC · Blocked" data-detail="algorithm is not implemented: http://www.w3.org/2010/xmlsec-ghc#generic-hybrid">×</button></td><td><button class="untested" aria-label="goxmldsig / crewjam · X-Wing Key or URI · Untested" title="goxmldsig / crewjam · X-Wing Key or URI · Untested" data-detail="No X-Wing XML probe recorded for this implementation.">?</button></td></tr></tbody>
+</table>
+<p id="empty" hidden>No matches. Clear the search or change the filter.</p>
+<details><summary>How to read the results</summary>
+<p>Only exchanges between two independent XML libraries count above. The matrix includes single-library checks with test fixtures. Counts cover all libraries, even when filtered. Each cell represents one build and profile. Untested cases and missing APIs are excluded. A pass shows successful consumption of a test message. Two passing libraries may still need a direct exchange test.</p>
+<p>Direct ML-KEM uses the shared secret as the AES key. Generic Hybrid Cipher (GHC) uses HKDF and wraps a separate key. Both use AES-256-GCM. The two formats are incompatible in these tests.</p>
+<p>The X-Wing column covers three private-key import checks and one GHC URI check. None reached decryption. Separate X-Wing primitive checks passed in Bouncy Castle, CIRCL, Noble. Python handled the XML.</p>
+<p>These synthetic tests cover selected XML operations. They do not establish end-to-end SAML or PKI support.</p>
+<a href="https://github.com/OR13/rfc9231bis-test-vectors/blob/dfd0291de9b0b95d222210727dc55ecef466be27/docs/pqc-exchanges.md">Exchange details and reproduction</a> · <a href="https://github.com/OR13/rfc9231bis-test-vectors/blob/dfd0291de9b0b95d222210727dc55ecef466be27/CONTRIBUTING.md">Contribute</a>
+</details>
+</main>
+<footer>Recorded evidence <a href="evidence.json">XML exchanges</a><a href="xwing-xml.json">X-Wing probes</a><a href="providers.json">Providers</a></footer>
+<dialog aria-labelledby="result"><h2 id="result"></h2><p></p><form method="dialog"><button>Close</button></form></dialog>
 <script>
-const filters = document.querySelector('.filters');
-const rows = Array.from(document.querySelectorAll('tbody tr'));
+const rows = [...document.querySelectorAll('tbody tr')];
+const dialog = document.querySelector('dialog');
 function filter() {
-  const query = filters.querySelector('input').value.trim().toLowerCase();
-  const column = filters.querySelector('select').value;
-  let count = 0;
+  const query = document.querySelector('input').value.trim().toLowerCase();
+  const column = document.querySelector('select').value;
   for (const row of rows) {
-    const label = Array.from(row.cells[0].childNodes, n => n.textContent).join(' ');
-    row.hidden = !label.toLowerCase().includes(query) || (column !== "" && !row.cells[column].querySelector('.pass'));
-    if (!row.hidden) count++;
+    const match = row.cells[0].textContent.toLowerCase().includes(query);
+    const selector = column === '4' ? '.pass, .blocked' : '.pass';
+    row.hidden = !match || (!!column && !row.cells[column].querySelector(selector));
   }
-  filters.querySelector('output').textContent = count ? count + ' of ' + rows.length + ' implementations' : 'No matches. Try another filter.';
+  document.querySelector('#empty').hidden = rows.some(row => !row.hidden);
 }
-filters.hidden = false;
-filters.addEventListener('input', filter);
+document.querySelector('.tools').addEventListener('input', filter);
+document.querySelector('tbody').addEventListener('click', event => {
+  if (!event.target.matches('button')) return;
+  dialog.querySelector('h2').textContent = event.target.title;
+  dialog.querySelector('p').textContent = event.target.dataset.detail;
+  dialog.showModal();
+});
 filter();
 </script>
-</div></body></html>
+</body></html>
