@@ -88,6 +88,16 @@ The original recorded suite had **944 passed, 1 skipped, and 1 expected failure*
 
 ## Confirmed interoperability
 
+| Independent XML libraries | Verified in both directions |
+| --- | --- |
+| SignXML and Apache Santuario | ML-DSA-44, 65 and 87 with absent context |
+| libxmlsec and Rust xml-sec | Direct ML-KEM-512, 768 and 1024 with AES-256-GCM |
+
+No independent XML pair has demonstrated GHC or X-Wing here. The matrix
+reports individual capabilities separately. Contributions should exercise
+existing library behavior and preserve the original wire format.
+
+
 The [December 4 cross-stack audit](docs/pqc-interop-audit.md) adds executed
 Santuario ML-DSA and SignXML 5.4.0 results, capability probes for native
 Shibboleth/.NET/PHP/Node/Go, and both directions of the native ML-KEM profile
@@ -144,7 +154,7 @@ original Java-to-Python result.
 - Revision 12 corrects the canonicalization index. [Nine signed compatibility probes](tests/test_uri_aliases.py) check historical C14N and RSA-SHA224 spellings against SignXML and python-xmlsec. See [the results](docs/findings.md).
 - A failed signature check can indicate wrong key/context/encoding or algorithm binding. Passing classical controls reduces harness uncertainty; it does not establish that every remaining failure is a cryptographic algorithm bug.
 
-## Additional Go and JavaScript providers
+## Provider diagnostics
 
 [Cloudflare CIRCL and Noble](docs/pqc-exchanges.md#additional-primitive-providers)
 each passed 27 checks covering ML-DSA, ML-KEM and X-Wing. Run
@@ -156,7 +166,10 @@ Build the dashboard locally with `python3 scripts/build_pages.py` and open
 `.interop/pages/index.html`. Search by library or language, filter by
 capability and expand any result to see the recorded diagnostic.
 
-## X-Wing
+## X-Wing diagnostics
+
+[Four native checks](docs/pqc-exchanges.md#x-wing-xml-probes) recorded three
+private-key import failures and one URI rejection. None reached decryption.
 
 The [three XML fixtures](vectors/xwing/) bind the X-Wing URI in
 [§3.6.11](https://datatracker.ietf.org/doc/html/draft-eastlake-rfc9231bis-xmlsec-uris-12#section-3.6.11)

@@ -1,0 +1,31 @@
+{
+  "uri": "http://www.w3.org/2026/08/xmldsig-more#x-wing",
+  "key_source": "draft-connolly-cfrg-xwing-kem-11 Appendix D",
+  "santuario_commit": "e7839a5cb9c6e666af79d108a74758a9a12709d2",
+  "results": {
+    "libxmlsec": {
+      "profile": "PKCS#8 key import only",
+      "control": "RSA-GCM",
+      "result": "rejected",
+      "diagnostic": "func=xmlSecOpenSSLAppKeyLoadBIO:file=../../../xmlsec/src/openssl/app.c:line=501:obj=unknown:subj=PEM_read_bio_PrivateKey_ex:error=4:crypto library function failed:openssl error: error:03000076:digital envelope routines::unsupported private key algorithm\nfunc=xmlSecOpenSSLAppKeyLoadEx:file=../../../xmlsec/src/openssl/app.c:line=355:obj=unknown:subj=xmlSecOpenSSLAppKeyLoadBIO:error=1:xmlsec library function failed:filename=<fixtures>/xwing.pem\nError: xmlSecCryptoAppKeyLoadEx failed: files=<fixtures>/xwing.pem\nError: failed to load private key from \"<fixtures>/xwing.pem\".\nError: keys manager creation failed\nUnknown command"
+    },
+    "xml-sec": {
+      "profile": "PKCS#8 key import only",
+      "control": "RSA-GCM",
+      "result": "rejected",
+      "diagnostic": "Error: unsupported private key in <fixtures>/xwing.pem"
+    },
+    "bergshamra": {
+      "profile": "PKCS#8 key import only",
+      "control": "RSA-GCM",
+      "result": "rejected",
+      "diagnostic": "Error: key error: unable to auto-detect key format from PEM data"
+    },
+    "santuario": {
+      "profile": "GHC URI validation only",
+      "control": "ML-KEM-768 URI",
+      "result": "rejected",
+      "diagnostic": "Santuario KeyUtils rejected the X-Wing URI. No decryption attempted."
+    }
+  }
+}

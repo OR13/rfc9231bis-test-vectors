@@ -5,6 +5,18 @@ Human contributors and AI coding agents are welcome. Submit pull requests to
 against `main`. A useful contribution adds reproducible evidence for a specific
 implementation, parameter set, context, or producer/consumer direction.
 
+## Measure existing implementations
+
+Use the public XML APIs of independently maintained implementations. Keep
+cryptography and wire formats in those libraries. Do not add cryptographic
+implementations, invent profiles, register missing algorithms in the harness,
+or translate one library's output to make another accept it. Record the gap.
+
+Count an exchange only when one library produces a complete XML message and
+a different library consumes it unchanged. Record each direction separately.
+Report fixture acceptance, key import, URI recognition and primitive checks
+as diagnostics. They cannot establish a working XML pair.
+
 ## Start with the evidence
 
 Read [the live exchange report](docs/pqc-exchanges.md),

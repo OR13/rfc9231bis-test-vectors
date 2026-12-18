@@ -38,6 +38,26 @@ identifies a reproducible difference between the two sets of fixtures.
 It does not establish the internal cause. Each rejection is tracked as an
 expected failure only when the process returns 1 with that diagnostic.
 
+## X-Wing XML probes
+
+[Separate diagnostic results](xwing-xml.json) cover four builds. Three CLIs
+(libxmlsec, Rust xml-sec and Bergshamra) passed the RSA-GCM control but
+rejected the published PKCS#8 example key from Appendix D of the CFRG
+X-Wing draft. The control file only starts the CLI. The probe requires
+an explicit key import error and never treats a decryption mismatch as
+evidence. No X-Wing encryption format was constructed for this check. A different key encoding or provider could yield
+a different result. Santuario's GHC validator accepted the ML-KEM-768 URI
+and rejected the X-Wing URI. No Santuario X-Wing decryption was attempted.
+
+After running the live suite with its default build locations, run
+`uv run --locked python -m scripts.pqc_audit.xwing_xml` with the same JDK
+on PATH. The probe uses the compiled Santuario classes. These four capability
+checks are separate from the live pytest totals.
+
+Of the eleven XML encryption targets, only Santuario decrypted the ML-KEM-768
+GHC message. Python supplies the independent test adapter for all three sizes.
+There is no demonstrated GHC pair of distinct native XML stacks in this run.
+
 ## X-Wing primitive exchanges
 
 Python reads each standalone XML EncryptedKey and supplies the extracted
@@ -81,6 +101,11 @@ The first run needs network access or populated dependency caches.
   produces direct-profile messages for both native consumers. Both reject wrong recipient keys, altered
   encapsulations, one-byte truncations and extensions, and changed GCM tags without writing plaintext. Python also
   independently decapsulates and decrypts both native ciphertexts.
+
+## Fixture checks with the Python adapter
+
+These results do not count as independent XML pairs.
+
 * **Santuario merged main ↔ Python:** the Generic Hybrid Cipher / HKDF / AES Key
   Wrap profile across ML-KEM-512/768/1024, with fresh fixtures, independent exact-plaintext checks and
   wrong-key/encapsulation/wrapped-key/tag negatives.

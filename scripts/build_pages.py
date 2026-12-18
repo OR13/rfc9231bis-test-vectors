@@ -1,5 +1,6 @@
 """Build a dependency-free Pages dashboard from the recorded live exchange report."""
 import argparse
+import csv
 import html
 import json
 from pathlib import Path
@@ -39,63 +40,133 @@ def case(report, target, operation, case_id):
     return rows[0]
 
 
+HEADERS = [('ML-DSA', '65 · no context'), ('ML-KEM', '768 · direct'),
+           ('ML-KEM', '768 · GHC'), ('X-Wing', 'Key or URI')]
+STATES = {'pass': ('Pass', '✓', '#036047', '#c5f0df'),
+          'blocked': ('Blocked', '×', '#92421f', '#f9e7db'),
+          'untested': ('Untested', '?', '#52637c', '#edf1f7'),
+          'na': ('No API', '–', '#52637c', '#ffffff')}
+
+
+def observations(report, probes):
+    for target, name, build in TARGETS:
+        cells = []
+        for operation, cid in COLS:
+            row = case(report, target, operation, cid)
+            result = row['result']
+            if result in ('verified', 'bidirectional', 'decrypted'):
+                status = 'pass'
+            elif result in ('rejected', 'unsupported'):
+                status = 'blocked'
+            elif result == 'na':
+                status = 'na'
+            else:
+                raise ValueError((target, cid, result))
+            detail = row.get('diagnostic') or ('Signature verified.' if operation == 'signatures'
+                                               else 'Recovered the expected plaintext.')
+            cells.append((status, detail))
+        if target == 'signxml':
+            cells.append(('na', 'SignXML has no XML Encryption API.'))
+        elif target in probes:
+            probe = probes[target]
+            status = {'rejected': 'blocked', 'untested': 'untested', 'decrypted': 'pass'}[probe['result']]
+            cells.append((status, probe['profile'] + '. ' + probe['diagnostic']))
+        else:
+            cells.append(('untested', 'No X-Wing XML probe recorded for this implementation.'))
+        yield name, build, cells
+
+
+def render(rows, date):
+    totals = []
+    for i in range(len(HEADERS)):
+        states = [cells[i][0] for _, _, cells in rows]
+        passes = states.count('pass')
+        totals.append(f'{passes}/{passes + states.count("blocked")}')
+    headers, body = [], []
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="786" viewBox="0 0 1020 786">',
+           '<title>Post-quantum XML checks. Passes divided by probes run.</title>',
+           '<rect width="100%" height="100%" fill="white"/>',
+           '<g font-family="system-ui,sans-serif" fill="#142744" font-size="15">',
+           f'<text x="26" y="42" font-size="25" font-weight="700">Post-quantum XML interoperability · {date}</text>',
+           '<text x="26" y="74">Individual capability checks only. X-Wing checks key loading or URI acceptance.</text>']
+    for j, ((alg, profile), total) in enumerate(zip(HEADERS, totals)):
+        headers.append(f'<th scope="col">{alg}<small>{profile}</small><b>{total}</b></th>')
+        x = 422 + j*167
+        for y, text in [(110, alg), (130, profile), (154, total)]:
+            svg.append(f'<text x="{x}" y="{y}" text-anchor="middle">{text}</text>')
+    for i, (name, build, cells) in enumerate(rows):
+        y = 183 + i*45
+        svg.append(f'<text x="26" y="{y+5}">{html.escape(name)}</text>')
+        parts = [f'<tr><th scope="row">{html.escape(name)} <small>{html.escape(build)}</small></th>']
+        for j, (status, detail) in enumerate(cells):
+            label, symbol, ink, fill = STATES[status]
+            title = html.escape(f'{name} · {" ".join(HEADERS[j])} · {label}', quote=True)
+            parts.append(f'<td><button class="{status}" aria-label="{title}" title="{title}" '
+                         f'data-detail="{html.escape(detail, quote=True)}">{symbol}</button></td>')
+            x = 422 + j*167
+            svg.append(f'<rect x="{x-78}" y="{y-17}" width="156" height="35" rx="5" fill="{fill}"/>'
+                       f'<text x="{x}" y="{y+5}" fill="{ink}" text-anchor="middle">{label}</text>')
+        body.append(''.join(parts) + '</tr>')
+    svg.append('<text x="26" y="740">Two-way XML pairs: SignXML / Santuario (ML-DSA) and libxmlsec / Rust xml-sec (direct ML-KEM).</text>'
+               '<text x="26" y="765">No confirmed XML pair for GHC or X-Wing. Only Santuario passed GHC with the test adapter.</text></g></svg>')
+    return ''.join(headers), '\n'.join(body), '\n'.join(svg)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / '.interop/pages')
-    args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=True)
-    data = json.loads((ROOT / 'docs/pqc-exchanges.json').read_text())
-    providers = ROOT / 'docs/provider-checks.json'
-    results = json.loads(providers.read_text())['providers']
-    assert results['CIRCL']['passed'] == results['Noble']['passed']
-    shutil.copyfile(providers, args.output / 'providers.json')
+    out = parser.parse_args().output
+    out.mkdir(parents=True, exist_ok=True)
+    for source, dest in [('pqc-exchanges', 'evidence'), ('provider-checks', 'providers'), ('xwing-xml', 'xwing-xml')]:
+        shutil.copyfile(ROOT/'docs'/f'{source}.json', out/f'{dest}.json')
+    data = json.loads((out/'evidence.json').read_text())
     report = data['live_exchanges']
+    probes = json.loads((out/'xwing-xml.json').read_text())['results']
+    rows = list(observations(report, probes))
+    headers, table, svg = render(rows, data['date'])
+    with (out/'matrix.csv').open('w', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow(['implementation', 'build', 'algorithm', 'profile', 'status', 'detail'])
+        for name, build, cells in rows:
+            for (alg, profile), (status, detail) in zip(HEADERS, cells, strict=True):
+                writer.writerow([name, build, alg, profile, status, detail])
+    providers = json.loads((out/'providers.json').read_text())['providers']
+    expected = {f'x-wing-{i}' for i in (1, 2, 3)}
+    passing = [name for name, row in providers.items() if expected <= set(row['passed'])]
+    if {v['id'] for v in report['xwing']['results'] if v['known_answer'] and v['java_to_python']} == expected:
+        passing.insert(0, 'Bouncy Castle')
+    # Fail closed if the snapshot-specific narrative needs editorial review.
+    signatures = {r['id'] for r in report['santuario-signatures']['results']
+                  if r['result'] == 'bidirectional' and r['forward'] == 'SignXML produces; Santuario verifies'
+                  and r['reverse'] == 'Santuario produces; SignXML verifies'}
+    direct = {(r['parameter'], r['producer'], r['consumer'])
+              for r in report['native-kem-pair']['results'] if r['result'] == 'decrypted'}
+    if not ({f'ml-dsa-{level}-empty' for level in (44, 65, 87)} <= signatures
+            and {(size, a, b) for size in (512, 768, 1024)
+                 for a, b in [('libxmlsec', 'rust'), ('rust', 'libxmlsec')]} <= direct):
+        raise ValueError('Missing native two-way evidence. Review the XML pair summaries.')
+    ghc = [name for name, _, cells in rows if cells[2][0] == 'pass']
+    key_errors = {'libxmlsec': 'unsupported private key algorithm',
+                  'xml-sec': 'unsupported private key',
+                  'bergshamra': 'unable to auto-detect key format'}
+    sizes = {v['parameter'] for v in report['santuario-kem-parameters']['results']
+             if v['result'] == 'bidirectional'}
+    if (ghc != ['Santuario'] or sizes != {512, 768, 1024}
+            or sorted(passing) != ['Bouncy Castle', 'CIRCL', 'Noble']
+            or set(probes) != set(key_errors) | {'santuario'}
+            or any(row['result'] != 'rejected' for row in probes.values())
+            or any(msg not in probes[name]['diagnostic'] for name, msg in key_errors.items())
+            or 'rejected the X-Wing URI' not in probes['santuario']['diagnostic']):
+        raise ValueError('Review GHC and X-Wing summaries in site/index.html and interop.svg')
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-    rows, svg_rows = [], []
-    colors = {'pass': ('#d7f8e9', '#115840'), 'blocked': ('#fff0d6', '#7c4308'), 'na': ('#edf0f5', '#526078')}
-    for i, (target, label, subtitle) in enumerate(TARGETS):
-        cells = []
-        y = 177 + i * 57
-        svg_rows.append(f'<text x="32" y="{y+22}" font-size="16" font-weight="600">{html.escape(label)}</text><text x="32" y="{y+42}" font-size="13" fill="#526078">{html.escape(subtitle)}</text>')
-        for j, (op, cid) in enumerate(COLS):
-            r = case(report, target, op, cid)
-            status = 'pass' if r['result'] in ('verified', 'bidirectional', 'decrypted') else ('na' if r['result'] == 'na' else 'blocked')
-            text = {'pass': 'Verified' if op == 'signatures' else 'Decrypted', 'blocked': 'Blocked', 'na': 'No API'}[status]
-            detail = r.get('diagnostic') or ('Actual signed XML verified.' if op == 'signatures' else 'Exact plaintext recovered from actual ciphertext.')
-            column_label = ['ML-DSA-65', 'ML-KEM-768 direct', 'ML-KEM-768 GHC'][j]
-            cells.append(f'<td><details><summary class="status {status}"><span>{column_label}</span>{text}</summary><p>{html.escape(detail)}</p></details></td>')
-            bg, fg = colors[status]
-            x = 350 + j * 199
-            svg_rows.append(f'<rect x="{x}" y="{y+5}" width="180" height="42" rx="8" fill="{bg}"/><text x="{x+90}" y="{y+32}" text-anchor="middle" font-size="15" font-weight="600" fill="{fg}">{text}</text>')
-        rows.append(f'<tr><th scope="row">{html.escape(label)}<small>{html.escape(subtitle)}</small></th>{"".join(cells)}</tr>')
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="980" height="950" viewBox="0 0 980 950" role="img" aria-labelledby="title desc">
-<title id="title">ML-DSA and ML-KEM XML interoperability</title><desc id="desc">Twelve implementation results from {data['date']}. Verified and decrypted indicate successful actual-key consumption, not universal pairwise interoperability. Blocked indicates a capability or profile rejection.</desc>
-<rect width="980" height="950" rx="20" fill="#fff"/><g font-family="system-ui, sans-serif" fill="#14233b">
-<text x="32" y="48" font-size="14" fill="#526078">XML SECURITY / RECORDED {data['date']}</text>
-<text x="32" y="91" font-size="32" font-weight="700">Post-quantum interoperability</text>
-<text x="32" y="122" font-size="15">Actual keys. Complete messages. Observed capabilities on pinned builds.</text>
-<text x="32" y="165" font-size="14">IMPLEMENTATION</text>
-<text x="440" y="153" text-anchor="middle" font-size="16" font-weight="600">ML-DSA-65</text><text x="440" y="172" text-anchor="middle" font-size="13">Absent context</text>
-<text x="639" y="153" text-anchor="middle" font-size="16" font-weight="600">ML-KEM-768</text><text x="639" y="172" text-anchor="middle" font-size="13">Direct + AES-256-GCM</text>
-<text x="838" y="153" text-anchor="middle" font-size="16" font-weight="600">ML-KEM-768</text><text x="838" y="172" text-anchor="middle" font-size="13">GHC + AES-256-GCM</text>
-{''.join(svg_rows)}
-<text x="32" y="899" font-size="14">Blocked = key, algorithm, platform or profile rejection in this tested build.</text>
-<text x="32" y="925" font-size="14">Synthetic XML tests; no end-to-end SAML or quantum-resistant PKI claim.</text></g></svg>'''
-    (args.output / 'interop.svg').write_text(svg)
-    template = (ROOT / 'site/index.html').read_text()
-    values = {'ROWS': ''.join(rows), 'DATE': data['date'], 'REVISION': revision, 'SHORT_SHA': revision[:7], 'REPO': REPO}
-    live, full = data['validation']['live_suite'], data['validation']['full_suite']
-    values.update(PROVIDER_COUNT=str(len(results['CIRCL']['passed'])), IMPLEMENTATIONS=str(len(TARGETS)), LIVE_TOTAL=str(sum(live.values())),
-                  LIVE_PASSED=str(live['passed']), LIVE_XFAILED=str(live['xfailed']),
-                  FULL_PASSED=str(full['passed']), FULL_SKIPPED=str(full['skipped']),
-                  FULL_XFAILED=str(full['xfailed']))
-    for key, value in values.items():
-        template = template.replace('{{' + key + '}}', value)
+    template = (ROOT/'site/index.html').read_text()
+    for key, value in dict(HEADERS=headers, ROWS=table, DATE=data['date'], REVISION=revision,
+                           REPO=REPO, PROVIDERS=html.escape(', '.join(passing))).items():
+        template = template.replace('{{'+key+'}}', value)
     assert '{{' not in template
-    (args.output / 'index.html').write_text(template)
-    shutil.copyfile(ROOT / 'docs/pqc-exchanges.json', args.output / 'evidence.json')
-    (args.output / '.nojekyll').touch()
-    print(f'Built {args.output} from {revision[:7]}')
+    (out/'index.html').write_text(template)
+    (out/'interop.svg').write_text(svg)
+    (out/'.nojekyll').touch()
 
 
 if __name__ == '__main__':
