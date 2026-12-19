@@ -2,7 +2,7 @@
 <title>XML URI checks and Generic Hybrid Cipher</title>
 <rect width="100%" height="100%" fill="white"/>
 <g font-family="system-ui,sans-serif" fill="#142744" font-size="15">
-<text x="26" y="38" font-size="25" font-weight="700">XML URI evidence · 2026-12-18</text>
+<text x="26" y="38" font-size="25" font-weight="700">XML URI evidence · 2026-12-19</text>
 <text x="26" y="65">Works = successful XML operation. Listed / Unlisted = registry lookup. Unknown = inconclusive. Rejected = explicit URI rejection.</text>
 <text x="26" y="104" font-size="20" font-weight="700">XML checks</text>
 <text x="424.0" y="104" text-anchor="middle">ML-DSA-65</text>

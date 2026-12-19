@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "scope": "Actual PQ keys, synthetic XML exchanges and X-Wing primitive interop with Python XML parsing. Expected failures identify remaining capability gaps.",
   "provenance": {
     "santuario_mldsa": "e7839a5cb9c6e666af79d108a74758a9a12709d2",
@@ -35,7 +35,7 @@
       "slh-dsa-sha2-128s-empty-tampered.xml": "b0807ec364ab32711eb13aeb7035d32923706c4046027997e10f1ec7dbead408",
       "slh-dsa-shake-128f-empty.pem": "629db23de53cac363af9446a0ed12ad5b840b70709cf69a0d2c77c7b48aee72a",
       "slh-dsa-shake-256f-786d6c736563.pem": "62daa9b89c7afd9c6b463005ef5ca031bea183ecfb70676921aff0c3ae891ee3",
-      "rsa-cbc.xml": "6be1e948c6b1ce7d2c2575824aa694bc224c114962477c057b38be5a9e9d134c",
+      "rsa-cbc.xml": "f40f469d3bf1643c8a8c2477a88daa8ef15fbb6e693b61d6f4b98004f21d0ece",
       "slh-dsa-sha2-256s-786d6c736563.xml": "c6470350faf084ac39710d87c13e8878594f63051d24e0913a539de96ccf5d9e",
       "slh-dsa-shake-128s-empty.pem": "e882198fd4ec363bae220e0889c9850297d3ae1ec4bf898d3133fd1b5046c8e7",
       "control-public.pem": "9373a71d68e15fd0c872290beb1c9a56dc7ab01ae17f52aecacfb8291ac3f490",
@@ -58,7 +58,7 @@
       "slh-dsa-sha2-128f-empty.xml": "f029219362f9df75f49dcf69aff6d2285812cf8db494f8fada786a2912acce2e",
       "slh-dsa-shake-192s-786d6c736563-tampered.xml": "3ce26cf29ee1fb837a6715cf93ca091be68b51f2d6eeca1ff32c4ae3136db51e",
       "slh-dsa-shake-256s-786d6c736563.pem": "d72be9eca4513c83e1adf9230563d74092f3fa246b8a381f244dce531135a8a1",
-      "ml-kem-direct.xml": "5ca8a54360d6f8544e30110d06734165df8278fb1331c1aba57f457ed6c46640",
+      "ml-kem-direct.xml": "6f3c18e3dcdca57bec9c2ea0e5ecbaafceb6c57453bfc352a8049d107fd2bed7",
       "slh-dsa-sha2-128s-empty.xml": "9c89d23ee22bc1e54f4111ce380b7bb73b13ae6e1753c265f920fbd475cc78c4",
       "ml-dsa-65-786d6c736563-tampered.xml": "8359d61f5726841841335392318bd4f8786d300d34e7d0ac7e62cdccef4bd022",
       "slh-dsa-shake-128f-empty.xml": "c9e03e8ae37843c77cab23b53f7a5cc22ec349ef8f29b10b649c9dba3d00017c",
@@ -70,10 +70,10 @@
       "ml-dsa-44-786d6c736563-tampered.xml": "1e92420e87692cf02402094ae6f97e2b6a68d21283f5ff0776adc86fc11f2b9f",
       "slh-dsa-sha2-256s-empty-tampered.xml": "46db70bff81f632c3151ad88679fa9e062b63aee99e45ee4d77bd8c3cc42df91",
       "slh-dsa-sha2-128f-786d6c736563.xml": "25fe8ef3f9a93d81cf9fe12342b5af1700a3d04d5337a9f0b1f31dc8fc6c980a",
-      "ml-kem-direct-tampered.xml": "7de75d9c1e83047b2af0e7e7ea315de6a6ecee376a4d8344a1020890d2bd27c4",
+      "ml-kem-direct-tampered.xml": "afabb0b4b0ccb4f9559d6d0fca3c7fa806cfa3e3133c7a1a6d66b164aaa2c24f",
       "slh-dsa-shake-128s-786d6c736563-tampered.xml": "04f410dbea9b264a45309aec42367e5c9821d9cc73eaa80ad4fe6f85c4d1719a",
       "slh-dsa-shake-128s-786d6c736563.pem": "e882198fd4ec363bae220e0889c9850297d3ae1ec4bf898d3133fd1b5046c8e7",
-      "ml-kem-ghc-tampered.xml": "2e6c7723bca7b6637b529a80a2f86a770671444f17c1c22cf3d776d05f4469e6",
+      "ml-kem-ghc-tampered.xml": "08da35ef05df4fe8858d7e8b5b92eaff9e1861dcf2d16033650203d3bf718e85",
       "ml-dsa-65-786d6c736563.xml": "6f5819b42bece12ea92fe30c8b20725e7c56b08e87a0230b00d2a0e2af38cfd6",
       "slh-dsa-shake-192f-786d6c736563-tampered.xml": "3103040cd70596ca65d19dcd5046babbf1d1e7da833054338371d0ceb1ef6762",
       "ml-kem-768-seed.bin": "df6aa3bc72e8471250df6840e9a1cd0922aea7542bc952fbc6d24ef2418fabad",
@@ -106,7 +106,7 @@
       "encryption-manifest.json": "c02e28e8ccb3616b06b52481c18deb547a1e7878838d33856a1237628364e8bd",
       "ml-dsa-87-786d6c736563.pem": "26bde3c2490df1ce4be870ec536a63e24fa95af354fecc4389c317fd7ef34a51",
       "ml-dsa-44-empty.xml": "95e0daf268165319301f497304929b0ac69c49dc1407c3992451a52a1be8dac5",
-      "ml-kem-768-wrong.pem": "0ba59cfecb3759517b70750920da429ae397ad5ed2db38fd6b058eb404561186",
+      "ml-kem-768-wrong.pem": "090019c3fed036a54e4c83f2d5785c0c464cda2cbbdb305043bcd81b5b342250",
       "slh-dsa-shake-192f-786d6c736563.pem": "89762637ec54eaebeeeb08a5503faf61c59f96e819a57394f92354a307c74fb8",
       "slh-dsa-shake-256f-empty.pem": "62daa9b89c7afd9c6b463005ef5ca031bea183ecfb70676921aff0c3ae891ee3",
       "slh-dsa-sha2-192f-empty-tampered.xml": "7066425a0b96497b3e415815b373430d4ff008a2c716b112319f9b4e729f83ae",
@@ -125,17 +125,17 @@
       "slh-dsa-sha2-192f-786d6c736563.pem": "d0a6e75b1743635f795fa88a50c6313269091497b2e10dc0f9f51567b690e115",
       "slh-dsa-shake-256f-786d6c736563-tampered.xml": "efed85fb61475bd0b5e44a77eaca2ba5a2f27806175e592740596d83c795d997",
       "slh-dsa-shake-192s-786d6c736563.xml": "9cb5e9b07bef26f55daca517df9e27e2eee01a03c390d8c99a1eb31d68114280",
-      "ml-kem-ghc.xml": "ae5d1adbd91c1b9bc971ccd81a757e7e0d8f72a800362bf6781c772e41a30a4f",
+      "ml-kem-ghc.xml": "da57fd5b0b46a08965ddb8e077cb9a32d1526d857a673de2214512a13a798e82",
       "slh-dsa-sha2-192f-empty.xml": "c014c659e4ba50fb6f638abd57151e51d3d5a31e21ef91e41bbb90d92d1dc794",
       "slh-dsa-sha2-256s-empty.pem": "d0b2c79d1ff2c4588ba5470664d713702a6a7ec6fd428f1166b345809fb33d6a",
-      "rsa-wrong.pem": "03f920ec97fdfcd6564cbd56c60e007d201b0454fd1402f355272264964b0193",
+      "rsa-wrong.pem": "b382814acd46d323eff51f03b285b95e81a76772d347dca5a720e9a531b676f0",
       "slh-dsa-shake-128f-empty-tampered.xml": "5294d692fd702bbe7a9e4802a91ea4032eb74ad717cab322bccc1a1d40fa51ed",
-      "rsa-gcm.xml": "e32e228a76170e7c7431dc46d890790a55eb7ffe978d515d837e4584274e5969",
+      "rsa-gcm.xml": "ba23e816566d48f20b7479ea5f17dc6f698a3d48e5fa19128fee5e8d4401a550",
       "ml-dsa-65-786d6c736563.pem": "f0398f3bdd3b9e90ccb06d827a4bf8fd56f3f774929c164cec9140c728925807",
       "ml-dsa-44-786d6c736563.pem": "d59d21cebc000a78010ed0fc71164cc7065ea0ff5261b934a3f70875c4429992",
       "ml-dsa-65-empty-tampered.xml": "e6dc0eaa09000938661fab666842dbd8cc4086068358cdf2716d211229a901a1",
       "ml-kem-768-private.pem": "65c3f0367479500433386ef1b45e6e09554837f1483838784398b24776440ecb",
-      "rsa-gcm-tampered.xml": "0a7a065d4c864c153ee7cff26c43638df6ed89161286f0ec154ab430396e04f3",
+      "rsa-gcm-tampered.xml": "b7368992f1bc8eaaa0873f8d3cb744751309fbd47696b72c96807aeeeb34f78e",
       "control.crt": "643b1c62455098494499034f6d540687dab5229a876831b25634b5682975392b"
     },
     "node-signatures": {
@@ -1593,7 +1593,7 @@
       ]
     },
     "execution": {
-      "completed_at": "2026-12-18T21:56:02.385862+00:00",
+      "completed_at": "2026-12-19T14:34:37.403217+00:00",
       "pycryptodome": "4.6.0",
       "cryptography": "50.0.2",
       "santuario": {
@@ -1617,18 +1617,18 @@
       "xfailed": 29
     },
     "core_suite": {
-      "passed": 967,
+      "passed": 999,
       "skipped": 1,
       "xfailed": 1
     },
     "full_suite": {
-      "passed": 1030,
+      "passed": 1062,
       "skipped": 1,
       "xfailed": 30
     },
     "commands": [
       "python -m xmlsec_vectors.release_check",
-      "MAVEN_ARGS=-o PQC_EXCHANGE_RUN=1 python -m pytest -xq tests/test_cross_stack_exchanges.py"
+      "PQC_EXCHANGE_RUN=1 python -m pytest -qx tests/test_cross_stack_exchanges.py"
     ],
     "environment": "macOS, OpenSSL 3.6.4, JDK 27.0.1.1, locked Python dependencies. Full totals combine disjoint core and live runs."
   },

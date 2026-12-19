@@ -1,6 +1,54 @@
 {
   "draft": "draft-eastlake-rfc9231bis-xmlsec-uris-12",
   "providers": {
+    "Bouncy Castle": {
+      "passed": [
+        "ml-dsa-44-empty",
+        "ml-dsa-44-786d6c736563",
+        "ml-dsa-65-empty",
+        "ml-dsa-65-786d6c736563",
+        "ml-dsa-87-empty",
+        "ml-dsa-87-786d6c736563",
+        "ml-dsa-44-explicit-empty",
+        "ml-dsa-44-binary-context",
+        "ml-dsa-44-context-255",
+        "ml-dsa-44-wrapped-signature",
+        "ml-dsa-44-wrapped-digest",
+        "ml-dsa-65-explicit-empty",
+        "ml-dsa-65-binary-context",
+        "ml-dsa-65-context-255",
+        "ml-dsa-65-wrapped-signature",
+        "ml-dsa-65-wrapped-digest",
+        "ml-dsa-87-explicit-empty",
+        "ml-dsa-87-binary-context",
+        "ml-dsa-87-context-255",
+        "ml-dsa-87-wrapped-signature",
+        "ml-dsa-87-wrapped-digest",
+        "rsa-sha256",
+        "rsa-gcm",
+        "ml-kem-512",
+        "ml-kem-768",
+        "ml-kem-1024",
+        "x-wing-1",
+        "x-wing-2",
+        "x-wing-3"
+      ]
+    },
+    "OpenSSL": {
+      "passed": [
+        "rsa-sha256",
+        "ml-dsa-44-empty",
+        "ml-dsa-44-786d6c736563",
+        "ml-dsa-65-empty",
+        "ml-dsa-65-786d6c736563",
+        "ml-dsa-87-empty",
+        "ml-dsa-87-786d6c736563",
+        "ml-kem-512",
+        "ml-kem-768",
+        "ml-kem-1024",
+        "rsa-gcm"
+      ]
+    },
     "CIRCL": {
       "passed": [
         "ml-dsa-44-empty",
@@ -69,6 +117,10 @@
     "CIRCL": "v1.6.5",
     "Noble": "0.8.0",
     "Go": "go version go1.26.1 darwin/arm64",
-    "Node": "v26.15.0"
+    "Node": "v26.15.0",
+    "Bouncy Castle": "1.87",
+    "bcprov_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+    "Java": "openjdk 27.0.1.1 2026-11-17",
+    "OpenSSL": "OpenSSL 3.6.4 25 Aug 2026 (Library: OpenSSL 3.6.4 25 Aug 2026)"
   }
 }
