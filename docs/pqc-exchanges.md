@@ -38,6 +38,24 @@ identifies a reproducible difference between the two sets of fixtures.
 It does not establish the internal cause. Each rejection is tracked as an
 expected failure only when the process returns 1 with that diagnostic.
 
+## Reading URI evidence
+
+The [registry snapshot](uri-registry.json) compares the exact W3C identifiers
+against Santuario's default JCEMapper, libxmlsec's OpenSSL transform list,
+and python-xmlsec's exposed Transform constants. Repeat with
+`uv run --locked python -m scripts.pqc_audit.uri_registry` after building the
+pinned Santuario and libxmlsec KEM targets in their default locations. Put
+the JDK on PATH. The native probe runs separately from python-xmlsec to
+avoid mixing installed libxmlsec versions.
+
+A successful XML operation demonstrates handling of the identifier in that
+role. Registry membership alone cannot establish message compatibility.
+Santuario registers ML-KEM-768, decrypts GHC, and rejects the direct message.
+A lookup miss describes only that registry. A private-key or runtime failure
+alone leaves URI recognition unknown. A rejected outer GHC URI gives no
+answer about the nested KEM. Algorithm checks in standalone providers never
+supply an XML result, even if an XML library can use the same provider.
+
 ## Classical controls and GHC
 
 The RSA-SHA256 control passed on 12 of 12 signature targets. RSA-OAEP
@@ -47,8 +65,7 @@ runtime rejected GCM and passed the separate CBC control.
 [Classical GHC evidence](classical-ghc.json) records URI validation only.
 Santuario accepted the ML-KEM-768 control URI and rejected both RSAES-KEM
 and ECIES-KEM from the [W3C GHC Note](https://www.w3.org/TR/xmlsec-generic-hybrid/).
-The chart shows RSAES-KEM as a separate check. Other encryption targets
-remain untested for this URI. No classical GHC message was exchanged.
+The chart shows RSAES-KEM as a separate check. The dashboard also reports registry lookups for libxmlsec and python-xmlsec. No classical GHC message was exchanged.
 
 To repeat the URI check with the pinned compiled Santuario classes, run
 `java -cp .interop/pqc-audit/santuario-main/target/classes scripts/pqc_audit/ClassicalGhc.java`.

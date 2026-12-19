@@ -163,8 +163,10 @@ and npm installed. These [provider results](docs/provider-checks.json)
 are separate from the 12 XML implementations in the matrix.
 
 Build the dashboard locally with `python3 scripts/build_pages.py` and open
-`.interop/pages/index.html`. Search by library or language, filter by
-capability and expand any result to see the recorded diagnostic.
+`.interop/pages/index.html`. Select a result for the exact URI and diagnostic.
+The [registry checks](docs/pqc-exchanges.md#reading-uri-evidence) distinguish
+XML operations from identifier lookups. GHC has its own table for the outer
+URI and nested KEMs. Provider-only evidence appears separately.
 
 ## X-Wing diagnostics
 

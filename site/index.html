@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Post-quantum XML · Interop atlas</title>
+<title>XML URI support · Interop atlas</title>
 <style>
 *{box-sizing:border-box}
 :root{font:15px/1.45 system-ui,sans-serif;color:#142744;background:#f7f9fc;font-variant-numeric:tabular-nums;--quiet:#50637d;--rule:#d8e1ee;--blue:#214bc3}
@@ -35,16 +35,19 @@ th,td{padding:0;overflow-wrap:anywhere}
 th:first-child{width:28%;text-align:left;padding-left:10px}
 thead th{font-size:13px;padding:5px 0 8px;vertical-align:bottom}
 thead small{display:block}
-thead b{display:block;font-size:19px;color:var(--blue);margin-top:3px}
+thead b{display:block;font-size:13px;color:var(--blue);margin-top:3px}
 small{font-size:12px;font-weight:450}
 tbody th{font-size:14px;font-weight:610}
 tbody small{margin-left:6px}
 tbody tr:hover th{background:#ebf1fd}
 button{cursor:pointer;border:0}
-td button{display:block;width:100%;height:33px;font-size:19px;font-weight:650;border-radius:4px}
+td button{display:block;width:100%;height:33px;font-size:13px;font-weight:600;border-radius:4px}
 .pass{color:#036047;background:#c5f0df}
-.blocked{color:#92421f;background:#f9e7db}
-.untested{color:#52637c;background:#edf1f7}
+.listed{color:#214bc3;background:#dee9ff}
+.unknown{background:#edf1f7;color:#46566f}
+.absent{background:#fbefde;color:#75421e}
+.rejected{color:#92421f;background:#f9e7db}
+.untested{color:#52637c;background:#f6f8fb}
 .na{color:#52637c;background:white;border:1px dashed #b7c3d2}
 td button:hover,:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 footer{border-top:1px solid var(--rule);margin-top:16px}
@@ -74,20 +77,37 @@ dialog button{background:#214bc3;color:white;padding:8px 18px;border-radius:6px}
  input,select{width:100%;font-size:16px;padding:7px 4px}
  .legend{gap:5px;justify-content:space-between;font-size:12px}
  .legend b{width:16px;height:19px}
- table{min-width:700px;padding:1px;border-spacing:2px 3px}
+ table{min-width:720px;padding:1px;border-spacing:2px 3px}
  th:first-child{width:142px;padding-left:3px}
  thead th{font-size:11px;vertical-align:top}
  thead small{min-height:31px;font-size:10px}
- thead b{font-size:15px}
+ thead b{font-size:12px}
  tbody th{font-size:12px}
  tbody small{font-size:11px}
  footer a:first-of-type{margin:0}
+}
+section{margin-top:26px;scroll-margin-top:16px}
+section>p,details p{color:var(--quiet);font-size:14px;margin:4px 0 12px}
+section h2{font-size:21px;letter-spacing:-.025em}
+.tools{margin:12px 0}
+.tools small{margin-left:auto}
+#ghc table{min-width:590px}
+#providers td{text-align:center;padding:7px;color:var(--quiet);border-radius:4px}
+#providers .pass{color:#036047}
+dialog code{display:block;color:var(--blue);background:#edf1f7;padding:10px;margin-top:12px;border-radius:5px}
+dialog small{display:block;margin-top:12px;font-size:14px}
+dialog p{font-size:14px}
+@media(max-width:640px){
+  nav strong{width:100%}
+  .tools small{margin:0}
+  #ghc table{min-width:540px}
+  td button{font-size:12px}
 }
 </style>
 </head>
 <body>
 <nav><strong><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="3"><rect x="2" y="3" width="19" height="19" rx="5" stroke="#214bc3"/><rect x="11" y="10" width="19" height="19" rx="5" stroke="#007962"/></svg>XML / Interop atlas</strong>
-<a href="matrix.csv" download>CSV</a><a href="interop.svg" download>SVG</a><a href="{{REPO}}">GitHub</a></nav>
+<a href="#xml">XML URIs</a><a href="#ghc">GHC</a><a href="#providers">Algorithms</a><a href="matrix.csv" download>CSV</a><a href="interop.svg" download>SVG</a><a href="{{REPO}}">GitHub</a></nav>
 <main>
 <div class="headline"><h1>XML interoperability</h1><span>Draft 12 · {{DATE}}</span></div>
 <h2 style="margin-bottom:8px">Confirmed two-way post-quantum exchanges</h2>
@@ -95,65 +115,112 @@ dialog button{background:#214bc3;color:white;padding:8px 18px;border-radius:6px}
 <div><h2>SignXML ↔ Santuario</h2><p><strong>ML-DSA</strong> · 44, 65, 87 · absent context</p></div>
 <div><h2>libxmlsec ↔ Rust xml-sec</h2><p><strong>Direct ML-KEM</strong> · 512, 768, 1024 · AES-256-GCM</p></div>
 </div>
-<h2 style="margin-top:20px">Results by library</h2>
-<p style="color:var(--quiet);font-size:14px">Only Santuario decrypted ML-KEM via GHC. It rejected the RSAES-KEM URI.</p>
+<section id="xml">
+<h2>XML algorithm URIs</h2>
+<p><b>Works</b> means the XML operation succeeded. <b>Listed</b> means the library recognizes the URI, but the operation failed.</p>
 <div class="tools">
-<input type="search" placeholder="Find a library" aria-label="Find a library or language">
-<select aria-label="Show libraries by test result">
-  <option value="">All libraries</option>
+<input type="search" placeholder="Find a library" aria-label="Find an XML library or language">
+<select aria-label="Filter XML libraries">
+  <option value="">All XML libraries</option>
   <option value="1">Verified ML-DSA signatures</option>
   <option value="2">Decrypted with direct ML-KEM</option>
-  <option value="3">Decrypted with ML-KEM via GHC</option>
-  <option value="4">Checked for X-Wing support</option>
-  <option value="5">Verified RSA-SHA256 signatures</option>
-  <option value="6">Decrypted with RSA-OAEP and AES-GCM</option>
-  <option value="7">Checked the RSAES-KEM URI</option>
+  <option value="3">Checked the X-Wing URI</option>
+  <option value="4">Verified RSA-SHA256 signatures</option>
+  <option value="5">Used RSA-OAEP key transport</option>
+  <option value="6">Decrypted with AES-256-GCM</option>
 </select>
-<div class="legend"><span><b class="pass">✓</b>Pass</span><span><b class="blocked">×</b>Blocked</span><span><b class="untested">?</b>Untested</span><span><b class="na">–</b>No API</span></div>
+<small>Select a cell for the exact URI and evidence</small>
 </div>
-<div class="matrix" tabindex="0" role="region" aria-label="Scrollable results">
-<table aria-label="XML capability checks by implementation">
-<thead><tr><th scope="col">Implementation<small>Passes / checks run</small><small>Select a cell for evidence</small></th>{{HEADERS}}</tr></thead>
+<div class="matrix" tabindex="0" role="region" aria-label="XML URI results">
+<table aria-label="XML algorithm URIs">
+<thead><tr><th scope="col">XML library<small>Tested build</small></th>{{HEADERS}}</tr></thead>
 <tbody>{{ROWS}}</tbody>
 </table></div>
-<p id="empty" hidden>No matches. Clear the search or change the filter.</p>
-<details><summary>How to read the results</summary>
-<p>The matrix tests one library at a time. The pairs above exchanged post-quantum XML in both directions. Santuario passed GHC with a Python test adapter.</p>
-<p>RSA-SHA256 and RSA-OAEP with AES-256-GCM are classical controls. The separate RSAES-KEM column measures URI recognition only. No classical GHC decryption was attempted.</p>
-<p>Direct ML-KEM uses the shared secret as the encryption key. Generic Hybrid Cipher (GHC) protects a separate encryption key.</p>
-<p>Three libraries rejected the X-Wing private key. Santuario rejected the algorithm URI. Separate X-Wing primitive checks passed in {{PROVIDERS}}. Python handled the XML.</p>
-<p>Totals exclude untested cases and missing APIs. Filters change the visible rows only. These tests cover XML operations, not end-to-end SAML or PKI support.</p>
+<p class="empty" hidden>No matching libraries.</p>
+<details><summary>What do the other labels mean?</summary>
+<p><b>Rejected</b> means the XML library explicitly rejected the URI. <b>Unlisted</b> means the URI was absent from the registry we checked. <b>Unknown</b> means another error prevented a conclusion. <b>Untested</b> means no check was recorded. <b>No API</b> means the library lacks that XML operation.</p>
+<p>RSA-OAEP worked with AES-CBC on .NET. Other targets used AES-256-GCM. Counts always cover the full snapshot.</p>
+</details>
+</section>
+<section id="ghc">
+<h2>Generic Hybrid Cipher (GHC)</h2>
+<p>Only Santuario decrypted ML-KEM through GHC, using a Python test adapter. No second XML library confirmed the exchange.</p>
+<div class="tools"><input type="search" placeholder="Find a library" aria-label="Find a GHC library">
+<select aria-label="Filter GHC libraries">
+  <option value="">All libraries</option>
+  <option value="2">Decrypted ML-KEM via GHC</option>
+  <option value="1">Checked the outer URI</option>
+  <option value="3">Checked the RSAES-KEM URI</option>
+  <option value="4">Checked the ECIES-KEM URI</option>
+</select></div>
+<div class="matrix" tabindex="0" role="region" aria-label="GHC results">
+<table aria-label="Generic Hybrid Cipher URIs">
+<thead><tr><th scope="col">XML library<small>Tested build</small></th>{{GHC_HEADERS}}</tr></thead>
+<tbody>{{GHC_ROWS}}</tbody>
+</table></div>
+<p class="empty" hidden>No matching libraries.</p>
+<details><summary>Why is ML-KEM listed twice?</summary>
+<p>Direct ML-KEM uses the shared secret as the encryption key. GHC puts the same ML-KEM URI inside the Generic Hybrid Cipher parameters and wraps a separate key. If the outer URI fails, support for the inner URI can remain unknown.</p>
+<p>RSAES-KEM and ECIES-KEM are classical KEMs. We checked their identifiers only. Neither was used for decryption.</p>
+</details>
+</section>
+<section id="providers">
+<h2>Algorithm checks without XML</h2>
+<p>Provider checks do not test XML URIs. A dash means no result recorded.</p>
+<div class="matrix" tabindex="0" role="region" aria-label="Primitive results">
+<table aria-label="Primitive checks"><thead><tr><th>Provider</th><th>ML-DSA-65</th><th>ML-KEM-768</th><th>X-Wing</th><th>RSA-SHA256</th><th>RSA-OAEP</th><th>AES-256-GCM</th></tr></thead>
+<tbody>{{PRIMITIVES}}</tbody></table></div>
+<p>A provider result applies only to that provider. <a href="providers.json">CIRCL and Noble</a> · <a href="evidence.json">Bouncy Castle</a> · <a href="{{REPO}}/blob/{{REVISION}}/docs/openssl-verification.json">OpenSSL</a></p>
+</section>
+<details><summary>Scope and reproduction</summary>
+<p>Each cell covers one tested build. Two-way results require independent XML libraries. These synthetic tests do not establish end-to-end SAML or PKI support.</p>
 <a href="{{REPO}}/blob/{{REVISION}}/docs/pqc-exchanges.md">Exchange details and reproduction</a> · <a href="{{REPO}}/blob/{{REVISION}}/CONTRIBUTING.md">Contribute</a>
 </details>
 </main>
-<footer>Recorded evidence <a href="evidence.json">XML exchanges</a><a href="xwing-xml.json">X-Wing probes</a><a href="classical-ghc.json">GHC URI checks</a><a href="providers.json">Providers</a></footer>
-<dialog aria-labelledby="result"><h2 id="result"></h2><p></p><form method="dialog"><button>Close</button></form></dialog>
+<footer>Recorded evidence <a href="uri-registry.json">URI lookups</a> <a href="evidence.json">XML exchanges</a><a href="xwing-xml.json">X-Wing probes</a><a href="classical-ghc.json">GHC URI checks</a><a href="providers.json">Providers</a></footer>
+<dialog aria-labelledby="result"><h2 id="result"></h2><code></code><small></small><p></p><form method="dialog"><button>Close</button></form></dialog>
 <script>
-const rows = [...document.querySelectorAll('tbody tr')];
 const dialog = document.querySelector('dialog');
-function filter() {
-  const query = document.querySelector('input').value.trim().toLowerCase();
-  const column = document.querySelector('select').value;
-  for (const row of rows) {
-    const match = row.cells[0].textContent.toLowerCase().includes(query);
-    const selector = ['4', '7'].includes(column) ? '.pass, .blocked' : '.pass';
-    row.hidden = !match || (!!column && !row.cells[column].querySelector(selector));
+const meanings = {
+  pass: 'The XML operation succeeded using this URI.',
+  listed: 'The URI is registered, but the tested message failed.',
+  rejected: 'The library explicitly rejected this URI.',
+  absent: 'This URI was absent from the exposed registry.',
+  unknown: 'The test did not establish whether the URI is recognized.',
+  untested: 'No URI test was recorded.',
+  na: 'The library has no API for this XML operation.'
+};
+for (const section of document.querySelectorAll('#xml, #ghc')) {
+  const rows = [...section.querySelectorAll('tbody tr')];
+  const select = section.querySelector('select');
+  function filter() {
+    const query = section.querySelector('input').value.trim().toLowerCase();
+    const column = Number(select.value);
+    const lookup = section.id === 'ghc' ? column !== 2 : column === 3;
+    const selector = lookup ? '.pass, .listed, .rejected, .absent' : '.pass';
+    for (const row of rows) {
+      const match = row.cells[0].textContent.toLowerCase().includes(query);
+      row.hidden = !match || (column > 0 && !row.cells[column].querySelector(selector));
+    }
+    section.querySelector('.empty').hidden = rows.some(row => !row.hidden);
   }
-  document.querySelector('#empty').hidden = rows.some(row => !row.hidden);
+  section.querySelector('.tools').addEventListener('input', filter);
+  select.addEventListener('change', () => {
+    const column = Number(select.value);
+    const headers = section.querySelector('thead tr').cells;
+    section.querySelector('.matrix').scrollLeft = column ?
+      headers[column].offsetLeft - headers[0].offsetWidth : 0;
+  });
+  section.querySelector('tbody').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    dialog.querySelector('h2').textContent = button.title;
+    dialog.querySelector('code').textContent = button.dataset.uri;
+    dialog.querySelector('small').textContent = meanings[button.className];
+    dialog.querySelector('p').textContent = button.dataset.detail;
+    dialog.showModal();
+  });
+  filter();
 }
-document.querySelector('.tools').addEventListener('input', filter);
-document.querySelector('tbody').addEventListener('click', event => {
-  if (!event.target.matches('button')) return;
-  dialog.querySelector('h2').textContent = event.target.title;
-  dialog.querySelector('p').textContent = event.target.dataset.detail;
-  dialog.showModal();
-});
-document.querySelector('select').addEventListener('change', event => {
-  const column = Number(event.target.value);
-  const header = document.querySelector('thead tr').cells[column];
-  document.querySelector('.matrix').scrollLeft = column ?
-    header.offsetLeft - header.parentElement.cells[0].offsetWidth : 0;
-});
-filter();
 </script>
 </body></html>
