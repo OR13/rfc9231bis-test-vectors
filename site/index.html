@@ -69,7 +69,7 @@ dialog button{background:#214bc3;color:white;padding:8px 18px;border-radius:6px}
  h2{font-size:16px}
  .insights p{font-size:13px}
  .tools{margin:12px 0 8px}
- input,select{flex:1;width:45%;font-size:16px;padding:7px 4px}
+ input,select{width:100%;font-size:16px;padding:7px 4px}
  .legend{gap:5px;justify-content:space-between;font-size:12px}
  .legend b{width:16px;height:19px}
  table{padding:1px;border-spacing:2px 3px}
@@ -93,11 +93,17 @@ dialog button{background:#214bc3;color:white;padding:8px 18px;border-radius:6px}
 <div><h2>SignXML ↔ Santuario</h2><p><strong>ML-DSA</strong> · 44, 65, 87 · absent context</p></div>
 <div><h2>libxmlsec ↔ Rust xml-sec</h2><p><strong>Direct ML-KEM</strong> · 512, 768, 1024 · AES-256-GCM</p></div>
 </div>
-<h2 style="margin-top:20px">Individual capability checks</h2>
-<p style="color:var(--quiet);font-size:14px">GHC · Santuario alone passed with a test adapter. X-Wing · Three key rejections and one URI rejection. Neither has a confirmed XML pair.</p>
+<h2 style="margin-top:20px">Results by library</h2>
+<p style="color:var(--quiet);font-size:14px">Only Santuario passed the GHC test. No library reached X-Wing decryption.</p>
 <div class="tools">
 <input type="search" placeholder="Find a library" aria-label="Find a library or language">
-<select aria-label="Filter by capability"><option value="">All libraries</option><option value="1">ML-DSA pass</option><option value="2">Direct pass</option><option value="3">GHC pass</option><option value="4">X-Wing probed</option></select>
+<select aria-label="Show libraries by test result">
+  <option value="">All libraries</option>
+  <option value="1">Verified ML-DSA signatures</option>
+  <option value="2">Decrypted with direct ML-KEM</option>
+  <option value="3">Decrypted with ML-KEM via GHC</option>
+  <option value="4">Checked for X-Wing support</option>
+</select>
 <div class="legend"><span><b class="pass">✓</b>Pass</span><span><b class="blocked">×</b>Blocked</span><span><b class="untested">?</b>Untested</span><span><b class="na">–</b>No API</span></div>
 </div>
 <table aria-label="XML capability checks by implementation">
@@ -106,10 +112,10 @@ dialog button{background:#214bc3;color:white;padding:8px 18px;border-radius:6px}
 </table>
 <p id="empty" hidden>No matches. Clear the search or change the filter.</p>
 <details><summary>How to read the results</summary>
-<p>Only exchanges between two independent XML libraries count above. The matrix includes single-library checks with test fixtures. Counts cover all libraries, even when filtered. Each cell represents one build and profile. Untested cases and missing APIs are excluded. A pass shows successful consumption of a test message. Two passing libraries may still need a direct exchange test.</p>
-<p>Direct ML-KEM uses the shared secret as the AES key. Generic Hybrid Cipher (GHC) uses HKDF and wraps a separate key. Both use AES-256-GCM. The two formats are incompatible in these tests.</p>
-<p>The X-Wing column covers three private-key import checks and one GHC URI check. None reached decryption. Separate X-Wing primitive checks passed in {{PROVIDERS}}. Python handled the XML.</p>
-<p>These synthetic tests cover selected XML operations. They do not establish end-to-end SAML or PKI support.</p>
+<p>The matrix tests one library at a time. Only the pairs above exchanged XML in both directions. Santuario passed GHC with a Python test adapter.</p>
+<p>Direct ML-KEM uses the shared secret as the encryption key. Generic Hybrid Cipher (GHC) protects a separate encryption key.</p>
+<p>Three libraries rejected the X-Wing private key. Santuario rejected the algorithm URI. Separate X-Wing primitive checks passed in {{PROVIDERS}}. Python handled the XML.</p>
+<p>Totals exclude untested cases and missing APIs. Filters change the visible rows only. These tests cover XML operations, not end-to-end SAML or PKI support.</p>
 <a href="{{REPO}}/blob/{{REVISION}}/docs/pqc-exchanges.md">Exchange details and reproduction</a> · <a href="{{REPO}}/blob/{{REVISION}}/CONTRIBUTING.md">Contribute</a>
 </details>
 </main>
