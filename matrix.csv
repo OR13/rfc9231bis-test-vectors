@@ -3,10 +3,16 @@ Santuario,Java · merged main (pinned),ML-DSA,65 · no context,pass,Signature ve
 Santuario,Java · merged main (pinned),ML-KEM,768 · direct,blocked,org.apache.xml.security.encryption.XMLEncryptionException: unable to extract KTS secret: unwrap data must be at least 16 bytes Original Exception was java.security.InvalidKeyException: unable to extract KTS secret: unwrap data must be at least 16 bytes
 Santuario,Java · merged main (pinned),ML-KEM,768 · GHC,pass,wrong key and applicable GCM tampering rejected
 Santuario,Java · merged main (pinned),X-Wing,Key or URI,blocked,GHC URI validation only. Santuario KeyUtils rejected the X-Wing URI. No decryption attempted.
+Santuario,Java · merged main (pinned),RSA,SHA-256,pass,Signature verified.
+Santuario,Java · merged main (pinned),RSA-OAEP,AES-256-GCM,pass,wrong key and applicable GCM tampering rejected
+Santuario,Java · merged main (pinned),RSAES-KEM,GHC · URI only,blocked,Santuario rejected http://www.w3.org/2010/xmlsec-ghc#rsaes-kem. No decryption attempted.
 SignXML,Python · 5.4.0,ML-DSA,65 · no context,pass,Signature verified.
 SignXML,Python · 5.4.0,ML-KEM,768 · direct,na,SignXML has no XML Encryption API.
 SignXML,Python · 5.4.0,ML-KEM,768 · GHC,na,SignXML has no XML Encryption API.
 SignXML,Python · 5.4.0,X-Wing,Key or URI,na,SignXML has no XML Encryption API.
+SignXML,Python · 5.4.0,RSA,SHA-256,pass,Signature verified.
+SignXML,Python · 5.4.0,RSA-OAEP,AES-256-GCM,na,SignXML has no XML Encryption API.
+SignXML,Python · 5.4.0,RSAES-KEM,GHC · URI only,na,SignXML has no XML Encryption API.
 libxmlsec,C · OpenSSL PQ build,ML-DSA,65 · no context,pass,Signature verified.
 libxmlsec,C · OpenSSL PQ build,ML-KEM,768 · direct,pass,Recovered the expected plaintext.
 libxmlsec,C · OpenSSL PQ build,ML-KEM,768 · GHC,blocked,"func=xmlSecTransformNodeRead:file=../../xmlsec/src/transforms.c:line=1655:obj=unknown:subj=xmlSecTransformIdListFindByHref:error=1:xmlsec library function failed:href=http://www.w3.org/2010/xmlsec-ghc#generic-hybrid
@@ -26,39 +32,69 @@ Error: xmlSecCryptoAppKeyLoadEx failed: files=<fixtures>/xwing.pem
 Error: failed to load private key from ""<fixtures>/xwing.pem"".
 Error: keys manager creation failed
 Unknown command"
+libxmlsec,C · OpenSSL PQ build,RSA,SHA-256,pass,Signature verified.
+libxmlsec,C · OpenSSL PQ build,RSA-OAEP,AES-256-GCM,pass,Recovered the expected plaintext.
+libxmlsec,C · OpenSSL PQ build,RSAES-KEM,GHC · URI only,untested,No RSAES-KEM URI check recorded.
 xml-sec,Rust · RustCrypto,ML-DSA,65 · no context,pass,Signature verified.
 xml-sec,Rust · RustCrypto,ML-KEM,768 · direct,pass,Recovered the expected plaintext.
 xml-sec,Rust · RustCrypto,ML-KEM,768 · GHC,blocked,Error: template requests unknown KeyName for supplied RSA private key
 xml-sec,Rust · RustCrypto,X-Wing,Key or URI,blocked,PKCS#8 key import only. Error: unsupported private key in <fixtures>/xwing.pem
+xml-sec,Rust · RustCrypto,RSA,SHA-256,pass,Signature verified.
+xml-sec,Rust · RustCrypto,RSA-OAEP,AES-256-GCM,pass,Recovered the expected plaintext.
+xml-sec,Rust · RustCrypto,RSAES-KEM,GHC · URI only,untested,No RSAES-KEM URI check recorded.
 Bergshamra,Rust,ML-DSA,65 · no context,pass,Signature verified.
 Bergshamra,Rust,ML-KEM,768 · direct,blocked,Error: key error: unable to auto-detect key format from PEM data
 Bergshamra,Rust,ML-KEM,768 · GHC,blocked,Error: key error: unable to auto-detect key format from PEM data
 Bergshamra,Rust,X-Wing,Key or URI,blocked,PKCS#8 key import only. Error: key error: unable to auto-detect key format from PEM data
+Bergshamra,Rust,RSA,SHA-256,pass,Signature verified.
+Bergshamra,Rust,RSA-OAEP,AES-256-GCM,pass,Recovered the expected plaintext.
+Bergshamra,Rust,RSAES-KEM,GHC · URI only,untested,No RSAES-KEM URI check recorded.
 python-xmlsec,Python · 1.3.18,ML-DSA,65 · no context,blocked,"Error: (1, 'cannot load key')"
 python-xmlsec,Python · 1.3.18,ML-KEM,768 · direct,blocked,"Error: (1, 'cannot load key')"
 python-xmlsec,Python · 1.3.18,ML-KEM,768 · GHC,blocked,"Error: (1, 'cannot load key')"
 python-xmlsec,Python · 1.3.18,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+python-xmlsec,Python · 1.3.18,RSA,SHA-256,pass,Signature verified.
+python-xmlsec,Python · 1.3.18,RSA-OAEP,AES-256-GCM,pass,Recovered the expected plaintext.
+python-xmlsec,Python · 1.3.18,RSAES-KEM,GHC · URI only,untested,No RSAES-KEM URI check recorded.
 XML-Security-C,C++ · 3.0.0,ML-DSA,65 · no context,blocked,DSIGSignature::verify() - no verification key loaded and cannot determine from KeyInfoResolver
 XML-Security-C,C++ · 3.0.0,ML-KEM,768 · direct,blocked,XML-Security-C keyDER returned null for actual recipient key type ML-KEM-768
 XML-Security-C,C++ · 3.0.0,ML-KEM,768 · GHC,blocked,XML-Security-C keyDER returned null for actual recipient key type ML-KEM-768
 XML-Security-C,C++ · 3.0.0,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+XML-Security-C,C++ · 3.0.0,RSA,SHA-256,pass,Signature verified.
+XML-Security-C,C++ · 3.0.0,RSA-OAEP,AES-256-GCM,pass,Recovered the expected plaintext.
+XML-Security-C,C++ · 3.0.0,RSAES-KEM,GHC · URI only,untested,No RSAES-KEM URI check recorded.
 SignedXml / EncryptedXml,.NET 10 · macOS,ML-DSA,65 · no context,blocked,ArgumentNullException: Value cannot be null. (Parameter 'key')
 SignedXml / EncryptedXml,.NET 10 · macOS,ML-KEM,768 · direct,blocked,PlatformNotSupportedException: Algorithm 'MLKem' is not supported on this platform.
 SignedXml / EncryptedXml,.NET 10 · macOS,ML-KEM,768 · GHC,blocked,PlatformNotSupportedException: Algorithm 'MLKem' is not supported on this platform.
 SignedXml / EncryptedXml,.NET 10 · macOS,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+SignedXml / EncryptedXml,.NET 10 · macOS,RSA,SHA-256,pass,Signature verified.
+SignedXml / EncryptedXml,.NET 10 · macOS,RSA-OAEP,AES-256-GCM,blocked,"CryptographicException: Symmetric algorithm is not specified. If the application has been trimmed, ensure the required algorithm implementations are preserved."
+SignedXml / EncryptedXml,.NET 10 · macOS,RSAES-KEM,GHC · URI only,untested,No RSAES-KEM URI check recorded.
 xmlseclibs,PHP,ML-DSA,65 · no context,blocked,Exception: Invalid Key Type
 xmlseclibs,PHP,ML-KEM,768 · direct,blocked,Exception: Invalid Key Type
 xmlseclibs,PHP,ML-KEM,768 · GHC,blocked,Exception: Invalid Key Type
 xmlseclibs,PHP,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+xmlseclibs,PHP,RSA,SHA-256,pass,Signature verified.
+xmlseclibs,PHP,RSA-OAEP,AES-256-GCM,pass,Recovered the expected plaintext.
+xmlseclibs,PHP,RSAES-KEM,GHC · URI only,untested,No RSAES-KEM URI check recorded.
 SimpleSAMLphp xml-security,PHP,ML-DSA,65 · no context,blocked,SimpleSAML\XMLSecurity\Exception\UnsupportedAlgorithmException: Unknown or unsupported algorithm: 'http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65'.
 SimpleSAMLphp xml-security,PHP,ML-KEM,768 · direct,blocked,SimpleSAML\XMLSecurity\Exception\UnsupportedAlgorithmException: Unknown or unsupported algorithm: 'http://www.w3.org/2026/08/xmldsig-more#ml-kem-768'.
 SimpleSAMLphp xml-security,PHP,ML-KEM,768 · GHC,blocked,SimpleSAML\XMLSecurity\Exception\UnsupportedAlgorithmException: Unknown or unsupported algorithm: 'http://www.w3.org/2010/xmlsec-ghc#generic-hybrid'.
 SimpleSAMLphp xml-security,PHP,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+SimpleSAMLphp xml-security,PHP,RSA,SHA-256,pass,Signature verified.
+SimpleSAMLphp xml-security,PHP,RSA-OAEP,AES-256-GCM,pass,Recovered the expected plaintext.
+SimpleSAMLphp xml-security,PHP,RSAES-KEM,GHC · URI only,untested,No RSAES-KEM URI check recorded.
 xml-crypto / xml-encryption,Node.js,ML-DSA,65 · no context,blocked,signature algorithm 'http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65' is not supported
 xml-crypto / xml-encryption,Node.js,ML-KEM,768 · direct,blocked,key encryption algorithm http://www.w3.org/2026/08/xmldsig-more#ml-kem-768 not supported
 xml-crypto / xml-encryption,Node.js,ML-KEM,768 · GHC,blocked,key encryption algorithm http://www.w3.org/2010/xmlsec-ghc#generic-hybrid not supported
 xml-crypto / xml-encryption,Node.js,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+xml-crypto / xml-encryption,Node.js,RSA,SHA-256,pass,Signature verified.
+xml-crypto / xml-encryption,Node.js,RSA-OAEP,AES-256-GCM,pass,Recovered the expected plaintext.
+xml-crypto / xml-encryption,Node.js,RSAES-KEM,GHC · URI only,untested,No RSAES-KEM URI check recorded.
 goxmldsig / crewjam,Go,ML-DSA,65 · no context,blocked,Unknown signature method: http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65
 goxmldsig / crewjam,Go,ML-KEM,768 · direct,blocked,algorithm is not implemented: http://www.w3.org/2026/08/xmldsig-more#ml-kem-768
 goxmldsig / crewjam,Go,ML-KEM,768 · GHC,blocked,algorithm is not implemented: http://www.w3.org/2010/xmlsec-ghc#generic-hybrid
 goxmldsig / crewjam,Go,X-Wing,Key or URI,untested,No X-Wing XML probe recorded for this implementation.
+goxmldsig / crewjam,Go,RSA,SHA-256,pass,Signature verified.
+goxmldsig / crewjam,Go,RSA-OAEP,AES-256-GCM,pass,Recovered the expected plaintext.
+goxmldsig / crewjam,Go,RSAES-KEM,GHC · URI only,untested,No RSAES-KEM URI check recorded.
