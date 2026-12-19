@@ -1,6 +1,7 @@
 """Direct ML-KEM-512/768/1024 exchanges: libxmlsec, Rust xml-sec and Python."""
 import argparse
 import json
+import shutil
 import os
 from pathlib import Path
 import subprocess
@@ -19,14 +20,24 @@ def main():
     parser.add_argument('libxmlsec', type=Path)
     parser.add_argument('rust', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--capture', type=Path, help='Save native XML for the existing public corpus keys')
     args = parser.parse_args()
+    if args.capture:
+        args.capture.mkdir(exist_ok=True, parents=True)
+        corpus = json.loads((Path(__file__).resolve().parents[2]/'vectors/primitives.json').read_text())
+        if not corpus.get('test_only'):
+            raise ValueError('expected public test keys')
+        keys = {v['id']: v for v in corpus['vectors'] if v['kind'] == 'kem'}
     binaries = {'libxmlsec': args.libxmlsec.resolve(), 'rust': args.rust.resolve()}
     args.output.mkdir(parents=True, exist_ok=False)
     rows = []
     for parameter, encapsulation_bytes in PARAMETERS.items():
         out = args.output / str(parameter)
         out.mkdir()
-        key = MLKEM.generate(param_set=getattr(MLKEM, f"ML_KEM_{parameter}"))
+        if args.capture:
+            key = MLKEM.import_key(keys[f'ml-kem-{parameter}']['private_key_pem'])
+        else:
+            key = MLKEM.generate(param_set=getattr(MLKEM, f"ML_KEM_{parameter}"))
         (out / 'recipient.pem').write_text(key.export_key(format='PEM'))
         (out / 'wrong.pem').write_text(MLKEM.generate(param_set=key.param_set).export_key(format='PEM'))
         (out / 'public.pem').write_text(key.public_key().export_key(format='PEM'))
@@ -83,6 +94,9 @@ def main():
                 rows.append(dict(id=name, parameter=parameter, producer=producer, consumer=consumer,
                                  result='decrypted', independent_python_decryption=True,
                                  negative_checks=['wrong-key', 'encapsulation', 'truncated', 'extended', 'gcm-tag']))
+        if args.capture:
+            for producer in binaries:
+                shutil.copyfile(out/(producer+'.xml'), args.capture/f'ml-kem-{parameter}-{producer}.xml')
     print(json.dumps(dict(profile='direct ML-KEM + AES-256-GCM', results=rows), indent=2))
 
 

@@ -11,6 +11,7 @@ This corpus helps implementers distinguish XML fixture and algorithm-binding pro
 | Corpus | Coverage |
 | --- | --- |
 | 203 primitive vectors | 85 algorithm URIs, including all 3 ML-DSA, all 12 SLH-DSA, all 3 ML-KEM parameter sets, and 5 EdDSA variants |
+| 7 [XML encryption fixtures](vectors/encryption) | Six native direct ML-KEM exchanges and an RSA-OAEP / AES-256-GCM control |
 | 3 X-Wing known answers | CFRG Appendix C cases with standalone XML EncryptedKey fixtures and Java/Python primitive checks |
 | 24 classical XML signatures | RSA PKCS#1 v1.5, RSA-PSS, ECDSA, SHA-2/SHA-3 combinations, and canonicalization controls |
 | 38 extended XML signatures | 30 ML-DSA/SLH-DSA cases and 8 EdDSA cases |
@@ -90,7 +91,7 @@ The original recorded suite had **944 passed, 1 skipped, and 1 expected failure*
 
 | Independent XML libraries | Verified in both directions |
 | --- | --- |
-| SignXML and Apache Santuario | ML-DSA-44, 65 and 87 with absent context |
+| SignXML and Apache Santuario | ML-DSA-44, 65 and 87 with absent context, plus RSA-SHA256 |
 | libxmlsec and Rust xml-sec | Direct ML-KEM-512, 768 and 1024 with AES-256-GCM |
 
 No independent XML pair has demonstrated GHC or X-Wing here. The matrix
@@ -121,7 +122,7 @@ Counts refer to the fixture sets in each report; they overlap and should not be 
 | --- | --- | --- |
 | OpenSSL 3.6.4 | 202/203 primitive vectors; classical XML crypto checks; PQ adapter and reverse-signature checks | MD2-PSS unavailable; OpenSSL itself does not process XML |
 | SignXML 5.3.1 and python-xmlsec 1.3.18 / libxmlsec 1.3.13 | 24 classical XML signatures plus 3 matched controls | These released builds are not established PQ XML verifiers |
-| Bouncy Castle 1.87 and Python | 3 X-Wing known answers and 3 fresh Java encapsulations verified by Python | Python handles the XML binding |
+| Bouncy Castle 1.87 and Python | 21 ML-DSA, 3 ML-KEM, 3 X-Wing and 2 classical checks | Python handles the XML binding |
 | Pinned libxmlsec 1.3.14 development build | 18 original PQ cases plus 45 PQ boundary cases; classical/EdDSA controls | Experimental PQ options; SLH-DSA-SHAKE unsupported; nonempty Ed448 context fails |
 | Pinned structured-world/xml-sec | 74 bidirectional cases: 63 PQ, 8 EdDSA, 3 classical controls | SLH-DSA-SHAKE unsupported |
 | Pinned Bergshamra | 36 bidirectional PQ cases | Draft nonempty contexts fail; SHAKE keys unsupported |
@@ -156,11 +157,12 @@ original Java-to-Python result.
 
 ## Provider diagnostics
 
-[Cloudflare CIRCL and Noble](docs/pqc-exchanges.md#additional-primitive-providers)
-each passed 27 checks covering ML-DSA, ML-KEM and X-Wing. Run
-`uv run --locked python -m scripts.pqc_audit.provider_checks` with Go, Node
-and npm installed. These [provider results](docs/provider-checks.json)
-are separate from the 12 XML implementations in the matrix.
+[Provider checks](docs/provider-checks.json) passed for Bouncy Castle 1.87
+(29 cases), OpenSSL 3.6.4 (11), CIRCL (27) and Noble (27). All four verified
+ML-DSA-44, 65 and 87 and exercised ML-KEM-512, 768 and 1024.
+See [provider setup](docs/pqc-exchanges.md#additional-primitive-providers) and
+[tests by draft section](docs/pqc-exchanges.md#draft-12-coverage).
+Provider results are separate from the 12 XML implementations in the matrix.
 
 Build the dashboard locally with `python3 scripts/build_pages.py` and open
 `.interop/pages/index.html`. Select a result for the exact URI and diagnostic.

@@ -41,3 +41,9 @@ def test_dashboard_snapshot(tmp_path):
     assert states['SignedXml / EncryptedXml', 'GCM'] == 'unknown'
     assert not any(r['status'] == 'pass' for r in rows if r['algorithm'] == 'X-Wing')
     assert not page.xpath('//section[@id="providers"]//td/button')
+    verified = {r.find('th').text: [i for i, cell in enumerate(r.findall('td'))
+                                    if cell.get('class') == 'pass']
+                for r in page.xpath('//section[@id="providers"]//tbody/tr')}
+    assert verified == {'Bouncy Castle': list(range(6)), 'OpenSSL': [0, 1, 3, 4, 5],
+                        'CIRCL': [0, 1, 2], 'Noble': [0, 1, 2]}
+    assert not set(verified).intersection(r['implementation'] for r in rows)

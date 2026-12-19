@@ -132,20 +132,21 @@ def observations(report, probes, ghc, registries):
         yield name, build, {k: cells[k] for k in HEADERS}
 
 
-def primitive_table(providers, passing):
-    openssl = json.loads((ROOT/'docs/openssl-verification.json').read_text())
-    tested = {v['id'] for v in openssl['primitive_results'] if v['result'] == 'pass'}
-    evidence = {name: set(v['passed']) for name, v in providers.items()}
-    evidence['OpenSSL'] = tested
-    if 'Bouncy Castle' in passing:
-        evidence['Bouncy Castle'] = {f'x-wing-{i}' for i in (1,2,3)}
-    tests = [{'ml-dsa-65-empty'}, {'ml-kem-768'}, {f'x-wing-{i}' for i in (1,2,3)},
-             {'rsa-sha256'}, {'rsa-oaep'}, {'aes256-gcm'}]
+def primitive_table(providers, versions):
+    tests = [
+        {f'ml-dsa-{level}-empty' for level in (44, 65, 87)},
+        {f'ml-kem-{level}' for level in (512, 768, 1024)},
+        {f'x-wing-{i}' for i in (1, 2, 3)},
+        {'rsa-sha256'}, {'rsa-gcm'}, {'rsa-gcm'},
+    ]
     rows = []
-    for name, passed in evidence.items():
+    for name, result in providers.items():
+        passed = set(result['passed'])
+        version = versions[name].split()[1] if name == 'OpenSSL' else versions[name]
         cells = ''.join('<td class="pass">Verified</td>' if ids <= passed
                         else '<td aria-label="No result">—</td>' for ids in tests)
-        rows.append(f'<tr><th scope="row">{html.escape(name)}</th>{cells}</tr>')
+        rows.append(f'<tr><th scope="row">{html.escape(name)}'
+                    f'<small>{html.escape(version)}</small></th>{cells}</tr>')
     return ''.join(rows)
 
 
@@ -219,18 +220,18 @@ def main():
                 alg, profile = HEADERS[key]
                 writer.writerow(['GHC' if key in GROUPS['GHC'] else 'XML', name, build, alg, profile,
                                  URIS['kem' if key == 'nested' else key], status, detail])
-    providers = json.loads((out/'providers.json').read_text())['providers']
+    provider_report = json.loads((out/'providers.json').read_text())
+    providers = provider_report['providers']
     expected = {f'x-wing-{i}' for i in (1, 2, 3)}
     passing = [name for name, row in providers.items() if expected <= set(row['passed'])]
-    if {v['id'] for v in report['xwing']['results'] if v['known_answer'] and v['java_to_python']} == expected:
-        passing.insert(0, 'Bouncy Castle')
     # Keep the snapshot narrative consistent with the native exchange evidence.
     signatures = {r['id'] for r in report['santuario-signatures']['results']
                   if r['result'] == 'bidirectional' and r['forward'] == 'SignXML produces; Santuario verifies'
                   and r['reverse'] == 'Santuario produces; SignXML verifies'}
     direct = {(r['parameter'], r['producer'], r['consumer'])
               for r in report['native-kem-pair']['results'] if r['result'] == 'decrypted'}
-    if not ({f'ml-dsa-{level}-empty' for level in (44, 65, 87)} <= signatures
+    if not ('control-rsa-sha256' in signatures
+            and {f'ml-dsa-{level}-empty' for level in (44, 65, 87)} <= signatures
             and {(size, a, b) for size in (512, 768, 1024)
                  for a, b in [('libxmlsec', 'rust'), ('rust', 'libxmlsec')]} <= direct):
         raise ValueError('Missing native two-way evidence. Review the XML pair summaries.')
@@ -251,7 +252,7 @@ def main():
     template = (ROOT/'site/index.html').read_text()
     for key, value in dict(HEADERS=headers['XML'], ROWS=table['XML'],
                            GHC_HEADERS=headers['GHC'], GHC_ROWS=table['GHC'],
-                           PRIMITIVES=primitive_table(providers, passing), DATE=data['date'], REVISION=revision,
+                           PRIMITIVES=primitive_table(providers, provider_report['versions']), DATE=data['date'], REVISION=revision,
                            REPO=REPO).items():
         template = template.replace('{{'+key+'}}', value)
     assert '{{' not in template

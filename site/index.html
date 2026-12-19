@@ -107,16 +107,24 @@ dialog p{font-size:14px}
 </head>
 <body>
 <nav><strong><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="3"><rect x="2" y="3" width="19" height="19" rx="5" stroke="#214bc3"/><rect x="11" y="10" width="19" height="19" rx="5" stroke="#007962"/></svg>XML / Interop atlas</strong>
-<a href="#xml">XML URIs</a><a href="#ghc">GHC</a><a href="#providers">Algorithms</a><a href="matrix.csv" download>CSV</a><a href="interop.svg" download>SVG</a><a href="{{REPO}}">GitHub</a></nav>
+<a href="#providers">Base crypto</a><a href="#xml">XML URIs</a><a href="#ghc">GHC</a><a href="matrix.csv" download>CSV</a><a href="interop.svg" download>SVG</a><a href="{{REPO}}">GitHub</a></nav>
 <main>
-<div class="headline"><h1>XML interoperability</h1><span>Draft 12 · {{DATE}}</span></div>
-<h2 style="margin-bottom:8px">Confirmed two-way post-quantum exchanges</h2>
+<div class="headline"><h1>XML interoperability</h1><span><a href="https://datatracker.ietf.org/doc/html/draft-eastlake-rfc9231bis-xmlsec-uris-12">Draft 12</a> · {{DATE}}</span></div>
+<h2 style="margin-bottom:8px">Confirmed two-way XML exchanges</h2>
 <div class="insights">
-<div><h2>SignXML ↔ Santuario</h2><p><strong>ML-DSA</strong> · 44, 65, 87 · absent context</p></div>
-<div><h2>libxmlsec ↔ Rust xml-sec</h2><p><strong>Direct ML-KEM</strong> · 512, 768, 1024 · AES-256-GCM</p></div>
+<div><h2>SignXML ↔ Santuario</h2><p><strong>ML-DSA</strong> · 44, 65, 87 · absent context<br><strong>RSA-SHA256</strong> · classical control</p></div>
+<div><h2>libxmlsec ↔ Rust xml-sec</h2><p><strong>Direct ML-KEM</strong> · 512, 768, 1024<br><strong>AES-256-GCM</strong> · content encryption</p></div>
 </div>
+<p>Two independent XML libraries must read each other’s output. No pair confirmed for X-Wing or GHC.</p>
+<section id="providers">
+<h2>Base cryptography</h2>
+<p>Verified means the provider passed the <a href="providers.json">algorithm checks</a>. A dash means no result.</p>
+<div class="matrix" tabindex="0" role="region" aria-label="Primitive results">
+<table aria-label="Primitive checks"><thead><tr><th>Provider</th><th>ML-DSA<small>44 · 65 · 87</small></th><th>ML-KEM<small>512 · 768 · 1024</small></th><th>X-Wing</th><th>RSA-SHA256</th><th>RSA-OAEP</th><th>AES-256-GCM</th></tr></thead>
+<tbody>{{PRIMITIVES}}</tbody></table></div>
+</section>
 <section id="xml">
-<h2>XML algorithm URIs</h2>
+<h2>XML library support by URI</h2>
 <p><b>Works</b> means the XML operation succeeded. <b>Listed</b> means the library recognizes the URI, but the operation failed.</p>
 <div class="tools">
 <input type="search" placeholder="Find a library" aria-label="Find an XML library or language">
@@ -132,7 +140,7 @@ dialog p{font-size:14px}
 <small>Select a cell for the exact URI and evidence</small>
 </div>
 <div class="matrix" tabindex="0" role="region" aria-label="XML URI results">
-<table aria-label="XML algorithm URIs">
+<table aria-label="XML library support by URI">
 <thead><tr><th scope="col">XML library<small>Tested build</small></th>{{HEADERS}}</tr></thead>
 <tbody>{{ROWS}}</tbody>
 </table></div>
@@ -164,15 +172,8 @@ dialog p{font-size:14px}
 <p>RSAES-KEM and ECIES-KEM are classical KEMs. We checked their identifiers only. Neither was used for decryption.</p>
 </details>
 </section>
-<section id="providers">
-<h2>Algorithm checks without XML</h2>
-<p>Provider checks do not test XML URIs. A dash means no result recorded.</p>
-<div class="matrix" tabindex="0" role="region" aria-label="Primitive results">
-<table aria-label="Primitive checks"><thead><tr><th>Provider</th><th>ML-DSA-65</th><th>ML-KEM-768</th><th>X-Wing</th><th>RSA-SHA256</th><th>RSA-OAEP</th><th>AES-256-GCM</th></tr></thead>
-<tbody>{{PRIMITIVES}}</tbody></table></div>
-<p>A provider result applies only to that provider. <a href="providers.json">CIRCL and Noble</a> · <a href="evidence.json">Bouncy Castle</a> · <a href="{{REPO}}/blob/{{REVISION}}/docs/openssl-verification.json">OpenSSL</a></p>
-</section>
-<details><summary>Scope and reproduction</summary>
+<details><summary>Draft coverage and reproduction</summary>
+<p>ML-DSA and signature context (§§3.3.15, 3.3.17), ML-KEM (§3.6.9), X-Wing (§3.6.11), HKDF (§3.8.1), RSA-SHA256 (§3.3.2) and the URI index (§5.2). <a href="{{REPO}}/blob/{{REVISION}}/docs/pqc-exchanges.md#draft-12-coverage">See tests by section</a></p>
 <p>Each cell covers one tested build. Two-way results require independent XML libraries. These synthetic tests do not establish end-to-end SAML or PKI support.</p>
 <a href="{{REPO}}/blob/{{REVISION}}/docs/pqc-exchanges.md">Exchange details and reproduction</a> · <a href="{{REPO}}/blob/{{REVISION}}/CONTRIBUTING.md">Contribute</a>
 </details>

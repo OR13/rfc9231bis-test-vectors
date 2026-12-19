@@ -99,10 +99,36 @@ Python checks the result against the published secret and decapsulates a
 fresh Java ciphertext for each recipient. The XML processing is local to
 Python. No native XML library support for the X-Wing URI is implied.
 
+## Draft 12 coverage
+
+[Draft -12](https://datatracker.ietf.org/doc/html/draft-eastlake-rfc9231bis-xmlsec-uris-12)
+defines identifiers and encodings. The [binding tests](../tests/test_draft_bindings.py)
+check each matrix URI against §5.2 in the [archived text](../references/xmlsec-draft-12.txt).
+An index entry alone establishes no implementation support.
+
+| Section | What the suite checks |
+| --- | --- |
+| §3.3.2 RSA-SHA256 | SHA-256 with PKCS#1 v1.5, signature URI and a two-way SignXML / Santuario control. |
+| §§3.3.15, 3.3.17 ML-DSA | All three parameter sets, raw signature lengths after base64 decoding and context inside signed SignatureMethod. [Boundary tests](../tests/test_pq_boundaries.py) cover malformed lengths, prehash substitution and wrong keys. [Context tests](../tests/test_vectors.py) cover the 255-byte limit and application policy. |
+| §3.6.9 ML-KEM | Six [native documents](../vectors/encryption) cover both producers and all three sizes. Decode the exact CipherData, decapsulate and authenticate the plaintext. Direct use of the secret for AES-GCM is the tested libraries’ choice. The draft describes a KDF as typical. |
+| §3.6.11 X-Wing | [Three known answers](../tests/test_xwing.py), exact URI, base64 ciphertext, sizes and invalid inputs. No confirmed native XML pair. |
+| §3.8.1 HKDF | [Santuario GHC fixture](../tests/test_santuario_interop.py) with ordered PRF, Salt, Info and KeyLength, HMAC-SHA256 and a 32-byte wrapping key. This covers the parameters used in the fixture. |
+| §5.2 XMLENC11 and GENERIC references | RSA-OAEP key transport and AES-256-GCM content encryption. The GHC wrapper and nested KEM are checked separately. RSAES-KEM and ECIES-KEM have URI probes only. |
+
+Run `uv run --locked python -m pytest -q tests/test_draft_bindings.py tests/test_xwing.py tests/test_santuario_interop.py tests/test_vectors.py tests/test_pq_boundaries.py`.
+For fresh native captures, run
+`uv run --locked python -m scripts.pqc_audit.native_kem_pair .interop/build-kem/apps/xmlsec1 .interop/xml-sec/target/release/xmlsec1 .interop/fresh-run --capture .interop/captures`
+with a new run directory. Captures use the public corpus keys and fresh randomness.
+Verify by decryption. The encrypted bytes change between runs.
+
 ## Additional primitive providers
 
-The separate [provider report](provider-checks.json) records 27 passing cases
-each for [Cloudflare CIRCL v1.6.5](https://github.com/cloudflare/circl/tree/v1.6.5)
+The [provider report](provider-checks.json) records 29 passes for Bouncy Castle
+1.87 and 11 for OpenSSL 3.6.4. Both verified RSA-SHA256 and decrypted the
+RSA-OAEP / AES-256-GCM control (one combined case). OpenSSL also verified
+six ML-DSA primitive signatures and checked three ML-KEM fixtures.
+X-Wing was untested in OpenSSL. Bouncy Castle passed all 27 cases below,
+as did [Cloudflare CIRCL v1.6.5](https://github.com/cloudflare/circl/tree/v1.6.5)
 and [Noble post-quantum 0.8.0](https://www.npmjs.com/package/@noble/post-quantum/v/0.8.0).
 These results are excluded from the twelve XML stacks and live pytest totals.
 
@@ -118,7 +144,9 @@ the XML structure or apply application policy. The ML-KEM cases use primitive
 fixtures independently of the direct and GHC profiles.
 
 Run `uv run --locked python -m scripts.pqc_audit.provider_checks` with Go
-1.26.1 and Node 26.15.0 plus npm. The runner uses the checked-in Go module
+1.26.1, Node 26.15.0, npm, OpenSSL 3.6.4 and JDK 27. Set `PQC_BCPROV`
+to the bcprov-jdk18on 1.87 jar if outside the default Maven cache.
+The runner verifies its SHA-256 against the recorded X-Wing run. The runner uses the checked-in Go module
 and installs the npm lockfile in a temporary directory with scripts disabled.
 The first run needs network access or populated dependency caches.
 
@@ -285,13 +313,13 @@ it set, unavailable prerequisites are errors rather than silently skipped tests.
 The suite writes per-case evidence and fixture SHA-256 hashes to
 `$PQC_AUDIT_HOME/live-exchanges.json`; override with `PQC_EXCHANGE_REPORT`.
 The recorded run is [pqc-exchanges.json](pqc-exchanges.json). Validation counts
-and execution date are recorded in that JSON report. The December 18 live run
+and execution date are recorded in that JSON report. The December 19 live run
 passed **63 cases with 29 expected failures** (92 total). The
 [December 12 run](https://github.com/OR13/rfc9231bis-test-vectors/blob/8637626/docs/pqc-exchanges.json)
 had 48 passes and 26 expected failures. The 15 additional ML-DSA cases
 contributed 12 passes and three Bergshamra context rejections. The three X-Wing primitive exchanges passed.
-The separate core release run passed **967 tests with one skip and one
-expected failure**. Across both runs, **1,030 passed, one skipped and 30
+The separate core release run passed **999 tests with one skip and one
+expected failure**. Across both runs, **1,062 passed, one skipped and 30
 were expected failures**.
 Expected failures denote remaining capability gaps, not successful interoperability.
 

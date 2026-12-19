@@ -1,7 +1,7 @@
 # GitHub Pages interop dashboard
 
 The page, CSV and downloadable SVG chart are generated from
-`docs/pqc-exchanges.json`, `docs/xwing-xml.json`, `docs/classical-ghc.json`, `docs/uri-registry.json`, `docs/openssl-verification.json` and `docs/provider-checks.json`. Matrix statuses come from the recorded case results;
+`docs/pqc-exchanges.json`, `docs/xwing-xml.json`, `docs/classical-ghc.json`, `docs/uri-registry.json`, and `docs/provider-checks.json`. Matrix statuses come from the recorded case results;
 the explanatory prose in `site/index.html` describes that snapshot. Counts include successful XML operations only. Registry matches, URI rejections, inconclusive diagnostics and primitive results are separate. The GHC section distinguishes outer and nested identifiers. Update the prose and parameter
 coverage when recording a new test run.
 
