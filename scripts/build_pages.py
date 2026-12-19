@@ -41,17 +41,19 @@ def case(report, target, operation, case_id):
 
 
 HEADERS = [('ML-DSA', '65 · no context'), ('ML-KEM', '768 · direct'),
-           ('ML-KEM', '768 · GHC'), ('X-Wing', 'Key or URI')]
+           ('ML-KEM', '768 · GHC'), ('X-Wing', 'Key or URI'),
+           ('RSA', 'SHA-256'), ('RSA-OAEP', 'AES-256-GCM'), ('RSAES-KEM', 'GHC · URI only')]
 STATES = {'pass': ('Pass', '✓', '#036047', '#c5f0df'),
           'blocked': ('Blocked', '×', '#92421f', '#f9e7db'),
           'untested': ('Untested', '?', '#52637c', '#edf1f7'),
           'na': ('No API', '–', '#52637c', '#ffffff')}
 
 
-def observations(report, probes):
+def observations(report, probes, ghc):
     for target, name, build in TARGETS:
         cells = []
-        for operation, cid in COLS:
+        signature_id = 'control-rsa-sha256' if target == 'santuario' else 'rsa-control'
+        for operation, cid in COLS + [('signatures', signature_id), ('encryption', 'rsa-gcm')]:
             row = case(report, target, operation, cid)
             result = row['result']
             if result in ('verified', 'bidirectional', 'decrypted'):
@@ -65,6 +67,8 @@ def observations(report, probes):
             detail = row.get('diagnostic') or ('Signature verified.' if operation == 'signatures'
                                                else 'Recovered the expected plaintext.')
             cells.append((status, detail))
+        classical = cells[3:]
+        cells = cells[:3]
         if target == 'signxml':
             cells.append(('na', 'SignXML has no XML Encryption API.'))
         elif target in probes:
@@ -73,6 +77,16 @@ def observations(report, probes):
             cells.append((status, probe['profile'] + '. ' + probe['diagnostic']))
         else:
             cells.append(('untested', 'No X-Wing XML probe recorded for this implementation.'))
+        cells.extend(classical)
+        if target == 'signxml':
+            cells.append(('na', 'SignXML has no XML Encryption API.'))
+        elif target == 'santuario':
+            uri = 'http://www.w3.org/2010/xmlsec-ghc#rsaes-kem'
+            if ghc['uris'][uri] != 'rejected':
+                raise ValueError('Review URI acceptance separately from decryption.')
+            cells.append(('blocked', f'Santuario rejected {uri}. No decryption attempted.'))
+        else:
+            cells.append(('untested', 'No RSAES-KEM URI check recorded.'))
         yield name, build, cells
 
 
@@ -83,12 +97,12 @@ def render(rows, date):
         passes = states.count('pass')
         totals.append(f'{passes}/{passes + states.count("blocked")}')
     headers, body = [], []
-    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="786" viewBox="0 0 1020 786">',
-           '<title>Post-quantum XML checks. Passes divided by probes run.</title>',
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="786" viewBox="0 0 1520 786">',
+           '<title>XML checks. Passes divided by probes run.</title>',
            '<rect width="100%" height="100%" fill="white"/>',
            '<g font-family="system-ui,sans-serif" fill="#142744" font-size="15">',
-           f'<text x="26" y="42" font-size="25" font-weight="700">Post-quantum XML interoperability · {date}</text>',
-           '<text x="26" y="74">Individual capability checks only. X-Wing checks key loading or URI acceptance.</text>']
+           f'<text x="26" y="42" font-size="25" font-weight="700">XML interoperability · {date}</text>',
+           '<text x="26" y="74">Individual capability checks only. X-Wing and RSAES-KEM only check key loading or URI acceptance.</text>']
     for j, ((alg, profile), total) in enumerate(zip(HEADERS, totals)):
         headers.append(f'<th scope="col">{alg}<small>{profile}</small><b>{total}</b></th>')
         x = 422 + j*167
@@ -108,7 +122,7 @@ def render(rows, date):
                        f'<text x="{x}" y="{y+5}" fill="{ink}" text-anchor="middle">{label}</text>')
         body.append(''.join(parts) + '</tr>')
     svg.append('<text x="26" y="740">Two-way XML pairs: SignXML / Santuario (ML-DSA) and libxmlsec / Rust xml-sec (direct ML-KEM).</text>'
-               '<text x="26" y="765">No confirmed XML pair for GHC or X-Wing. Only Santuario passed GHC with the test adapter.</text></g></svg>')
+               '<text x="26" y="765">No confirmed XML pair for GHC or X-Wing. Only Santuario passed ML-KEM GHC with the test adapter.</text></g></svg>')
     return ''.join(headers), '\n'.join(body), '\n'.join(svg)
 
 
@@ -117,12 +131,15 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT / '.interop/pages')
     out = parser.parse_args().output
     out.mkdir(parents=True, exist_ok=True)
-    for source, dest in [('pqc-exchanges', 'evidence'), ('provider-checks', 'providers'), ('xwing-xml', 'xwing-xml')]:
+    for source, dest in [('pqc-exchanges', 'evidence'), ('provider-checks', 'providers'), ('xwing-xml', 'xwing-xml'), ('classical-ghc', 'classical-ghc')]:
         shutil.copyfile(ROOT/'docs'/f'{source}.json', out/f'{dest}.json')
     data = json.loads((out/'evidence.json').read_text())
     report = data['live_exchanges']
     probes = json.loads((out/'xwing-xml.json').read_text())['results']
-    rows = list(observations(report, probes))
+    ghc_probe = json.loads((out/'classical-ghc.json').read_text())
+    if ghc_probe['santuario_commit'] != report['santuario-provenance']['commit']:
+        raise ValueError('GHC probe and exchange builds differ')
+    rows = list(observations(report, probes, ghc_probe))
     headers, table, svg = render(rows, data['date'])
     with (out/'matrix.csv').open('w', newline='') as file:
         writer = csv.writer(file)

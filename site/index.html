@@ -29,10 +29,11 @@ input::placeholder{color:var(--quiet)}
 .legend{margin-left:auto;font-size:13px;gap:12px}
 .legend span{display:flex;align-items:center;gap:4px}
 .legend b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;font-size:16px}
-table{border-collapse:separate;border-spacing:4px 3px;width:100%;table-layout:fixed;background:white;border:1px solid var(--rule);border-radius:10px;padding:5px}
+.matrix{position:relative;overflow-x:auto}
+table{min-width:780px;border-collapse:separate;border-spacing:4px 3px;width:100%;table-layout:fixed;background:white;border:1px solid var(--rule);border-radius:10px;padding:5px}
 th,td{padding:0;overflow-wrap:anywhere}
-th:first-child{width:40%;text-align:left;padding-left:10px}
-thead th{font-size:14px;padding:5px 0 8px;vertical-align:bottom}
+th:first-child{width:28%;text-align:left;padding-left:10px}
+thead th{font-size:13px;padding:5px 0 8px;vertical-align:bottom}
 thead small{display:block}
 thead b{display:block;font-size:19px;color:var(--blue);margin-top:3px}
 small{font-size:12px;font-weight:450}
@@ -57,6 +58,7 @@ dialog p{margin:14px 0;white-space:pre-wrap;max-height:50vh;overflow:auto}
 dialog button{background:#214bc3;color:white;padding:8px 18px;border-radius:6px}
 #empty{padding:16px;text-align:center}
 @media(max-width:880px){
+ th:first-child{position:sticky;left:0;background:white;z-index:1}
  .legend{margin:0;width:100%}
  tbody small{display:block;margin:0}
  td button{height:44px}
@@ -72,8 +74,8 @@ dialog button{background:#214bc3;color:white;padding:8px 18px;border-radius:6px}
  input,select{width:100%;font-size:16px;padding:7px 4px}
  .legend{gap:5px;justify-content:space-between;font-size:12px}
  .legend b{width:16px;height:19px}
- table{padding:1px;border-spacing:2px 3px}
- th:first-child{width:34%;padding-left:3px}
+ table{min-width:700px;padding:1px;border-spacing:2px 3px}
+ th:first-child{width:142px;padding-left:3px}
  thead th{font-size:11px;vertical-align:top}
  thead small{min-height:31px;font-size:10px}
  thead b{font-size:15px}
@@ -87,14 +89,14 @@ dialog button{background:#214bc3;color:white;padding:8px 18px;border-radius:6px}
 <nav><strong><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="3"><rect x="2" y="3" width="19" height="19" rx="5" stroke="#214bc3"/><rect x="11" y="10" width="19" height="19" rx="5" stroke="#007962"/></svg>XML / Interop atlas</strong>
 <a href="matrix.csv" download>CSV</a><a href="interop.svg" download>SVG</a><a href="{{REPO}}">GitHub</a></nav>
 <main>
-<div class="headline"><h1>Post-quantum XML interoperability</h1><span>Draft 12 · {{DATE}}</span></div>
-<h2 style="margin-bottom:8px">Confirmed two-way XML exchanges</h2>
+<div class="headline"><h1>XML interoperability</h1><span>Draft 12 · {{DATE}}</span></div>
+<h2 style="margin-bottom:8px">Confirmed two-way post-quantum exchanges</h2>
 <div class="insights">
 <div><h2>SignXML ↔ Santuario</h2><p><strong>ML-DSA</strong> · 44, 65, 87 · absent context</p></div>
 <div><h2>libxmlsec ↔ Rust xml-sec</h2><p><strong>Direct ML-KEM</strong> · 512, 768, 1024 · AES-256-GCM</p></div>
 </div>
 <h2 style="margin-top:20px">Results by library</h2>
-<p style="color:var(--quiet);font-size:14px">Only Santuario passed the GHC test. No library reached X-Wing decryption.</p>
+<p style="color:var(--quiet);font-size:14px">Only Santuario decrypted ML-KEM via GHC. It rejected the RSAES-KEM URI.</p>
 <div class="tools">
 <input type="search" placeholder="Find a library" aria-label="Find a library or language">
 <select aria-label="Show libraries by test result">
@@ -103,23 +105,28 @@ dialog button{background:#214bc3;color:white;padding:8px 18px;border-radius:6px}
   <option value="2">Decrypted with direct ML-KEM</option>
   <option value="3">Decrypted with ML-KEM via GHC</option>
   <option value="4">Checked for X-Wing support</option>
+  <option value="5">Verified RSA-SHA256 signatures</option>
+  <option value="6">Decrypted with RSA-OAEP and AES-GCM</option>
+  <option value="7">Checked the RSAES-KEM URI</option>
 </select>
 <div class="legend"><span><b class="pass">✓</b>Pass</span><span><b class="blocked">×</b>Blocked</span><span><b class="untested">?</b>Untested</span><span><b class="na">–</b>No API</span></div>
 </div>
+<div class="matrix" tabindex="0" role="region" aria-label="Scrollable results">
 <table aria-label="XML capability checks by implementation">
 <thead><tr><th scope="col">Implementation<small>Passes / checks run</small><small>Select a cell for evidence</small></th>{{HEADERS}}</tr></thead>
 <tbody>{{ROWS}}</tbody>
-</table>
+</table></div>
 <p id="empty" hidden>No matches. Clear the search or change the filter.</p>
 <details><summary>How to read the results</summary>
-<p>The matrix tests one library at a time. Only the pairs above exchanged XML in both directions. Santuario passed GHC with a Python test adapter.</p>
+<p>The matrix tests one library at a time. The pairs above exchanged post-quantum XML in both directions. Santuario passed GHC with a Python test adapter.</p>
+<p>RSA-SHA256 and RSA-OAEP with AES-256-GCM are classical controls. The separate RSAES-KEM column measures URI recognition only. No classical GHC decryption was attempted.</p>
 <p>Direct ML-KEM uses the shared secret as the encryption key. Generic Hybrid Cipher (GHC) protects a separate encryption key.</p>
 <p>Three libraries rejected the X-Wing private key. Santuario rejected the algorithm URI. Separate X-Wing primitive checks passed in {{PROVIDERS}}. Python handled the XML.</p>
 <p>Totals exclude untested cases and missing APIs. Filters change the visible rows only. These tests cover XML operations, not end-to-end SAML or PKI support.</p>
 <a href="{{REPO}}/blob/{{REVISION}}/docs/pqc-exchanges.md">Exchange details and reproduction</a> · <a href="{{REPO}}/blob/{{REVISION}}/CONTRIBUTING.md">Contribute</a>
 </details>
 </main>
-<footer>Recorded evidence <a href="evidence.json">XML exchanges</a><a href="xwing-xml.json">X-Wing probes</a><a href="providers.json">Providers</a></footer>
+<footer>Recorded evidence <a href="evidence.json">XML exchanges</a><a href="xwing-xml.json">X-Wing probes</a><a href="classical-ghc.json">GHC URI checks</a><a href="providers.json">Providers</a></footer>
 <dialog aria-labelledby="result"><h2 id="result"></h2><p></p><form method="dialog"><button>Close</button></form></dialog>
 <script>
 const rows = [...document.querySelectorAll('tbody tr')];
@@ -129,7 +136,7 @@ function filter() {
   const column = document.querySelector('select').value;
   for (const row of rows) {
     const match = row.cells[0].textContent.toLowerCase().includes(query);
-    const selector = column === '4' ? '.pass, .blocked' : '.pass';
+    const selector = ['4', '7'].includes(column) ? '.pass, .blocked' : '.pass';
     row.hidden = !match || (!!column && !row.cells[column].querySelector(selector));
   }
   document.querySelector('#empty').hidden = rows.some(row => !row.hidden);
@@ -140,6 +147,12 @@ document.querySelector('tbody').addEventListener('click', event => {
   dialog.querySelector('h2').textContent = event.target.title;
   dialog.querySelector('p').textContent = event.target.dataset.detail;
   dialog.showModal();
+});
+document.querySelector('select').addEventListener('change', event => {
+  const column = Number(event.target.value);
+  const header = document.querySelector('thead tr').cells[column];
+  document.querySelector('.matrix').scrollLeft = column ?
+    header.offsetLeft - header.parentElement.cells[0].offsetWidth : 0;
 });
 filter();
 </script>

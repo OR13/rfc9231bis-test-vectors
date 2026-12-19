@@ -38,6 +38,21 @@ identifies a reproducible difference between the two sets of fixtures.
 It does not establish the internal cause. Each rejection is tracked as an
 expected failure only when the process returns 1 with that diagnostic.
 
+## Classical controls and GHC
+
+The RSA-SHA256 control passed on 12 of 12 signature targets. RSA-OAEP
+with AES-256-GCM passed on 10 of 11 encryption targets. The tested .NET
+runtime rejected GCM and passed the separate CBC control.
+
+[Classical GHC evidence](classical-ghc.json) records URI validation only.
+Santuario accepted the ML-KEM-768 control URI and rejected both RSAES-KEM
+and ECIES-KEM from the [W3C GHC Note](https://www.w3.org/TR/xmlsec-generic-hybrid/).
+The chart shows RSAES-KEM as a separate check. Other encryption targets
+remain untested for this URI. No classical GHC message was exchanged.
+
+To repeat the URI check with the pinned compiled Santuario classes, run
+`java -cp .interop/pqc-audit/santuario-main/target/classes scripts/pqc_audit/ClassicalGhc.java`.
+
 ## X-Wing XML probes
 
 [Separate diagnostic results](xwing-xml.json) cover four builds. Three CLIs
