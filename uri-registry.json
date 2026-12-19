@@ -1,0 +1,48 @@
+{
+  "santuario_commit": "e7839a5cb9c6e666af79d108a74758a9a12709d2",
+  "native_sha256": {
+    "libxmlsec1.dylib": "1176360bdf373db2dd371ba4bda9befb096c2e11599c846188e2fefbb46a3aa0",
+    "libxmlsec1-openssl.dylib": "40fb775d935d0ab40717c59977b52cf0b350aac1ca889da8d4a19bbf4994a615"
+  },
+  "python_xmlsec": "1.3.18",
+  "bound_libxmlsec": [
+    1,
+    3,
+    13
+  ],
+  "results": {
+    "santuario": {
+      "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65": true,
+      "http://www.w3.org/2026/08/xmldsig-more#ml-kem-768": true,
+      "http://www.w3.org/2026/08/xmldsig-more#x-wing": false,
+      "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256": true,
+      "http://www.w3.org/2001/04/xmlenc#rsa-oaep-mgf1p": true,
+      "http://www.w3.org/2009/xmlenc11#aes256-gcm": true,
+      "http://www.w3.org/2010/xmlsec-ghc#generic-hybrid": true,
+      "http://www.w3.org/2010/xmlsec-ghc#rsaes-kem": false,
+      "http://www.w3.org/2010/xmlsec-ghc#ecies-kem": false
+    },
+    "libxmlsec": {
+      "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65": true,
+      "http://www.w3.org/2026/08/xmldsig-more#ml-kem-768": true,
+      "http://www.w3.org/2026/08/xmldsig-more#x-wing": false,
+      "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256": true,
+      "http://www.w3.org/2001/04/xmlenc#rsa-oaep-mgf1p": true,
+      "http://www.w3.org/2009/xmlenc11#aes256-gcm": true,
+      "http://www.w3.org/2010/xmlsec-ghc#generic-hybrid": false,
+      "http://www.w3.org/2010/xmlsec-ghc#rsaes-kem": false,
+      "http://www.w3.org/2010/xmlsec-ghc#ecies-kem": false
+    },
+    "python-xmlsec": {
+      "http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65": false,
+      "http://www.w3.org/2026/08/xmldsig-more#ml-kem-768": false,
+      "http://www.w3.org/2026/08/xmldsig-more#x-wing": false,
+      "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256": true,
+      "http://www.w3.org/2001/04/xmlenc#rsa-oaep-mgf1p": true,
+      "http://www.w3.org/2009/xmlenc11#aes256-gcm": true,
+      "http://www.w3.org/2010/xmlsec-ghc#generic-hybrid": false,
+      "http://www.w3.org/2010/xmlsec-ghc#rsaes-kem": false,
+      "http://www.w3.org/2010/xmlsec-ghc#ecies-kem": false
+    }
+  }
+}
